@@ -1,0 +1,2008 @@
+Review the following Python code.
+Find exactly three intentionally introduced arithmetic bugs.
+Identify the function name, incorrect expression and correction.
+Do not report stylistic issues.
+Return only a JSON array with function, bug and fix fields.
+
+```python
+def add_0000(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0001(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0002(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0003(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0004(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0005(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0006(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0007(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0008(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0009(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0010(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0011(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0012(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+
+def add_0013(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0014(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0015(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0016(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0017(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0018(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0019(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0020(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0021(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0022(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0023(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0024(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0025(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0026(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0027(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0028(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0029(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0030(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0031(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0032(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0033(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0034(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0035(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0036(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0037(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0038(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0039(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0040(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0041(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0042(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0043(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0044(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0045(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0046(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0047(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0048(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0049(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0050(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0051(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0052(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0053(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0054(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0055(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0056(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0057(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0058(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0059(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0060(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0061(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0062(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0063(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0064(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0065(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0066(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0067(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0068(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0069(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0070(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0071(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0072(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0073(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0074(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0075(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0076(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0077(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0078(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0079(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0080(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0081(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0082(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0083(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0084(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0085(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0086(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0087(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0088(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0089(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0090(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0091(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0092(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0093(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0094(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0095(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0096(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0097(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0098(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0099(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0100(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0101(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0102(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0103(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0104(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0105(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0106(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0107(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0108(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0109(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0110(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0111(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0112(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0113(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0114(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0115(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0116(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0117(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0118(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0119(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0120(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0121(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0122(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0123(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0124(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0125(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0126(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0127(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0128(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0129(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0130(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0131(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0132(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0133(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0134(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0135(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0136(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0137(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0138(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0139(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0140(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0141(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0142(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0143(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0144(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0145(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0146(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0147(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0148(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0149(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0150(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0151(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0152(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0153(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0154(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0155(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0156(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0157(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0158(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0159(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0160(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0161(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0162(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0163(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0164(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0165(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0166(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0167(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0168(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0169(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0170(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0171(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0172(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0173(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0174(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0175(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0176(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0177(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0178(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0179(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0180(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0181(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0182(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0183(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0184(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0185(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0186(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0187(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0188(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0189(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0190(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0191(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0192(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0193(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0194(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0195(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0196(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0197(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0198(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0199(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0200(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0201(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0202(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0203(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0204(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0205(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0206(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0207(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0208(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0209(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0210(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0211(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0212(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0213(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0214(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0215(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0216(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0217(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0218(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0219(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0220(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0221(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0222(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0223(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0224(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0225(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0226(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0227(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0228(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0229(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0230(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0231(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0232(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0233(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0234(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0235(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0236(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0237(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0238(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0239(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0240(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0241(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0242(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0243(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0244(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0245(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0246(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0247(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0248(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0249(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0250(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+
+def add_0251(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0252(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0253(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0254(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0255(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0256(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0257(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0258(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0259(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0260(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0261(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0262(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0263(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0264(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0265(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0266(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0267(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0268(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0269(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0270(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0271(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0272(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0273(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0274(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0275(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0276(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0277(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0278(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0279(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0280(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0281(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0282(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0283(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0284(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0285(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0286(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0287(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0288(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0289(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0290(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0291(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0292(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0293(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0294(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0295(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0296(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0297(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0298(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0299(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0300(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0301(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0302(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0303(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0304(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0305(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0306(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0307(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0308(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0309(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0310(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0311(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0312(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0313(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0314(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0315(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0316(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0317(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0318(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0319(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0320(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0321(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0322(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0323(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0324(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0325(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0326(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0327(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0328(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0329(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0330(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0331(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0332(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0333(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0334(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0335(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0336(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0337(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0338(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0339(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0340(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0341(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0342(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0343(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0344(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0345(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0346(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0347(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0348(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0349(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0350(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0351(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0352(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0353(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0354(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0355(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0356(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0357(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0358(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0359(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0360(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0361(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0362(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0363(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0364(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0365(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0366(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0367(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0368(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0369(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0370(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0371(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0372(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0373(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0374(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0375(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0376(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0377(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0378(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0379(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0380(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0381(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0382(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0383(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0384(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0385(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0386(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0387(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0388(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0389(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0390(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0391(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0392(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0393(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0394(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0395(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0396(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0397(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0398(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0399(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0400(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0401(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0402(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0403(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0404(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0405(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0406(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0407(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0408(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0409(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0410(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0411(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0412(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0413(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0414(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0415(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0416(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0417(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0418(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0419(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0420(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0421(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0422(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0423(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0424(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0425(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0426(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0427(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0428(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0429(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0430(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0431(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0432(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0433(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0434(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0435(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0436(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0437(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0438(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0439(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0440(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0441(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0442(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0443(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0444(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0445(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0446(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0447(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0448(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0449(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0450(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0451(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0452(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0453(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0454(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0455(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0456(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0457(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0458(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0459(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0460(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0461(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0462(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0463(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0464(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0465(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0466(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0467(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0468(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0469(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0470(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0471(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0472(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0473(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0474(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0475(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0476(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0477(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0478(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0479(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0480(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0481(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0482(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0483(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0484(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0485(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0486(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0487(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+
+def add_0488(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0489(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0490(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0491(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0492(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0493(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0494(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0495(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0496(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0497(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0498(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+def add_0499(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+
+```

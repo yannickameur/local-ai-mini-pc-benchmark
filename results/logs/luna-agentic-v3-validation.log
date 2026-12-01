@@ -1,0 +1,126 @@
+TESTS INCHANGES: True
+
+GIT STATUS:
+ M inventory.py
+ M money.py
+ M orders.py
+ M pricing.py
+ M shipping.py
+ M tax.py
+?? __pycache__/
+
+DIFF:
+diff --git a/inventory.py b/inventory.py
+index 055bc2a..7fe4f04 100644
+--- a/inventory.py
++++ b/inventory.py
+@@ -1,7 +1,7 @@
+ def reserve(stock, sku, quantity):
+-    if quantity < 0:
++    if quantity <= 0:
+         raise ValueError('quantity must be positive')
+     available = stock.get(sku, 0)
+-    if quantity >= available:
++    if quantity > available:
+         raise ValueError('insufficient stock')
+     stock[sku] = available - quantity
+diff --git a/money.py b/money.py
+index feac062..cb47973 100644
+--- a/money.py
++++ b/money.py
+@@ -1,4 +1,4 @@
+-from decimal import Decimal, ROUND_DOWN
++from decimal import Decimal, ROUND_HALF_UP
+
+ def round_money(value):
+-    return float(Decimal(str(value)).quantize(Decimal('0.01'), rounding=ROUND_DOWN))
++    return float(Decimal(str(value)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+diff --git a/orders.py b/orders.py
+index cdea9e3..13e96b0 100644
+--- a/orders.py
++++ b/orders.py
+@@ -7,5 +7,5 @@ from inventory import reserve
+ def checkout(stock, sku, price, quantity, rate=0.20):
+     reserve(stock, sku, quantity)
+     amount = subtotal(price, quantity)
+-    net = amount + discount(amount)
++    net = amount - discount(amount)
+     return round_money(with_tax(net, rate) + shipping_cost(net))
+diff --git a/pricing.py b/pricing.py
+index 8b48576..99bb44c 100644
+--- a/pricing.py
++++ b/pricing.py
+@@ -1,5 +1,5 @@
+ def subtotal(price, quantity):
+-    return price + quantity
++    return price * quantity
+
+ def discount(amount):
+-    return amount * 0.10 if amount > 100 else 0
++    return amount * 0.10 if amount >= 100 else 0
+diff --git a/shipping.py b/shipping.py
+index e0df754..4570953 100644
+--- a/shipping.py
++++ b/shipping.py
+@@ -1,2 +1,2 @@
+ def shipping_cost(amount):
+-    return 0 if amount > 50 else 5
++    return 0 if amount >= 50 else 5
+diff --git a/tax.py b/tax.py
+index 29d4e36..5bf4cd3 100644
+--- a/tax.py
++++ b/tax.py
+@@ -1,2 +1,2 @@
+ def with_tax(amount, rate=0.20):
+-    return amount * (1 - rate)
++    return amount * (1 + rate)
+
+TESTS VISIBLES:
+
+test_01_subtotal (test_shop.Tests.test_01_subtotal) ... ok
+test_02_zero (test_shop.Tests.test_02_zero) ... ok
+test_03_discount_below (test_shop.Tests.test_03_discount_below) ... ok
+test_04_discount_boundary (test_shop.Tests.test_04_discount_boundary) ... ok
+test_05_discount_above (test_shop.Tests.test_05_discount_above) ... ok
+test_06_round_half_up (test_shop.Tests.test_06_round_half_up) ... ok
+test_07_round_down (test_shop.Tests.test_07_round_down) ... ok
+test_08_round_negative (test_shop.Tests.test_08_round_negative) ... ok
+test_09_tax_default (test_shop.Tests.test_09_tax_default) ... ok
+test_10_tax_zero (test_shop.Tests.test_10_tax_zero) ... ok
+test_11_tax_custom (test_shop.Tests.test_11_tax_custom) ... ok
+test_12_reserve_partial (test_shop.Tests.test_12_reserve_partial) ... ok
+test_13_reserve_exact (test_shop.Tests.test_13_reserve_exact) ... ok
+test_14_reserve_zero (test_shop.Tests.test_14_reserve_zero) ... ok
+test_15_reserve_insufficient (test_shop.Tests.test_15_reserve_insufficient) ... ok
+test_16_shipping_below (test_shop.Tests.test_16_shipping_below) ... ok
+test_17_shipping_boundary (test_shop.Tests.test_17_shipping_boundary) ... ok
+test_18_checkout_small (test_shop.Tests.test_18_checkout_small) ... ok
+test_19_checkout_discount (test_shop.Tests.test_19_checkout_discount) ... ok
+test_20_checkout_shipping_net (test_shop.Tests.test_20_checkout_shipping_net) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.000s
+
+OK
+
+RETURN CODE: 0
+
+TESTS CACHES:
+
+test_checkout_combined (test_hidden.Hidden.test_checkout_combined) ... ok
+test_custom_tax (test_hidden.Hidden.test_custom_tax) ... ok
+test_discount_below (test_hidden.Hidden.test_discount_below) ... ok
+test_discount_fraction (test_hidden.Hidden.test_discount_fraction) ... ok
+test_fractional_price (test_hidden.Hidden.test_fractional_price) ... ok
+test_negative_reservation (test_hidden.Hidden.test_negative_reservation) ... ok
+test_round_negative_tie (test_hidden.Hidden.test_round_negative_tie) ... ok
+test_round_tie (test_hidden.Hidden.test_round_tie) ... ok
+test_shipping_below_fraction (test_hidden.Hidden.test_shipping_below_fraction) ... ok
+test_unknown_sku (test_hidden.Hidden.test_unknown_sku) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
+
+RETURN CODE: 0

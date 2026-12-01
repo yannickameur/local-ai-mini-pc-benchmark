@@ -1,0 +1,4 @@
+model,visible_passed,hidden_passed,wall_seconds,local_load_seconds,local_requests,local_tool_calls,input_tokens,cached_input_tokens,output_tokens,ram_samples,system_ram_peak_gib,system_available_min_gib,psi_some_avg10_max_pct,swap_read_mib,swap_write_mib
+Qwen 3.5 4B,20,10,63.45338692899895,1.918095976,10,15,21718,18401,1160,72,9.751953125,20.380859375,0.0,1.40625,3.6015625
+Gemma 4 26B,20,10,99.29142845699971,39.860898719,17,16,44180,39040,1005,109,26.3505859375,3.7822265625,12.68,113.71484375,465.421875
+GPT-5.6 Luna Low,20,10,33.564,,,,105786,95232,1408,73,4.7880859375,25.345703125,0.0,2.45703125,0.0

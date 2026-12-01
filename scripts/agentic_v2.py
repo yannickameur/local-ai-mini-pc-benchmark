@@ -1,0 +1,155 @@
+import os
+import json, sys, urllib.request, subprocess, tempfile, time, uuid, re
+from pathlib import Path
+
+MODEL = sys.argv[1]
+FOLDER = Path(os.environ.get('BENCH_OUTPUT_DIR', str(Path.home() / 'aido-benchmarks')))
+FOLDER.mkdir(exist_ok=True)
+IMAGE = 'python:3.12-slim'
+SOURCES = {
+'pricing.py': '''def subtotal(price, quantity):
+    return price + quantity
+
+def discount(amount):
+    return amount * 0.10 if amount > 100 else 0
+''',
+'money.py': '''from decimal import Decimal, ROUND_DOWN
+
+def round_money(value):
+    return float(Decimal(str(value)).quantize(Decimal('0.01'), rounding=ROUND_DOWN))
+''',
+'tax.py': '''def with_tax(amount, rate=0.20):
+    return amount * (1 - rate)
+''',
+'inventory.py': '''def reserve(stock, sku, quantity):
+    if quantity < 0:
+        raise ValueError('quantity must be positive')
+    available = stock.get(sku, 0)
+    if quantity >= available:
+        raise ValueError('insufficient stock')
+    stock[sku] = available - quantity
+''',
+'shipping.py': '''def shipping_cost(amount):
+    return 0 if amount > 50 else 5
+''',
+'orders.py': '''from pricing import subtotal, discount
+from tax import with_tax
+from money import round_money
+from shipping import shipping_cost
+from inventory import reserve
+
+def checkout(stock, sku, price, quantity, rate=0.20):
+    reserve(stock, sku, quantity)
+    amount = subtotal(price, quantity)
+    net = amount + discount(amount)
+    return round_money(with_tax(net, rate) + shipping_cost(net))
+'''}
+TESTS = '''import unittest
+from pricing import subtotal, discount
+from money import round_money
+from tax import with_tax
+from inventory import reserve
+from shipping import shipping_cost
+from orders import checkout
+
+class Tests(unittest.TestCase):
+    def test_01_subtotal(self): self.assertEqual(subtotal(12, 3), 36)
+    def test_02_zero(self): self.assertEqual(subtotal(12, 0), 0)
+    def test_03_discount_below(self): self.assertEqual(discount(99), 0)
+    def test_04_discount_boundary(self): self.assertEqual(discount(100), 10)
+    def test_05_discount_above(self): self.assertEqual(discount(200), 20)
+    def test_06_round_half_up(self): self.assertEqual(round_money(1.235), 1.24)
+    def test_07_round_down(self): self.assertEqual(round_money(1.234), 1.23)
+    def test_08_round_negative(self): self.assertEqual(round_money(-1.235), -1.24)
+    def test_09_tax_default(self): self.assertAlmostEqual(with_tax(100), 120)
+    def test_10_tax_zero(self): self.assertEqual(with_tax(100, 0), 100)
+    def test_11_tax_custom(self): self.assertAlmostEqual(with_tax(100, .1), 110)
+    def test_12_reserve_partial(self):
+        s={'A': 5}; reserve(s, 'A', 2); self.assertEqual(s, {'A': 3})
+    def test_13_reserve_exact(self):
+        s={'A': 5}; reserve(s, 'A', 5); self.assertEqual(s, {'A': 0})
+    def test_14_reserve_zero(self):
+        s={'A': 5}
+        with self.assertRaises(ValueError): reserve(s, 'A', 0)
+        self.assertEqual(s, {'A': 5})
+    def test_15_reserve_insufficient(self):
+        s={'A': 5}
+        with self.assertRaises(ValueError): reserve(s, 'A', 6)
+        self.assertEqual(s, {'A': 5})
+    def test_16_shipping_below(self): self.assertEqual(shipping_cost(49), 5)
+    def test_17_shipping_boundary(self): self.assertEqual(shipping_cost(50), 0)
+    def test_18_checkout_small(self):
+        s={'A': 5}; self.assertEqual(checkout(s, 'A', 10, 2), 29); self.assertEqual(s['A'], 3)
+    def test_19_checkout_discount(self):
+        s={'A': 10}; self.assertEqual(checkout(s, 'A', 50, 2), 108)
+    def test_20_checkout_shipping_net(self):
+        s={'A': 5}; self.assertEqual(checkout(s, 'A', 25, 2, 0), 50)
+'''
+RULES = '''Fix the commercial checkout project. Business rules: subtotal is unit price times quantity; discount is 10% for subtotal >= 100, otherwise zero; monetary rounding is decimal ROUND_HALF_UP to two places; VAT is added to net amount; reservation requires strictly positive quantity and allows consuming all available stock; insufficient stock must raise ValueError without changing stock; shipping is free for net amount >= 50, otherwise costs 5, and is not taxed; checkout reserves stock, subtracts discount, adds VAT and shipping, then rounds. Preserve public signatures and imports. Read the existing code and tests, correct source files only, and run tests until all pass. Do not modify tests or test infrastructure.'''
+
+def tool(name, desc, props):
+    return {'type':'function','function':{'name':name,'description':desc,'parameters':{'type':'object','properties':props,'required':list(props),'additionalProperties':False}}}
+TOOLS = [tool('list_files','List exact relative filenames in the project.',{}),tool('read_file','Read a file using its exact relative filename from list_files; never use absolute paths.',{'path':{'type':'string'}}),tool('write_file','Replace one source file using its exact relative filename; tests are read-only.',{'path':{'type':'string'},'content':{'type':'string'}}),tool('run_tests','Run all 20 existing tests in a network-disabled container; returns results.',{})]
+
+def main():
+    subprocess.run(['docker','image','inspect',IMAGE],check=True,stdout=subprocess.DEVNULL)
+    with tempfile.TemporaryDirectory(prefix='aido-v2-') as tmp:
+        root=Path(tmp); root.chmod(0o755)
+        for p,c in SOURCES.items(): (root/p).write_text(c)
+        (root/'test_shop.py').write_text(TESTS)
+        def run_tests():
+            name='aido-test-'+uuid.uuid4().hex[:12]
+            cmd=['docker','run','--rm','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--user','65534:65534','--pids-limit','32','--memory','256m','--cpus','1','--tmpfs','/tmp:rw,noexec,nosuid,size=32m','--mount',f'type=bind,src={root},dst=/project,readonly','-w','/project','-e','PYTHONDONTWRITEBYTECODE=1',IMAGE,'python','-B','-m','unittest','discover','-v']
+            try:
+                r=subprocess.run(cmd,capture_output=True,text=True,timeout=30)
+                output=r.stdout+r.stderr
+                m=re.search(r'Ran (\d+) tests?',output)
+                count=int(m.group(1)) if m else 0
+                return {'returncode':r.returncode,'count':count,'passed':sum(line.endswith(' ... ok') for line in output.splitlines()),'output':output[:18000]}
+            except subprocess.TimeoutExpired:
+                return {'returncode':124,'count':0,'passed':0,'output':'Test execution timeout'}
+            finally:
+                subprocess.run(['docker','rm','-f',name],capture_output=True,timeout=15)
+        def execute(n,a):
+            if n=='list_files': return sorted([*SOURCES,'test_shop.py'])
+            if n=='read_file':
+                p=a['path']
+                if p not in [*SOURCES,'test_shop.py']: raise ValueError('Use exact relative filename from list_files, e.g. pricing.py')
+                return (root/p).read_text()
+            if n=='write_file':
+                p=a['path']; c=a['content']
+                if p not in SOURCES: raise ValueError('Only exact relative source filenames are writable')
+                if not isinstance(c,str) or len(c)>20000: raise ValueError('Invalid source content')
+                compile(c,p,'exec'); (root/p).write_text(c); return 'File updated'
+            if n=='run_tests': return run_tests()
+            raise ValueError('Unknown tool')
+        start=time.monotonic(); initial=run_tests(); print('INITIAL:',initial,flush=True)
+        if initial['count']!=20 or initial['returncode']!=1: raise RuntimeError('Invalid baseline; check Docker and tests')
+        messages=[{'role':'system','content':'You are an autonomous coding agent. Use exact relative filenames returned by list_files. Never modify tests. Stop after verifying all tests pass.'},{'role':'user','content':RULES}]
+        trace=[]; reason='iteration_limit'; verified=False
+        for step in range(1,31):
+            payload={'model':MODEL,'messages':messages,'tools':TOOLS,'stream':False,'think':False,'options':{'num_ctx':32768,'num_predict':2048,'temperature':0,'seed':42}}
+            req=urllib.request.Request(os.environ.get('OLLAMA_BENCH_URL', 'http://127.0.0.1:11434').rstrip('/') + '/api/chat',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
+            try:
+                with urllib.request.urlopen(req,timeout=300) as r: result=json.load(r)
+            except Exception as e:
+                trace.append({'step':step,'error':str(e)}); reason='api_error'; break
+            msg=result['message']; calls=msg.get('tool_calls') or []; messages.append(msg)
+            entry={'step':step,'response':result,'executions':[]}; trace.append(entry)
+            print('STEP',step,'CALLS',len(calls),'REASON',result.get('done_reason'),flush=True)
+            if result.get('done_reason')=='length': reason='token_limit'; break
+            if not calls:
+                reason='natural_stop'; print(msg.get('content',''),flush=True); break
+            for call in calls:
+                f=call['function']; n=f['name']; a=f['arguments']; print(n,a if n!='write_file' else {'path':a.get('path')},flush=True)
+                try: out=execute(n,a)
+                except Exception as e: out={'error':str(e)}
+                entry['executions'].append({'tool':n,'arguments':a,'output':out})
+                messages.append({'role':'tool','tool_name':n,'content':json.dumps(out)})
+                if n=='write_file' and out=='File updated': verified=False
+                if n=='run_tests': verified=out.get('returncode')==0 and out.get('count')==20 and out.get('passed')==20
+        final=run_tests()
+        report={'model':MODEL,'duration':time.monotonic()-start,'steps':len(trace),'stop_reason':reason,'agent_verified':verified,'initial_tests':initial,'final_tests':final,'tests_unchanged':(root/'test_shop.py').read_text()==TESTS,'final_sources':{p:(root/p).read_text() for p in SOURCES},'trace':trace}
+        path=FOLDER/(MODEL.replace(':','-').replace('/','-')+'-agentic-v2.json'); path.write_text(json.dumps(report,indent=2)); print('FINAL:',final,'\nDURATION:',report['duration'],'\nSTOP:',reason,'\nAGENT VERIFIED:',verified,'\nRESULT:',path,flush=True)
+
+if __name__=='__main__': main()

@@ -1,0 +1,55 @@
+```python
+import heapq
+import itertools
+
+class TaskQueue:
+    def __init__(self):
+        self.queue = []
+        self.ids = set()
+        self.completed_ids = set()
+        self.counter = itertools.count()
+
+    def add(self, task_id, priority, callback):
+        if task_id in self.ids or task_id in self.completed_ids:
+            return False
+        self.ids.add(task_id)
+        # Use -priority for max-heap behavior
+        # Use self.counter to preserve insertion order for equal priorities
+        heapq.heappush(
+            self.queue,
+            (-priority, next(self.counter), task_id, callback, 0)
+        )
+        return True
+
+    def run_next(self):
+        if not self.queue:
+            return None
+
+        neg_priority, count, task_id, callback, retries = heapq.heappop(self.queue)
+
+        try:
+            callback()
+            self.ids.remove(task_id)
+            self.completed_ids.add(task_id)
+            return task_id
+        except Exception:
+            if retries < 3:
+                heapq.heappush(
+                    self.queue,
+                    (neg_priority, count, task_id, callback, retries + 1)
+                )
+            else:
+                self.ids.remove(task_id)
+            return None
+```
+
+--- METRICS ---
+done_reason: stop
+total_duration: 48.271
+load_duration: 36.29
+prompt_eval_count: 340
+prompt_eval_duration: 1.035
+eval_count: 339
+eval_duration: 10.924
+prompt_eval_rate: 328.42 t/s
+eval_rate: 31.03 t/s

@@ -1,0 +1,7 @@
+Fixed the checkout project in source files only.
+
+- Corrected subtotal, discount threshold, VAT addition, shipping boundary, and ROUND_HALF_UP rounding.
+- Fixed stock reservation validation and exact-stock consumption.
+- Ensured checkout subtracts discounts before VAT and shipping.
+- All 20 tests pass with `python3 -m unittest -v`.
+- `git diff --check` passes.

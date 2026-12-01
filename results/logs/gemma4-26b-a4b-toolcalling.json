@@ -1,0 +1,188 @@
+[
+  {
+    "test": 1,
+    "prompt": "Read src/main.py.",
+    "expected_tool": "read_file",
+    "expected_arguments": {
+      "path": "src/main.py"
+    },
+    "passed": true,
+    "result": {
+      "model": "gemma4:26b-a4b",
+      "created_at": "2026-12-01T14:12:37.388673585Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_ecfnh6tj",
+            "function": {
+              "index": 0,
+              "name": "read_file",
+              "arguments": {
+                "path": "src/main.py"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 36712445979,
+      "load_duration": 35274248860,
+      "prompt_eval_count": 240,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 824477000,
+      "eval_count": 19,
+      "eval_duration": 596053000
+    }
+  },
+  {
+    "test": 2,
+    "prompt": "Find references to TaskQueue.",
+    "expected_tool": "search_code",
+    "expected_arguments": {
+      "query": "TaskQueue"
+    },
+    "passed": true,
+    "result": {
+      "model": "gemma4:26b-a4b",
+      "created_at": "2026-12-01T14:12:38.629509368Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_le6chp0w",
+            "function": {
+              "index": 0,
+              "name": "search_code",
+              "arguments": {
+                "query": "TaskQueue"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1224970787,
+      "load_duration": 6927895,
+      "prompt_eval_count": 239,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 731103000,
+      "eval_count": 16,
+      "eval_duration": 481345000
+    }
+  },
+  {
+    "test": 3,
+    "prompt": "Run tests in tests/unit.",
+    "expected_tool": "run_tests",
+    "expected_arguments": {
+      "path": "tests/unit"
+    },
+    "passed": true,
+    "result": {
+      "model": "gemma4:26b-a4b",
+      "created_at": "2026-12-01T14:12:39.821709444Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_yefcvuso",
+            "function": {
+              "index": 0,
+              "name": "run_tests",
+              "arguments": {
+                "path": "tests/unit"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1191165136,
+      "load_duration": 1091648,
+      "prompt_eval_count": 240,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 710860000,
+      "eval_count": 17,
+      "eval_duration": 476629000
+    }
+  },
+  {
+    "test": 4,
+    "prompt": "Show the current Git working tree status.",
+    "expected_tool": "git_status",
+    "expected_arguments": {},
+    "passed": true,
+    "result": {
+      "model": "gemma4:26b-a4b",
+      "created_at": "2026-12-01T14:12:40.901349656Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_85xupktj",
+            "function": {
+              "index": 0,
+              "name": "git_status",
+              "arguments": {}
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1078772471,
+      "load_duration": 799202,
+      "prompt_eval_count": 241,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 723066000,
+      "eval_count": 9,
+      "eval_duration": 352643000
+    }
+  },
+  {
+    "test": 5,
+    "prompt": "List files in src/components.",
+    "expected_tool": "list_files",
+    "expected_arguments": {
+      "path": "src/components"
+    },
+    "passed": true,
+    "result": {
+      "model": "gemma4:26b-a4b",
+      "created_at": "2026-12-01T14:12:42.211642077Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_w22rypog",
+            "function": {
+              "index": 0,
+              "name": "list_files",
+              "arguments": {
+                "path": "src/components"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1309222074,
+      "load_duration": 1609674,
+      "prompt_eval_count": 240,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 709075000,
+      "eval_count": 17,
+      "eval_duration": 590767000
+    }
+  }
+]

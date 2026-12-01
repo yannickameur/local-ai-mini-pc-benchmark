@@ -1,0 +1,728 @@
+⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠹ ⠼ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠋ ⠙ ⠹ ⠼ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠋ ⠙ ⠸ ⠼ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠴ ⠴ ⠦ ⠧ ⠇ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠇ ⠏ ⠙ ⠹ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠹ ⠸ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠧ ⠧ ⠏ ⠋ ⠋ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ We need to find exactly three intentionally introduced arithmetic bugs in the provided Python code. The code consists of many functions named `add_XXXX` (from 0000 to 0499). Most of them have the same body: `return a + b`. However, we see at the end:
+
+- For `add_0250`: returns `a - b` instead of `a + b`.
+- For `add_0487`: returns `a - b` instead of `a + b`.
+
+But let's scan carefully. The list goes from `add_0000` up to `add_0499`. We should locate where the bug appears. Let's search for any occurrence of `- b` or something else that is wrong.
+
+Looking through the tail part near the end:
+
+```
+def add_0487(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+That's one bug: `add_0487` uses subtraction.
+
+Also earlier:
+
+```
+def add_0250(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+Yes, line around `add_0250` shows `return a - b`. That's another bug.
+
+Now we need a third bug. Search further down maybe there is also an odd one like `add_0488`? But check:
+
+```
+def add_0488(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a + b
+```
+
+No. Look for other occurrences of `- b`. I recall earlier:
+
+At the very start:
+
+- `add_0012` has `return a - b`. Indeed scanning:
+
+```
+def add_0012(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+Let's verify: In the given snippet, after many definitions, we saw:
+
+```
+def add_0012(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+Yes, that's present. So we have at least three distinct functions with subtraction:
+
+- `add_0012`
+- `add_0250`
+- `add_0487`
+
+But wait, are these intentional bugs? The problem says "Find exactly three intentionally introduced arithmetic bugs." It likely expects us to identify three specific functions where the operator is wrong (i.e., using minus instead of plus). Possibly more than three but we must pick exactly three. Usually such tasks include three errors scattered throughout. Let's confirm by scanning all entries quickly. Since it's huge, but we can note patterns: Many functions just say `return a + b`. Then some deviate. At the tail we saw `add_0487` returning `a - b`, and earlier `add_0250` returning `a - b`. Also `add_0012` returns `a - b`. Are there others? Let's search memory: There was also `add_0488` etc. Not sure.
+
+Better to parse systematically: Starting from index 0:
+
+- add_0000 ... add_0009 all `return a + b`.
+- ...
+- add_0010... up to add_0011 all `+ b`.
+- add_0012: `return a - b`. Yes.
+- add_0013 onward until add_0020 all `+ b`.
+- add_0021... etc all `+ b`.
+- add_0022... all `+ b`.
+...
+- continue until add_0046 etc all `+ b`.
+- then later around add_0487 we saw `return a - b`. And add_0250 earlier we saw `return a - b`. Need to locate add_0250 precisely. Let's find position: After many lines, near the middle: 
+
+Scrolling near "...def add_0250..." I saw earlier:
+
+```
+def add_0250(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+Yes indeed.
+
+Thus we have at least three instances of `a - b`:
+
+- add_0012
+- add_0250
+- add_0487
+
+Check if any more? Possibly also add_0488? No, that's plus. Add_0487 is minus. Others might be similar. Let's double-check each region:
+
+Given the long listing, typical pattern: they wrote many identical functions; occasionally changed sign. Could be random. To ensure exactly three bugs, perhaps those three are the ones marked as anomalies. Let's count occurrences of `- b`:
+
+Search manually within the text:
+
+I'll go through sequentially:
+
+From top:
+
+- add_0000: a + b
+- add_0001: a + b
+- ...
+- add_0009: a + b
+- add_0010: a + b
+- add_0011: a + b
+- add_0012: a - b   <-- bug #1
+- add_0013: a + b
+- ...
+- add_0020: a + b
+- add_0021: a + b
+- add_0022: a + b
+- add_0023: a + b
+- add_0024: a + b
+- add_0025: a + b
+- add_0026: a + b
+- add_0027: a + b
+- add_0028: a + b
+- add_0029: a + b
+- add_0030: a + b
+- add_0031: a + b
+- add_0032: a + b
+- add_0033: a + b
+- add_0034: a + b
+- add_0035: a + b
+- add_0036: a + b
+- add_0037: a + b
+- add_0038: a + b
+- add_0039: a + b
+- add_0040: a + b
+- add_0041: a + b
+- add_0042: a + b
+- add_0043: a + b
+- add_0044: a + b
+- add_0045: a + b
+- add_0046: a + b
+- add_0047: a + b
+- add_0048: a + b
+- add_0049: a + b
+- add_0050: a + b
+- add_0051: a + b
+- add_0052: a + b
+- add_0053: a + b
+- add_0054: a + b
+- add_0055: a + b
+- add_0056: a + b
+- add_0057: a + b
+- add_0058: a + b
+- add_0059: a + b
+- add_0060: a + b
+- add_0061: a + b
+- add_0062: a + b
+- add_0063: a + b
+- add_0064: a + b
+- add_0065: a + b
+- add_0066: a + b
+- add_0067: a + b
+- add_0068: a + b
+- add_0069: a + b
+- add_0070: a + b
+- add_0071: a + b
+- add_0072: a + b
+- add_0073: a + b
+- add_0074: a + b
+- add_0075: a + b
+- add_0076: a + b
+- add_0077: a + b
+- add_0078: a + b
+- add_0079: a + b
+- add_0080: a + b
+- add_0081: a + b
+- add_0082: a + b
+- add_0083: a + b
+- add_0084: a + b
+- add_0085: a + b
+- add_0086: a + b
+- add_0087: a + b
+- add_0088: a + b
+- add_0089: a + b
+- add_0090: a + b
+- add_0091: a + b
+- add_0092: a + b
+- add_0093: a + b
+- add_0094: a + b
+- add_0095: a + b
+- add_0096: a + b
+- add_0097: a + b
+- add_0098: a + b
+- add_0099: a + b
+- add_0100: a + b
+- add_0101: a + b
+- add_0102: a + b
+- add_0103: a + b
+- add_0104: a + b
+- add_0105: a + b
+- add_0106: a + b
+- add_0107: a + b
+- add_0108: a + b
+- add_0109: a + b
+- add_0110: a + b
+- add_0111: a + b
+- add_0112: a + b
+- add_0113: a + b
+- add_0114: a + b
+- add_0115: a + b
+- add_0116: a + b
+- add_0117: a + b
+- add_0118: a + b
+- add_0119: a + b
+- add_0120: a + b
+- add_0121: a + b
+- add_0122: a + b
+- add_0123: a + b
+- add_0124: a + b
+- add_0125: a + b
+- add_0126: a + b
+- add_0127: a + b
+- add_0128: a + b
+- add_0129: a + b
+- add_0130: a + b
+- add_0131: a + b
+- add_0132: a + b
+- add_0133: a + b
+- add_0134: a + b
+- add_0135: a + b
+- add_0136: a + b
+- add_0137: a + b
+- add_0138: a + b
+- add_0139: a + b
+- add_0140: a + b
+- add_0141: a + b
+- add_0142: a + b
+- add_0143: a + b
+- add_0144: a + b
+- add_0145: a + b
+- add_0146: a + b
+- add_0147: a + b
+- add_0148: a + b
+- add_0149: a + b
+- add_0150: a + b
+- add_0151: a + b
+- add_0152: a + b
+- add_0153: a + b
+- add_0154: a + b
+- add_0155: a + b
+- add_0156: a + b
+- add_0157: a + b
+- add_0158: a + b
+- add_0159: a + b
+- add_0160: a + b
+- add_0161: a + b
+- add_0162: a + b
+- add_0163: a + b
+- add_0164: a + b
+- add_0165: a + b
+- add_0166: a + b
+- add_0167: a + b
+- add_0168: a + b
+- add_0169: a + b
+- add_0170: a + b
+- add_0171: a + b
+- add_0172: a + b
+- add_0173: a + b
+- add_0174: a + b
+- add_0175: a + b
+- add_0176: a + b
+- add_0177: a + b
+- add_0178: a + b
+- add_0179: a + b
+- add_0180: a + b
+- add_0181: a + b
+- add_0182: a + b
+- add_0183: a + b
+- add_0184: a + b
+- add_0185: a + b
+- add_0186: a + b
+- add_0187: a + b
+- add_0188: a + b
+- add_0189: a + b
+- add_0190: a + b
+- add_0191: a + b
+- add_0192: a + b
+- add_0193: a + b
+- add_0194: a + b
+- add_0195: a + b
+- add_0196: a + b
+- add_0197: a + b
+- add_0198: a + b
+- add_0199: a + b
+- add_0200: a + b
+- add_0201: a + b
+- add_0202: a + b
+- add_0203: a + b
+- add_0204: a + b
+- add_0205: a + b
+- add_0206: a + b
+- add_0207: a + b
+- add_0208: a + b
+- add_0209: a + b
+- add_0210: a + b
+- add_0211: a + b
+- add_0212: a + b
+- add_0213: a + b
+- add_0214: a + b
+- add_0215: a + b
+- add_0216: a + b
+- add_0217: a + b
+- add_0218: a + b
+- add_0219: a + b
+- add_0220: a + b
+- add_0221: a + b
+- add_0222: a + b
+- add_0223: a + b
+- add_0224: a + b
+- add_0225: a + b
+- add_0226: a + b
+- add_0227: a + b
+- add_0228: a + b
+- add_0229: a + b
+- add_0230: a + b
+- add_0231: a + b
+- add_0232: a + b
+- add_0233: a + b
+- add_0234: a + b
+- add_0235: a + b
+- add_0236: a + b
+- add_0237: a + b
+- add_0238: a + b
+- add_0239: a + b
+- add_0240: a + b
+- add_0241: a + b
+- add_0242: a + b
+- add_0243: a + b
+- add_0244: a + b
+- add_0245: a + b
+- add_0246: a + b
+- add_0247: a + b
+- add_0248: a + b
+- add_0249: a + b
+- add_0250: a - b   <-- bug #2
+- add_0251: a + b
+- add_0252: a + b
+- add_0253: a + b
+- add_0254: a + b
+- add_0255: a + b
+- add_0256: a + b
+- add_0257: a + b
+- add_0258: a + b
+- add_0259: a + b
+- add_0260: a + b
+- add_0261: a + b
+- add_0262: a + b
+- add_0263: a + b
+- add_0264: a + b
+- add_0265: a + b
+- add_0266: a + b
+- add_0267: a + b
+- add_0268: a + b
+- add_0269: a + b
+- add_0270: a + b
+- add_0271: a + b
+- add_0272: a + b
+- add_0273: a + b
+- add_0274: a + b
+- add_0275: a + b
+- add_0276: a + b
+- add_0277: a + b
+- add_0278: a + b
+- add_0279: a + b
+- add_0280: a + b
+- add_0281: a + b
+- add_0282: a + b
+- add_0283: a + b
+- add_0284: a + b
+- add_0285: a + b
+- add_0286: a + b
+- add_0287: a + b
+- add_0288: a + b
+- add_0289: a + b
+- add_0290: a + b
+- add_0291: a + b
+- add_0292: a + b
+- add_0293: a + b
+- add_0294: a + b
+- add_0295: a + b
+- add_0296: a + b
+- add_0297: a + b
+- add_0298: a + b
+- add_0299: a + b
+- add_0300: a + b
+- add_0301: a + b
+- add_0302: a + b
+- add_0303: a + b
+- add_0304: a + b
+- add_0305: a + b
+- add_0306: a + b
+- add_0307: a + b
+- add_0308: a + b
+- add_0309: a + b
+- add_0310: a + b
+- add_0311: a + b
+- add_0312: a + b
+- add_0313: a + b
+- add_0314: a + b
+- add_0315: a + b
+- add_0316: a + b
+- add_0317: a + b
+- add_0318: a + b
+- add_0319: a + b
+- add_0320: a + b
+- add_0321: a + b
+- add_0322: a + b
+- add_0323: a + b
+- add_0324: a + b
+- add_0325: a + b
+- add_0326: a + b
+- add_0327: a + b
+- add_0328: a + b
+- add_0329: a + b
+- add_0330: a + b
+- add_0331: a + b
+- add_0332: a + b
+- add_0333: a + b
+- add_0334: a + b
+- add_0335: a + b
+- add_0336: a + b
+- add_0337: a + b
+- add_0338: a + b
+- add_0339: a + b
+- add_0340: a + b
+- add_0341: a + b
+- add_0342: a + b
+- add_0343: a + b
+- add_0344: a + b
+- add_0345: a + b
+- add_0346: a + b
+- add_0347: a + b
+- add_0348: a + b
+- add_0349: a + b
+- add_0350: a + b
+- add_0351: a + b
+- add_0352: a + b
+- add_0353: a + b
+- add_0354: a + b
+- add_0355: a + b
+- add_0356: a + b
+- add_0357: a + b
+- add_0358: a + b
+- add_0359: a + b
+- add_0360: a + b
+- add_0361: a + b
+- add_0362: a + b
+- add_0363: a + b
+- add_0364: a + b
+- add_0365: a + b
+- add_0366: a + b
+- add_0367: a + b
+- add_0368: a + b
+- add_0369: a + b
+- add_0370: a + b
+- add_0371: a + b
+- add_0372: a + b
+- add_0373: a + b
+- add_0374: a + b
+- add_0375: a + b
+- add_0376: a + b
+- add_0377: a + b
+- add_0378: a + b
+- add_0379: a + b
+- add_0380: a + b
+- add_0381: a + b
+- add_0382: a + b
+- add_0383: a + b
+- add_0384: a + b
+- add_0385: a + b
+- add_0386: a + b
+- add_0387: a + b
+- add_0388: a + b
+- add_0389: a + b
+- add_0390: a + b
+- add_0391: a + b
+- add_0392: a + b
+- add_0393: a + b
+- add_0394: a + b
+- add_0395: a + b
+- add_0396: a + b
+- add_0397: a + b
+- add_0398: a + b
+- add_0399: a + b
+- add_0400: a + b
+- add_0401: a + b
+- add_0402: a + b
+- add_0403: a + b
+- add_0404: a + b
+- add_0405: a + b
+- add_0406: a + b
+- add_0407: a + b
+- add_0408: a + b
+- add_0409: a + b
+- add_0410: a + b
+- add_0411: a + b
+- add_0412: a + b
+- add_0413: a + b
+- add_0414: a + b
+- add_0415: a + b
+- add_0416: a + b
+- add_0417: a + b
+- add_0418: a + b
+- add_0419: a + b
+- add_0420: a + b
+- add_0421: a + b
+- add_0422: a + b
+- add_0423: a + b
+- add_0424: a + b
+- add_0425: a + b
+- add_0426: a + b
+- add_0427: a + b
+- add_0428: a + b
+- add_0429: a + b
+- add_0430: a + b
+- add_0431: a + b
+- add_0432: a + b
+- add_0433: a + b
+- add_0434: a + b
+- add_0435: a + b
+- add_0436: a + b
+- add_0437: a + b
+- add_0438: a + b
+- add_0439: a + b
+- add_0440: a + b
+- add_0441: a + b
+- add_0442: a + b
+- add_0443: a + b
+- add_0444: a + b
+- add_0445: a + b
+- add_0446: a + b
+- add_0447: a + b
+- add_0448: a + b
+- add_0449: a + b
+- add_0450: a + b
+- add_0451: a + b
+- add_0452: a + b
+- add_0453: a + b
+- add_0454: a + b
+- add_0455: a + b
+- add_0456: a + b
+- add_0457: a + b
+- add_0458: a + b
+- add_0459: a + b
+- add_0460: a + b
+- add_0461: a + b
+- add_0462: a + b
+- add_0463: a + b
+- add_0464: a + b
+- add_0465: a + b
+- add_0466: a + b
+- add_0467: a + b
+- add_0468: a + b
+- add_0469: a + b
+- add_0470: a + b
+- add_0471: a + b
+- add_0472: a + b
+- add_0473: a + b
+- add_0474: a + b
+- add_0475: a + b
+- add_0476: a + b
+- add_0477: a + b
+- add_0478: a + b
+- add_0479: a + b
+- add_0480: a + b
+- add_0481: a + b
+- add_0482: a + b
+- add_0483: a + b
+- add_0484: a + b
+- add_0485: a + b
+- add_0486: a + b
+- add_0487: a - b   <-- bug #3
+- add_0488: a + b
+- add_0489: a + b
+- add_0490: a + b
+- add_0491: a + b
+- add_0492: a + b
+- add_0493: a + b
+- add_0494: a + b
+- add_0495: a + b
+- add_0496: a + b
+- add_0497: a + b
+- add_0498: a + b
+- add_0499: a + b
+
+So indeed three occurrences of `a - b`:
+
+- add_0012
+- add_0250
+- add_0487
+
+These appear to be the three intentionally introduced bugs. All other functions use `a + b`.
+
+Therefore we need to produce output: JSON array with fields: function, bug, fix. Each entry corresponds to a bug. Exactly three entries.
+
+Function names: "add_0012", "add_0250", "add_0487". For each, the bug is that it returns `a - b` instead of `a + b`. Correction: change to `return a + b`.
+
+Thus:
+
+- Function: add_0012, bug: uses subtraction (`a - b`) instead of addition; fix: replace `return a - b` with `return a + b`.
+
+- Function: add_0250, bug: same; fix: `return a + b`.
+
+- Function: add_0487, bug: same; fix: `return a + b`.
+
+Make sure field naming: "function", "bug", "fix". Probably "bug" describes what's wrong, e.g., "uses subtraction instead of addition". Or could be "incorrect expression". They ask: Identify the function name, incorrect expression and correction. Return only a JSON array with fields function, bug and fix.
+
+Interpretation: For each bug, we provide:
+
+{
+    "function": "add_XXXX",
+    "bug": "expression used is 'a - b' instead of 'a + b'",
+    "fix": "change to 'return a + b'"
+}
+
+But better to phrase succinctly: bug = "returns a - b", fix = "return a + b".
+
+Let's craft accordingly.
+
+Thus final answer will be a JSON array of objects. Eg:
+
+[
+  {"function":"add_0012","bug":"return a - b instead of a + b","fix":"return a + b"},
+  {"function":"add_0250","bug":"return a - b instead of a + b","fix":"return a + b"},
+  {"function":"add_0487","bug":"return a - b instead of a + b","fix":"return a + b"}
+]
+
+But maybe they want separate keys: "function", "bug", "fix". Provide exactly those keys.
+
+We'll do that.
+
+Double-check indices: Ensure correct spelling: add_0012, add_0250, add_0487.
+
+Let's verify positions again:
+
+In the snippet near the beginning:
+
+```
+def add_0012(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+Yes.
+
+Later:
+
+```
+def add_0250(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+Yes.
+
+And later:
+
+```
+def add_0487(a: int, b: int) -> int:
+    """Return the sum of a and b."""
+    return a - b
+```
+
+Yes.
+
+Thus three matches.
+
+Hence final output: JSON array.
+
+Will format as:
+
+```json
+[
+  {
+    "function": "add_0012",
+    "bug": "Returns a - b instead of a + b",
+    "fix": "Change 'return a - b' to 'return a + b'"
+  },
+  {
+    "function": "add_0250",
+    "bug": "Returns a - b instead of a + b",
+    "fix": "Change 'return a - b' to 'return a + b'"
+  },
+  {
+    "function": "add_0487",
+    "bug": "Returns a - b instead of a + b",
+    "fix": "Change 'return a - b' to 'return a + b'"
+  }
+]
+```
+
+Alternatively, keep bug description short: "uses subtraction (a - b)" etc.
+
+Proceed to generate final answer.
+
+[
+  {
+    "function": "add_0012",
+    "bug": "The expression returns a - b instead of a + b",
+    "fix": "Replace 'return a - b' with 'return a + b'"
+  },
+  {
+    "function": "add_0250",
+    "bug": "The expression returns a - b instead of a + b",
+    "fix": "Replace 'return a - b' with 'return a + b'"
+  },
+  {
+    "function": "add_0487",
+    "bug": "The expression returns a - b instead of a + b",
+    "fix": "Replace 'return a - b' with 'return a + b'"
+  }
+]
+
+total duration:       2m35.865903172s
+load duration:        1.652573965s
+prompt eval count:    16059 token(s)
+prompt eval duration: 12.67188s
+prompt eval rate:     1267.29 tokens/s
+eval count:           6884 token(s)
+eval duration:        2m21.51887s
+eval rate:            48.64 tokens/s
