@@ -1,5 +1,7 @@
 # Local AI Mini-PC Benchmark — Jarvis
 
+Français | [English](README.en.md)
+
 Campagne expérimentale du 29 novembre au 1er décembre 2026. Objectif : identifier les modèles locaux utilisables pour le développement et d'autres métiers de l'IA sur un mini-PC de moins de 400 € (budget déclaré, prix d'achat non documenté ici).
 
 **Ce dépôt est une première archive de reproductibilité, non un classement universel des LLM.** Tous les modèles n'ont pas réalisé toutes les épreuves. Les résultats négatifs sont conservés.
@@ -68,12 +70,13 @@ Dans un deuxième terminal, lancer `bash scripts/monitor.sh | tee new-results/me
 ## Contenu et traçabilité
 
 - `scripts/` : scripts V2/V3 adaptés et script de surveillance.
-- `prompts/` : corpus long original et prompts LRU/BugFix retranscrits.
+- `scripts/historical/` : scripts historiques [BugFix](scripts/historical/run.py), [Tool Calling](scripts/historical/toolcalling.py) et [Agentic V1](scripts/historical/agentic.py), importés avec anonymisation des valeurs propres à la machine.
+- `prompts/` : corpus long original, prompts LRU/BugFix retranscrits et [prompt BugFix original](prompts/bugfix-original.txt).
 - `results/logs/` : traces de benchmark disponibles, anonymisées sur certains chemins, noms de machine et identifiants de session ; codes ANSI supprimés des journaux texte.
 - `results/data/` : CSV de synthèse et séries temporelles. Les métriques V3 ont été recalculées depuis les journaux et JSON/JSONL originaux. Les débits LRU et la série contexte incluent des mesures historiques retranscrites.
 - `charts/` : quatre graphiques PNG.
 
-À compléter depuis Jarvis : sources originales `run.py`, `toolcalling.py`, `agentic.py`, journaux de sortie LRU manquants et, si disponibles, tests indépendants de BugFix, commandes exactes Codex, empreintes des modèles et de l'image Docker, dates/prix d'achat. Ne pas publier de fichiers de configuration personnels, de clés, de logs hors benchmark ou de secrets.
+À compléter depuis Jarvis, si disponibles : journaux de sortie LRU manquants, tests indépendants de BugFix, commandes exactes Codex, empreintes des modèles et de l'image Docker, dates/prix d'achat. Ne pas publier de fichiers de configuration personnels, de clés, de logs hors benchmark ou de secrets.
 
 ## Perspectives
 
@@ -87,7 +90,9 @@ Campagne sur une machine et peu de répétitions, essentiellement Python. Les pr
 
 [MIT](LICENSE) pour les scripts et la documentation originaux du projet. Les résultats expérimentaux sont partagés pour la reproductibilité, dans la mesure des droits détenus par les contributeurs. Cette licence ne s'étend pas aux poids, logiciels ou marques des modèles tiers ni à leurs licences propres.
 
-## Import des sources historiques
+## Archives des sources historiques
 
-Sur Jarvis, `python3 scripts/import_jarvis_sources.py ~/aido-benchmarks` importe les trois scripts historiques manquants et le prompt BugFix d'origine, avec remplacement des chemins et adresses spécifiques à Jarvis. Relire les fichiers avant publication. Le script historique Agentic V1 exécute du code généré sur l'hôte : le conserver pour la traçabilité, **ne pas l'exécuter hors environnement isolé**. Les scripts historiques n'ont pas été validés après adaptation. Les versions V2 et V3 publiables restent dans `scripts/`.
+Les trois scripts historiques et le prompt BugFix original ont déjà été importés depuis Jarvis. Le script facultatif `python3 scripts/import_jarvis_sources.py ~/aido-benchmarks` est conservé pour documenter l'importation et l'anonymisation des chemins et adresses spécifiques à la machine. Il n'est pas nécessaire de l'exécuter pour disposer des sources publiées.
+
+Le script historique Agentic V1 exécute du code généré sur l'hôte : le conserver pour la traçabilité, **ne pas l'exécuter hors environnement isolé**. Les scripts historiques n'ont pas été validés après adaptation et peuvent encore nécessiter leur organisation de répertoires d'origine. Les versions V2 et V3 adaptées dans `scripts/` restent celles à utiliser pour la procédure de reproduction documentée.
 
