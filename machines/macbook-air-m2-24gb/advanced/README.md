@@ -48,6 +48,8 @@ Avec les deux variantes Qwen installées, Docker Desktop actif, l’image `pytho
 
 [Suivi Docker Desktop à 2 Gio](docker-2g/README.md)
 
+[Dernière qualification MacBook Air M2](final/README.md)
+
 <!-- auto -->
 
 | Machine | Total s | Ollama s | Chargement s | Préremplissage s | Décodage s | Entrée | Cache | Hors cache | Sortie | Req. | Outils | Hors Ollama s |

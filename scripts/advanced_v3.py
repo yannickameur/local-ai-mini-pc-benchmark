@@ -1,5 +1,6 @@
 """Measure request and Docker wall time around the unchanged Agentic V3 task."""
 import json
+import os
 from pathlib import Path
 import runpy
 import subprocess
@@ -17,6 +18,7 @@ def main():
     events = []
     launch = subprocess.run
     open_url = urllib.request.urlopen
+    context = os.environ.get("ADVANCED_NUM_CTX")
 
     def timed(kind, operation, *args, **kwargs):
         now = time.monotonic()
@@ -32,6 +34,10 @@ def main():
 
     def request(req, *args, **kwargs):
         # V3 uses a non-streaming response. Measure opening and reading separately.
+        if context:
+            payload = json.loads(req.data)
+            payload["options"]["num_ctx"] = int(context)
+            req.data = json.dumps(payload).encode()
         response = timed("http_open", open_url, req, *args, **kwargs)
 
         class TimedResponse:

@@ -1,0 +1,134 @@
+[
+  {
+    "kind": "docker_image",
+    "seconds": 0.04655995899999999
+  },
+  {
+    "kind": "docker_run",
+    "seconds": 0.24485079099999996
+  },
+  {
+    "kind": "docker_rm",
+    "seconds": 0.025519124999999976
+  },
+  {
+    "kind": "http_open",
+    "seconds": 3.751429375
+  },
+  {
+    "kind": "http_read",
+    "seconds": 4.312500000036579e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 7.8054732079999996
+  },
+  {
+    "kind": "http_read",
+    "seconds": 7.520799999838346e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 15.801852167
+  },
+  {
+    "kind": "http_read",
+    "seconds": 7.07499999990091e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 4.298456750000003
+  },
+  {
+    "kind": "http_read",
+    "seconds": 6.704099999410573e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 5.674046666999999
+  },
+  {
+    "kind": "http_read",
+    "seconds": 4.529099999928121e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 2.9679469160000025
+  },
+  {
+    "kind": "http_read",
+    "seconds": 4.308399999786161e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 2.897102666000002
+  },
+  {
+    "kind": "http_read",
+    "seconds": 3.608300000479403e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 1.0252255000000048
+  },
+  {
+    "kind": "http_read",
+    "seconds": 3.858299999848214e-05
+  },
+  {
+    "kind": "docker_run",
+    "seconds": 0.29930570799999856
+  },
+  {
+    "kind": "docker_rm",
+    "seconds": 0.019983374999995362
+  },
+  {
+    "kind": "http_open",
+    "seconds": 13.087427000000005
+  },
+  {
+    "kind": "http_read",
+    "seconds": 6.941600000232029e-05
+  },
+  {
+    "kind": "http_open",
+    "seconds": 1.757713833000004
+  },
+  {
+    "kind": "http_read",
+    "seconds": 3.983299999532619e-05
+  },
+  {
+    "kind": "docker_run",
+    "seconds": 0.2773329589999989
+  },
+  {
+    "kind": "docker_rm",
+    "seconds": 0.028777583000000106
+  },
+  {
+    "kind": "http_open",
+    "seconds": 11.039180707999996
+  },
+  {
+    "kind": "http_read",
+    "seconds": 5.674999999882857e-05
+  },
+  {
+    "kind": "docker_run",
+    "seconds": 0.2794550000000129
+  },
+  {
+    "kind": "docker_rm",
+    "seconds": 0.024926833000009196
+  },
+  {
+    "kind": "docker_run",
+    "seconds": 0.2629209170000024
+  },
+  {
+    "kind": "docker_rm",
+    "seconds": 0.018021875000002296
+  }
+]

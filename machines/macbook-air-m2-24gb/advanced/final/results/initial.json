@@ -1,0 +1,20 @@
+{
+  "docker": {
+    "cpus": 2,
+    "memory_bytes": 2062344192
+  },
+  "system": {
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   171091.\nPages active:                                 473817.\nPages inactive:                               705423.\nPages speculative:                             14725.\nPages throttled:                                   0.\nPages wired down:                             121587.\nPages purgeable:                               13072.\n\"Translation faults\":                      319079373.\nPages copy-on-write:                        19036864.\nPages zero filled:                         206756787.\nPages reactivated:                           5367948.\nPages purged:                                1297867.\nFile-backed pages:                            791583.\nAnonymous pages:                              402382.\nPages stored in compressor:                    94126.\nPages occupied by compressor:                  36745.\nDecompressions:                              7008305.\nCompressions:                                8875900.\nPageins:                                    33134288.\nPageouts:                                      41966.\nSwapins:                                      357118.\nSwapouts:                                     520851.\n",
+    "pressure": "The system has 25769803776 (1572864 pages with a page size of 16384).\nSystem-wide memory free percentage: 89%\n",
+    "swap": "total = 4096.00M  used = 2441.31M  free = 1654.69M  (encrypted)\n",
+    "docker_vm_configured_bytes": "2062344192\n",
+    "docker_process_rss_kib": [
+      37776,
+      157680,
+      34784
+    ]
+  },
+  "boot_time": "{ sec = 1794877687, usec = 837797 } Tue Nov 17 02:08:07 2026",
+  "ollama_loaded": 0,
+  "reboot_initiated": false
+}

@@ -48,6 +48,8 @@ With both Qwen variants installed, Docker Desktop running, the local `python:3.1
 
 [2 GiB Docker Desktop follow-up](docker-2g/README.en.md)
 
+[Final MacBook Air M2 qualification](final/README.en.md)
+
 <!-- auto -->
 
 | Machine | Total s | Ollama s | Load s | Prefill s | Decode s | In | Cached | Uncached | Out | Req. | Tools | Outside s |

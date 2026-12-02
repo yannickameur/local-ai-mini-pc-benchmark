@@ -143,3 +143,5 @@ GPT-5.6 Luna Low remains the historical remote reference for Agentic V3. Any med
 [Complementary MacBook Air M2 campaign](../machines/macbook-air-m2-24gb/advanced/README.en.md)
 
 [2 GiB Docker Desktop follow-up](../machines/macbook-air-m2-24gb/advanced/docker-2g/README.en.md)
+
+[Final MacBook Air M2 qualification and recommendations](../machines/macbook-air-m2-24gb/advanced/final/README.en.md)

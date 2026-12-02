@@ -1,0 +1,24 @@
+{
+  "changed_sources": [
+    "pricing.py",
+    "money.py",
+    "tax.py",
+    "inventory.py",
+    "shipping.py",
+    "orders.py"
+  ],
+  "public_function_signatures_match": true,
+  "test_fixtures_unchanged": true,
+  "test_sha256": {
+    "test_shop.py": "0ad752589c3c593319b28b841435fb9b51fc97205c7bb6838cc4a7c2b43d58e9",
+    "test_hidden.py": "a0fe18a834ec829d100eb608542fed055f19f97a3f3b373415765d0edff02d47"
+  },
+  "visible": {
+    "returncode": 0,
+    "output": "test_01_subtotal (test_shop.Tests.test_01_subtotal) ... ok\ntest_02_zero (test_shop.Tests.test_02_zero) ... ok\ntest_03_discount_below (test_shop.Tests.test_03_discount_below) ... ok\ntest_04_discount_boundary (test_shop.Tests.test_04_discount_boundary) ... ok\ntest_05_discount_above (test_shop.Tests.test_05_discount_above) ... ok\ntest_06_round_half_up (test_shop.Tests.test_06_round_half_up) ... ok\ntest_07_round_down (test_shop.Tests.test_07_round_down) ... ok\ntest_08_round_negative (test_shop.Tests.test_08_round_negative) ... ok\ntest_09_tax_default (test_shop.Tests.test_09_tax_default) ... ok\ntest_10_tax_zero (test_shop.Tests.test_10_tax_zero) ... ok\ntest_11_tax_custom (test_shop.Tests.test_11_tax_custom) ... ok\ntest_12_reserve_partial (test_shop.Tests.test_12_reserve_partial) ... ok\ntest_13_reserve_exact (test_shop.Tests.test_13_reserve_exact) ... ok\ntest_14_reserve_zero (test_shop.Tests.test_14_reserve_zero) ... ok\ntest_15_reserve_insufficient (test_shop.Tests.test_15_reserve_insufficient) ... ok\ntest_16_shipping_below (test_shop.Tests.test_16_shipping_below) ... ok\ntest_17_shipping_boundary (test_shop.Tests.test_17_shipping_boundary) ... ok\ntest_18_checkout_small (test_shop.Tests.test_18_checkout_small) ... ok\ntest_19_checkout_discount (test_shop.Tests.test_19_checkout_discount) ... ok\ntest_20_checkout_shipping_net (test_shop.Tests.test_20_checkout_shipping_net) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.000s\n\nOK\n"
+  },
+  "hidden": {
+    "returncode": 0,
+    "output": "test_checkout_combined (test_hidden.Hidden.test_checkout_combined) ... ok\ntest_custom_tax (test_hidden.Hidden.test_custom_tax) ... ok\ntest_discount_below (test_hidden.Hidden.test_discount_below) ... ok\ntest_discount_fraction (test_hidden.Hidden.test_discount_fraction) ... ok\ntest_fractional_price (test_hidden.Hidden.test_fractional_price) ... ok\ntest_negative_reservation (test_hidden.Hidden.test_negative_reservation) ... ok\ntest_round_negative_tie (test_hidden.Hidden.test_round_negative_tie) ... ok\ntest_round_tie (test_hidden.Hidden.test_round_tie) ... ok\ntest_shipping_below_fraction (test_hidden.Hidden.test_shipping_below_fraction) ... ok\ntest_unknown_sku (test_hidden.Hidden.test_unknown_sku) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nOK\n"
+  }
+}

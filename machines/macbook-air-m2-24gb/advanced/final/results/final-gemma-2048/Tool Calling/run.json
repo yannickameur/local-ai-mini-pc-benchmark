@@ -1,0 +1,11 @@
+{
+  "model": "gemma4:26b-a4b",
+  "family": "Tool Calling",
+  "deadline_seconds": 420,
+  "status": "finished",
+  "report": "gemma4-26b-a4b-toolcalling.json",
+  "options": {
+    "num_ctx": 2048
+  },
+  "wall_seconds": 14.286876000000003
+}
