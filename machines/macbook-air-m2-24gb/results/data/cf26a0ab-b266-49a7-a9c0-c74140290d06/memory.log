@@ -1,0 +1,722 @@
+2026-12-02T06:18:55Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     7051.
+Pages active:                                 260856.
+Pages inactive:                               575116.
+Pages speculative:                              1032.
+Pages throttled:                                   0.
+Pages wired down:                             397727.
+Pages purgeable:                                2716.
+"Translation faults":                      148060288.
+Pages copy-on-write:                         7420954.
+Pages zero filled:                          93355203.
+Pages reactivated:                           3563631.
+Pages purged:                                 719773.
+File-backed pages:                            703925.
+Anonymous pages:                              133079.
+Pages stored in compressor:                   603017.
+Pages occupied by compressor:                 281606.
+Decompressions:                              1328306.
+Compressions:                                2593035.
+Pageins:                                    13932708.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=5030674432
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.1 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.1
+3627408 6.5
+2026-12-02T06:18:56Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4176.
+Pages active:                                 250981.
+Pages inactive:                               576414.
+Pages speculative:                              1845.
+Pages throttled:                                   0.
+Pages wired down:                             409140.
+Pages purgeable:                                 259.
+"Translation faults":                      148082534.
+Pages copy-on-write:                         7422564.
+Pages zero filled:                          93373701.
+Pages reactivated:                           3563631.
+Pages purged:                                 719801.
+File-backed pages:                            690468.
+Anonymous pages:                              138772.
+Pages stored in compressor:                   600307.
+Pages occupied by compressor:                 280832.
+Decompressions:                              1331043.
+Compressions:                                2593035.
+Pageins:                                    13935447.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 54%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=99
+"In use system memory"=5120327680
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627408 33.6
+2026-12-02T06:18:57Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4069.
+Pages active:                                 258219.
+Pages inactive:                               577198.
+Pages speculative:                              1912.
+Pages throttled:                                   0.
+Pages wired down:                             401538.
+Pages purgeable:                                2988.
+"Translation faults":                      148099180.
+Pages copy-on-write:                         7423846.
+Pages zero filled:                          93381158.
+Pages reactivated:                           3563631.
+Pages purged:                                 719805.
+File-backed pages:                            686311.
+Anonymous pages:                              151018.
+Pages stored in compressor:                   599165.
+Pages occupied by compressor:                 280452.
+Decompressions:                              1332187.
+Compressions:                                2593035.
+Pageins:                                    13936200.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4995923968
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627424 32.1
+2026-12-02T06:18:58Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4370.
+Pages active:                                 258075.
+Pages inactive:                               577400.
+Pages speculative:                              1912.
+Pages throttled:                                   0.
+Pages wired down:                             401517.
+Pages purgeable:                                 464.
+"Translation faults":                      148108107.
+Pages copy-on-write:                         7424814.
+Pages zero filled:                          93383953.
+Pages reactivated:                           3563636.
+Pages purged:                                 719811.
+File-backed pages:                            685007.
+Anonymous pages:                              152380.
+Pages stored in compressor:                   598081.
+Pages occupied by compressor:                 280114.
+Decompressions:                              1333268.
+Compressions:                                2593035.
+Pageins:                                    13936751.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4995137536
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627456 33.1
+2026-12-02T06:19:00Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    22472.
+Pages active:                                 248645.
+Pages inactive:                               575398.
+Pages speculative:                              2223.
+Pages throttled:                                   0.
+Pages wired down:                             398912.
+Pages purgeable:                                3015.
+"Translation faults":                      148118426.
+Pages copy-on-write:                         7426106.
+Pages zero filled:                          93386682.
+Pages reactivated:                           3563636.
+Pages purged:                                 719817.
+File-backed pages:                            685119.
+Anonymous pages:                              141147.
+Pages stored in compressor:                   592528.
+Pages occupied by compressor:                 275738.
+Decompressions:                              1334280.
+Compressions:                                2593035.
+Pageins:                                    13937808.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4953604096
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627472 28.4
+2026-12-02T06:19:01Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    22037.
+Pages active:                                 246422.
+Pages inactive:                               575510.
+Pages speculative:                              2338.
+Pages throttled:                                   0.
+Pages wired down:                             401478.
+Pages purgeable:                                 466.
+"Translation faults":                      148126200.
+Pages copy-on-write:                         7427072.
+Pages zero filled:                          93389332.
+Pages reactivated:                           3563636.
+Pages purged:                                 719817.
+File-backed pages:                            685408.
+Anonymous pages:                              138862.
+Pages stored in compressor:                   592135.
+Pages occupied by compressor:                 275603.
+Decompressions:                              1334663.
+Compressions:                                2593035.
+Pageins:                                    13938246.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4995661824
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627616 32.1
+2026-12-02T06:19:02Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    18982.
+Pages active:                                 248603.
+Pages inactive:                               575940.
+Pages speculative:                              3492.
+Pages throttled:                                   0.
+Pages wired down:                             401270.
+Pages purgeable:                                3028.
+"Translation faults":                      148148152.
+Pages copy-on-write:                         7430378.
+Pages zero filled:                          93394982.
+Pages reactivated:                           3563636.
+Pages purged:                                 719817.
+File-backed pages:                            687624.
+Anonymous pages:                              140411.
+Pages stored in compressor:                   590772.
+Pages occupied by compressor:                 275095.
+Decompressions:                              1336027.
+Compressions:                                2593035.
+Pageins:                                    13940306.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4995481600
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627632 17.8
+2026-12-02T06:19:03Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    17636.
+Pages active:                                 249886.
+Pages inactive:                               576051.
+Pages speculative:                              3776.
+Pages throttled:                                   0.
+Pages wired down:                             401268.
+Pages purgeable:                                3028.
+"Translation faults":                      148156888.
+Pages copy-on-write:                         7431339.
+Pages zero filled:                          93397711.
+Pages reactivated:                           3563636.
+Pages purged:                                 719817.
+File-backed pages:                            688153.
+Anonymous pages:                              141560.
+Pages stored in compressor:                   589479.
+Pages occupied by compressor:                 274771.
+Decompressions:                              1337079.
+Compressions:                                2593035.
+Pageins:                                    13940917.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4995661824
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627648 29.5
+2026-12-02T06:19:04Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    15397.
+Pages active:                                 251417.
+Pages inactive:                               576279.
+Pages speculative:                              4421.
+Pages throttled:                                   0.
+Pages wired down:                             401278.
+Pages purgeable:                                 507.
+"Translation faults":                      148168029.
+Pages copy-on-write:                         7432616.
+Pages zero filled:                          93401104.
+Pages reactivated:                           3563636.
+Pages purged:                                 719817.
+File-backed pages:                            689278.
+Anonymous pages:                              142839.
+Pages stored in compressor:                   588776.
+Pages occupied by compressor:                 274596.
+Decompressions:                              1337785.
+Compressions:                                2593035.
+Pageins:                                    13941803.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4995661824
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627664 30.1
+2026-12-02T06:19:05Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    15228.
+Pages active:                                 251627.
+Pages inactive:                               576287.
+Pages speculative:                              4426.
+Pages throttled:                                   0.
+Pages wired down:                             401277.
+Pages purgeable:                                5609.
+"Translation faults":                      148176495.
+Pages copy-on-write:                         7433904.
+Pages zero filled:                          93403849.
+Pages reactivated:                           3563636.
+Pages purged:                                 719817.
+File-backed pages:                            689318.
+Anonymous pages:                              143022.
+Pages stored in compressor:                   588650.
+Pages occupied by compressor:                 274543.
+Decompressions:                              1337911.
+Compressions:                                2593035.
+Pageins:                                    13942095.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4995661824
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.3 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627712 28.8
+2026-12-02T06:19:06Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4285.
+Pages active:                                 267176.
+Pages inactive:                               574555.
+Pages speculative:                              7091.
+Pages throttled:                                   0.
+Pages wired down:                             400486.
+Pages purgeable:                                 890.
+"Translation faults":                      148219770.
+Pages copy-on-write:                         7435170.
+Pages zero filled:                          93412113.
+Pages reactivated:                           3563645.
+Pages purged:                                 719827.
+File-backed pages:                            690262.
+Anonymous pages:                              158560.
+Pages stored in compressor:                   574888.
+Pages occupied by compressor:                 269795.
+Decompressions:                              1350024.
+Compressions:                                2593035.
+Pageins:                                    13954048.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4978589696
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627792 30.2
+2026-12-02T06:19:07Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3878.
+Pages active:                                 279712.
+Pages inactive:                               560230.
+Pages speculative:                              8436.
+Pages throttled:                                   0.
+Pages wired down:                             402008.
+Pages purgeable:                                3495.
+"Translation faults":                      148253847.
+Pages copy-on-write:                         7437741.
+Pages zero filled:                          93426274.
+Pages reactivated:                           3563669.
+Pages purged:                                 719853.
+File-backed pages:                            684019.
+Anonymous pages:                              164359.
+Pages stored in compressor:                   572801.
+Pages occupied by compressor:                 269124.
+Decompressions:                              1352108.
+Compressions:                                2593035.
+Pageins:                                    13962867.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4979146752
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627824 29.1
+2026-12-02T06:19:09Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     6377.
+Pages active:                                 280884.
+Pages inactive:                               557318.
+Pages speculative:                              8184.
+Pages throttled:                                   0.
+Pages wired down:                             401915.
+Pages purgeable:                                 987.
+"Translation faults":                      148280597.
+Pages copy-on-write:                         7438859.
+Pages zero filled:                          93435616.
+Pages reactivated:                           3563678.
+Pages purged:                                 719857.
+File-backed pages:                            681358.
+Anonymous pages:                              165028.
+Pages stored in compressor:                   571396.
+Pages occupied by compressor:                 268710.
+Decompressions:                              1353528.
+Compressions:                                2593035.
+Pageins:                                    13963981.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4979245056
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627840 28.2
+2026-12-02T06:19:10Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     3819.
+Pages active:                                 285118.
+Pages inactive:                               558241.
+Pages speculative:                              8424.
+Pages throttled:                                   0.
+Pages wired down:                             399230.
+Pages purgeable:                                6103.
+"Translation faults":                      148304958.
+Pages copy-on-write:                         7440142.
+Pages zero filled:                          93441748.
+Pages reactivated:                           3563680.
+Pages purged:                                 719861.
+File-backed pages:                            682982.
+Anonymous pages:                              168801.
+Pages stored in compressor:                   570841.
+Pages occupied by compressor:                 268556.
+Decompressions:                              1354087.
+Compressions:                                2593035.
+Pageins:                                    13965497.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 56%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4936761344
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627872 29.1
+2026-12-02T06:19:11Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4131.
+Pages active:                                 283390.
+Pages inactive:                               558726.
+Pages speculative:                              6846.
+Pages throttled:                                   0.
+Pages wired down:                             401754.
+Pages purgeable:                                3562.
+"Translation faults":                      148328082.
+Pages copy-on-write:                         7441108.
+Pages zero filled:                          93447801.
+Pages reactivated:                           3563680.
+Pages purged:                                 719918.
+File-backed pages:                            681980.
+Anonymous pages:                              166982.
+Pages stored in compressor:                   570801.
+Pages occupied by compressor:                 268541.
+Decompressions:                              1354126.
+Compressions:                                2593035.
+Pageins:                                    13965880.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4978982912
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627904 33.2
+2026-12-02T06:19:12Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4396.
+Pages active:                                 286102.
+Pages inactive:                               558743.
+Pages speculative:                              6360.
+Pages throttled:                                   0.
+Pages wired down:                             399265.
+Pages purgeable:                                3557.
+"Translation faults":                      148349345.
+Pages copy-on-write:                         7442400.
+Pages zero filled:                          93452589.
+Pages reactivated:                           3563682.
+Pages purged:                                 719920.
+File-backed pages:                            681515.
+Anonymous pages:                              169690.
+Pages stored in compressor:                   570748.
+Pages occupied by compressor:                 268522.
+Decompressions:                              1354167.
+Compressions:                                2593035.
+Pageins:                                    13966161.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 56%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4937449472
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627952 29.7
+2026-12-02T06:19:13Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4303.
+Pages active:                                 284478.
+Pages inactive:                               558956.
+Pages speculative:                              5424.
+Pages throttled:                                   0.
+Pages wired down:                             401791.
+Pages purgeable:                                6117.
+"Translation faults":                      148380510.
+Pages copy-on-write:                         7443688.
+Pages zero filled:                          93459167.
+Pages reactivated:                           3563684.
+Pages purged:                                 719974.
+File-backed pages:                            680879.
+Anonymous pages:                              167979.
+Pages stored in compressor:                   570399.
+Pages occupied by compressor:                 268436.
+Decompressions:                              1354516.
+Compressions:                                2593035.
+Pageins:                                    13966667.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 55%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4979589120
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3627952 30.0
+2026-12-02T06:19:14Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     6167.
+Pages active:                                 284376.
+Pages inactive:                               558988.
+Pages speculative:                              5104.
+Pages throttled:                                   0.
+Pages wired down:                             400504.
+Pages purgeable:                                1017.
+"Translation faults":                      148388499.
+Pages copy-on-write:                         7444649.
+Pages zero filled:                          93461833.
+Pages reactivated:                           3563684.
+Pages purged:                                 719978.
+File-backed pages:                            680735.
+Anonymous pages:                              167733.
+Pages stored in compressor:                   569815.
+Pages occupied by compressor:                 268249.
+Decompressions:                              1354982.
+Compressions:                                2593035.
+Pageins:                                    13967210.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 56%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4979179520
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3628000 27.3
+2026-12-02T06:19:15Z
+hw.memsize: 25769803776
+vm.swapusage: total = 1024.00M  used = 24.38M  free = 999.62M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     7743.
+Pages active:                                 282877.
+Pages inactive:                               558989.
+Pages speculative:                              5113.
+Pages throttled:                                   0.
+Pages wired down:                             400466.
+Pages purgeable:                                3574.
+"Translation faults":                      148396551.
+Pages copy-on-write:                         7445935.
+Pages zero filled:                          93464478.
+Pages reactivated:                           3563684.
+Pages purged:                                 719980.
+File-backed pages:                            680740.
+Anonymous pages:                              166239.
+Pages stored in compressor:                   569675.
+Pages occupied by compressor:                 268200.
+Decompressions:                              1355012.
+Compressions:                                2593035.
+Pageins:                                    13967475.
+Pageouts:                                      40520.
+Swapins:                                           0.
+Swapouts:                                       1560.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 56%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=4937269248
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL
+qwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     4096       mlx       4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+28048 0.0
+3628000 25.7

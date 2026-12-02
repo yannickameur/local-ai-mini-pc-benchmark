@@ -1,0 +1,22 @@
+{
+  "model": "qwen3.5:4b",
+  "runner": "mlx",
+  "fp16": {
+    "startup_setting_observed": true,
+    "short_control_passed": true,
+    "runner_cache_type_verified": false
+  },
+  "q8_0": {
+    "startup_setting_observed": true,
+    "short_control_passed": true,
+    "runner_cache_type_verified": false
+  },
+  "q4_0": {
+    "status": "not_run",
+    "reason": "effective support for this model and MLX runner was not established"
+  },
+  "flash_attention": {
+    "startup_setting_observed": true,
+    "runner_change_verified": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "model": "lfm3:1.7b",
+  "family": "LRU",
+  "context": 4096,
+  "profile": "single-model",
+  "repetition": 2,
+  "phase_requested": "warm",
+  "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+  "historical": true,
+  "status": "completed",
+  "deadline_seconds": 600,
+  "model_metadata": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "model_size_bytes": 1681354921,
+  "resident_before": [
+    {
+      "name": "lfm3:1.7b",
+      "model": "lfm3:1.7b",
+      "size": 1780801876,
+      "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T08:40:02.816048+01:00",
+      "size_vram": 1780801876,
+      "context_length": 4096,
+      "runner": "mlx"
+    }
+  ],
+  "options": {
+    "num_ctx": 4096
+  },
+  "resident": [
+    {
+      "name": "lfm3:1.7b",
+      "model": "lfm3:1.7b",
+      "size": 2006577492,
+      "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T08:42:11.102576+01:00",
+      "size_vram": 2006577492,
+      "context_length": 4096,
+      "runner": "mlx"
+    }
+  ],
+  "quality": {
+    "unfenced": false,
+    "lines": 85,
+    "syntax_valid": true,
+    "within_100_lines": true,
+    "model_tests": {
+      "returncode": 0,
+      "output": "test_basic_put_get (test_generated.TestLRUCache.test_basic_put_get) ... ok\ntest_capacity_limit (test_generated.TestLRUCache.test_capacity_limit) ... ok\ntest_concurrent_writes (test_generated.TestLRUCache.test_concurrent_writes) ... ok\ntest_missing_key (test_generated.TestLRUCache.test_missing_key) ... ok\ntest_thread_safety (test_generated.TestLRUCache.test_thread_safety) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    "independent_tests": {
+      "returncode": 0,
+      "output": "test_ordered_dictionary_and_reentrant_lock_instances (test_reference.CacheTests.test_ordered_dictionary_and_reentrant_lock_instances) ... ok\ntest_reads_refresh_recency (test_reference.CacheTests.test_reads_refresh_recency) ... ok\ntest_threaded_access (test_reference.CacheTests.test_threaded_access) ... ok\ntest_update_changes_value_and_recency (test_reference.CacheTests.test_update_changes_value_and_recency) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nOK\n"
+    }
+  },
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 125616572083,
+    "load_duration": 471041,
+    "prompt_eval_count": 54,
+    "prompt_eval_cached_count": 50,
+    "prompt_eval_duration": 118902041,
+    "eval_count": 5547,
+    "eval_duration": 125480708625
+  },
+  "wall_seconds": 126.22118950000001
+}

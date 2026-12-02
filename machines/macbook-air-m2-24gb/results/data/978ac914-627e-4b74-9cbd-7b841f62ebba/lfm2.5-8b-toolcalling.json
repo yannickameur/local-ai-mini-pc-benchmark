@@ -1,0 +1,188 @@
+[
+  {
+    "test": 1,
+    "prompt": "Read src/main.py.",
+    "expected_tool": "read_file",
+    "expected_arguments": {
+      "path": "src/main.py"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm2.5:8b",
+      "created_at": "2026-12-02T07:40:20.563191Z",
+      "message": {
+        "role": "assistant",
+        "content": "<think>\nThe user asks: \"Read src/main.py.\" We need to read the file. According to instructions, we have a tool `read_file` that reads a project file given its path. The path is \"src/main.py\". So we should call read_file with that path.\n\nWe must output only the tool call in JSON format within tool_call tags. No extra text. So:\n\n{\n  \"name\": \"read_file\",\n  \"arguments\": {\n    \"path\": \"src/main.py\"\n  }\n}\n\nThat's it.\n</think>\n",
+        "tool_calls": [
+          {
+            "id": "call_0sx4yrgy",
+            "function": {
+              "index": 0,
+              "name": "read_file",
+              "arguments": {
+                "path": "src/main.py"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3354974958,
+      "load_duration": 788852625,
+      "prompt_eval_count": 284,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 478448000,
+      "eval_count": 124,
+      "eval_duration": 2082770000
+    }
+  },
+  {
+    "test": 2,
+    "prompt": "Find references to TaskQueue.",
+    "expected_tool": "search_code",
+    "expected_arguments": {
+      "query": "TaskQueue"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm2.5:8b",
+      "created_at": "2026-12-02T07:40:22.691775Z",
+      "message": {
+        "role": "assistant",
+        "content": "<think>\nThe user asks: \"Find references to TaskQueue.\" Likely they want us to search the codebase for any occurrences of the string \"TaskQueue\". We have a tool `search_code` that can search for a symbol in the project. So we should call it with query \"TaskQueue\". No other parameters needed.\n\nThus answer: invoke search_code with query \"TaskQueue\".\n</think>\n",
+        "tool_calls": [
+          {
+            "id": "call_ghwqtoe8",
+            "function": {
+              "index": 0,
+              "name": "search_code",
+              "arguments": {
+                "query": "TaskQueue"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2127803708,
+      "load_duration": 474250,
+      "prompt_eval_count": 285,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 545668000,
+      "eval_count": 92,
+      "eval_duration": 1579553000
+    }
+  },
+  {
+    "test": 3,
+    "prompt": "Run tests in tests/unit.",
+    "expected_tool": "run_tests",
+    "expected_arguments": {
+      "path": "tests/unit"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm2.5:8b",
+      "created_at": "2026-12-02T07:40:26.185217Z",
+      "message": {
+        "role": "assistant",
+        "content": "<think>Okay, the user wants me to run tests in the tests/unit directory. Let me check the available tools.\n\nLooking at the tools provided, there's a function called run_tests which takes a path parameter. The description says it runs tests in a project directory. So if the user specified \"tests/unit\", that should be the path.\n\nI need to make sure the path is correct. The parameters for run_tests require a \"path\" string. Since the user mentioned \"tests/unit\", I'll use that as the path argument.\n\nNo other tools seem relevant here. The other functions like read_file or git_status don't apply to running tests. So the correct tool call is run_tests with path set to \"tests/unit\".</think>",
+        "tool_calls": [
+          {
+            "id": "call_iy8ny78u",
+            "function": {
+              "index": 0,
+              "name": "run_tests",
+              "arguments": {
+                "path": "tests/unit"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3491556959,
+      "load_duration": 1792459,
+      "prompt_eval_count": 286,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 554815000,
+      "eval_count": 167,
+      "eval_duration": 2930744000
+    }
+  },
+  {
+    "test": 4,
+    "prompt": "Show the current Git working tree status.",
+    "expected_tool": "git_status",
+    "expected_arguments": {},
+    "passed": true,
+    "result": {
+      "model": "lfm2.5:8b",
+      "created_at": "2026-12-02T07:40:29.186146Z",
+      "message": {
+        "role": "assistant",
+        "content": "<think>Okay, the user is asking to show the current Git working tree status. Let me check the available tools.\n\nLooking at the list of functions, there's one called git_status with no parameters required. The description says it shows the working tree status. Since the user specifically asked for that, I should call git_status. No arguments needed, so the tool call is straightforward. Just need to return the function name and empty arguments. Let me make sure there's no other function that could be relevant. The other tools are read_file, search_code, run_tests, which don't relate to Git status. Yep, git_status is the right choice here.</think>",
+        "tool_calls": [
+          {
+            "id": "call_59y39n5p",
+            "function": {
+              "index": 0,
+              "name": "git_status",
+              "arguments": {}
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3000237792,
+      "load_duration": 618459,
+      "prompt_eval_count": 287,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 563634000,
+      "eval_count": 141,
+      "eval_duration": 2433537000
+    }
+  },
+  {
+    "test": 5,
+    "prompt": "List files in src/components.",
+    "expected_tool": "list_files",
+    "expected_arguments": {
+      "path": "src/components"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm2.5:8b",
+      "created_at": "2026-12-02T07:40:32.675408Z",
+      "message": {
+        "role": "assistant",
+        "content": "<think>Okay, the user wants me to list the files in the src/components directory. Let me check the available tools.\n\nLooking at the tools provided, there's a function called list_files that takes a path parameter. The required parameter is \"path\", which should be the directory to list. \n\nSo I need to call list_files with the path set to \"src/components\". The user didn't specify any other parameters, so just that path.\n\nI should make sure the path is correctly formatted. Since the user mentioned \"src/components\", it's likely a relative path from the project root. No other tools are needed here. \n\nNo need for git_status or search_code. Just list_files with the given path. Let me structure the tool call accordingly.\n</think>",
+        "tool_calls": [
+          {
+            "id": "call_75j2d5n8",
+            "function": {
+              "index": 0,
+              "name": "list_files",
+              "arguments": {
+                "path": "src/components"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3486788292,
+      "load_duration": 1703334,
+      "prompt_eval_count": 285,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 582619000,
+      "eval_count": 163,
+      "eval_duration": 2897840000
+    }
+  }
+]

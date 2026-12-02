@@ -1,0 +1,17 @@
+{
+  "model": "lfm2.5:24b",
+  "digest": "00a755688d0f0e0848bc967f84f28151a4d09a9a5e69c3750ef97a4e21a58fc8",
+  "family": "apple-load",
+  "profile": "single-model",
+  "repetition": 1,
+  "context": 4096,
+  "phase_requested": "unloaded",
+  "historical": false,
+  "deadline_seconds": 120,
+  "status": "failed",
+  "options": {
+    "num_ctx": 4096
+  },
+  "reason": "memory_pressure_guard",
+  "wall_seconds": 30.289322458000015
+}

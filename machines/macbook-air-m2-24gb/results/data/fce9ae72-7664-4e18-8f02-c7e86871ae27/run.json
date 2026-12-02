@@ -1,0 +1,65 @@
+{
+  "model": "lfm3:1.7b",
+  "family": "BugFix",
+  "context": 32768,
+  "profile": "single-model",
+  "repetition": 1,
+  "phase_requested": "unloaded",
+  "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+  "historical": false,
+  "status": "completed",
+  "deadline_seconds": 600,
+  "model_metadata": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "model_size_bytes": 1681354921,
+  "resident_before": [],
+  "options": {
+    "num_ctx": 32768,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 42
+  },
+  "resident": [
+    {
+      "name": "lfm3:1.7b",
+      "model": "lfm3:1.7b",
+      "size": 1700979012,
+      "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T08:47:41.385142+01:00",
+      "size_vram": 1700979012,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "quality": {
+    "unfenced": true,
+    "lines": 105,
+    "syntax_valid": false
+  },
+  "metrics": {
+    "done_reason": "length",
+    "total_duration": 54152503667,
+    "load_duration": 807203625,
+    "prompt_eval_count": 295,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 409268791,
+    "eval_count": 2048,
+    "eval_duration": 52920138917
+  },
+  "wall_seconds": 54.165489959
+}

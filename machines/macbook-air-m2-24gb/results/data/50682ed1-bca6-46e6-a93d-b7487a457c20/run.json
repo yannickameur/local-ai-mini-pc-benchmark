@@ -1,0 +1,73 @@
+{
+  "model": "lfm2.5:8b",
+  "digest": "9cf756159fc2f3b9128c6a3f544ec90c5e9b8afdbb4179a57b8aea9de589cfb2",
+  "family": "apple-load",
+  "profile": "single-model",
+  "repetition": 1,
+  "context": 32768,
+  "phase_requested": "unloaded",
+  "historical": false,
+  "deadline_seconds": 120,
+  "status": "completed",
+  "options": {
+    "num_ctx": 32768
+  },
+  "resident_before": [
+    {
+      "name": "lfm2.5:8b",
+      "model": "lfm2.5:8b",
+      "size": 5512552775,
+      "digest": "9cf756159fc2f3b9128c6a3f544ec90c5e9b8afdbb4179a57b8aea9de589cfb2",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "lfm2moe",
+        "families": [
+          "lfm2moe"
+        ],
+        "parameter_size": "8.5B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-02T07:19:43.676646+01:00",
+      "size_vram": 5512552775,
+      "context_length": 16384,
+      "runner": "llamacpp"
+    }
+  ],
+  "resident": [
+    {
+      "name": "lfm2.5:8b",
+      "model": "lfm2.5:8b",
+      "size": 5747433799,
+      "digest": "9cf756159fc2f3b9128c6a3f544ec90c5e9b8afdbb4179a57b8aea9de589cfb2",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "lfm2moe",
+        "families": [
+          "lfm2moe"
+        ],
+        "parameter_size": "8.5B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-02T07:19:47.741266+01:00",
+      "size_vram": 5747433799,
+      "context_length": 32768,
+      "runner": "llamacpp"
+    }
+  ],
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 2321458125,
+    "load_duration": 809821958,
+    "prompt_eval_count": 22,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 172144000,
+    "eval_count": 88,
+    "eval_duration": 1337773000
+  },
+  "quality": {
+    "exact_expected_output": false
+  },
+  "wall_seconds": 2.323980625
+}

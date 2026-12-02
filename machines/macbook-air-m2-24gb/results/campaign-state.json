@@ -1,0 +1,577 @@
+{
+  "models": {
+    "qwen3.5:4b": {
+      "status": "preexisting",
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "size_bytes": 3973305013,
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      },
+      "model_info": {
+        "general.architecture": "qwen3_5",
+        "general.parameter_count": 4538986496,
+        "qwen3_5.block_count": 32,
+        "qwen3_5.context_length": 262144,
+        "qwen3_5.embedding_length": 2560
+      }
+    },
+    "gemma4:26b-a4b": {
+      "status": "preexisting",
+      "digest": "48eb98ec778c163d87f69d735fcdd79e345063af9af4685613fd018ae5debf5e",
+      "size_bytes": 16146867483,
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "",
+        "runner": "mlx"
+      }
+    },
+    "lfm2.5:8b": {
+      "status": "preexisting",
+      "digest": "9cf756159fc2f3b9128c6a3f544ec90c5e9b8afdbb4179a57b8aea9de589cfb2",
+      "size_bytes": 5156075525,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "lfm2moe",
+        "families": [
+          "lfm2moe"
+        ],
+        "parameter_size": "8.5B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 128000,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      },
+      "model_info": {
+        "general.architecture": "lfm2moe",
+        "general.file_type": 15,
+        "general.parameter_count": 8467856832,
+        "general.quantization_version": 2,
+        "lfm2moe.attention.head_count": 32,
+        "lfm2moe.attention.head_count_kv": [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        "lfm2moe.attention.key_length": 64,
+        "lfm2moe.attention.layer_norm_rms_epsilon": 1e-05,
+        "lfm2moe.attention.value_length": 64,
+        "lfm2moe.block_count": 24,
+        "lfm2moe.context_length": 128000,
+        "lfm2moe.embedding_length": 2048,
+        "lfm2moe.expert_count": 32,
+        "lfm2moe.expert_feed_forward_length": 1792,
+        "lfm2moe.expert_gating_func": 2,
+        "lfm2moe.expert_used_count": 4,
+        "lfm2moe.expert_weights_scale": 1,
+        "lfm2moe.feed_forward_length": 7168,
+        "lfm2moe.leading_dense_block_count": 2,
+        "lfm2moe.rope.freq_base": 5000000,
+        "lfm2moe.shortconv.l_cache": 3,
+        "lfm2moe.vocab_size": 128000,
+        "tokenizer.ggml.bos_token_id": 124894,
+        "tokenizer.ggml.eos_token_id": 124900,
+        "tokenizer.ggml.merges": [],
+        "tokenizer.ggml.model": "gpt2",
+        "tokenizer.ggml.padding_token_id": 124893,
+        "tokenizer.ggml.pre": "lfm2",
+        "tokenizer.ggml.scores": [],
+        "tokenizer.ggml.token_type": [],
+        "tokenizer.ggml.tokens": []
+      }
+    },
+    "lfm3:1.7b": {
+      "status": "preexisting",
+      "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+      "size_bytes": 1681354921,
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4",
+        "runner": "mlx"
+      },
+      "model_info": {
+        "general.architecture": "lfm3",
+        "general.parameter_count": 1728801536,
+        "lfm3.attention.head_count": 16,
+        "lfm3.attention.head_count_kv": 4,
+        "lfm3.block_count": 24,
+        "lfm3.context_length": 262144,
+        "lfm3.embedding_length": 2048,
+        "lfm3.feed_forward_length": 7680,
+        "lfm3.vocab_size": 128000
+      }
+    },
+    "muse-glimmer:30b": {
+      "status": "preexisting",
+      "digest": "de878ce33ad81d060001db1469a02eebe4d86f0ad58cfe52dc062fdcbe4464c1",
+      "size_bytes": 18157010252,
+      "details": {
+        "parent_model": "muse-glimmer:30b-q4_K_M",
+        "format": "gguf",
+        "family": "muse-glimmer",
+        "families": [
+          "muse-glimmer"
+        ],
+        "parameter_size": "27.9B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 131072,
+        "embedding_length": 6656,
+        "runner": "ggml"
+      }
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M": {
+      "status": "preexisting",
+      "digest": "8fd89551b2f7683725b7c4e16acc7ead34e69ccdc0eb1514ad4417ec07e87e2f",
+      "size_bytes": 20051495988,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "33.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 524288,
+        "embedding_length": 7168,
+        "runner": "ggml"
+      }
+    }
+  },
+  "jobs": {
+    "qwen3.5:4b / LRU": {
+      "historical": true,
+      "status": "failed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 0,
+      "log": "run-0-1796197720700924000.log",
+      "profile": "single-model"
+    },
+    "qwen3.5:4b / long-context": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 3,
+      "log": "run-0-1796193291475870000.log",
+      "profile": "single-model"
+    },
+    "qwen3.5:4b / BugFix": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-0-1796193379433020000.log",
+      "profile": "single-model"
+    },
+    "qwen3.5:4b / Tool Calling": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-0-1796193393817141000.log",
+      "profile": "single-model"
+    },
+    "qwen3.5:4b / Agentic V1": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-0-1796193406174505000.log",
+      "profile": "single-model"
+    },
+    "qwen3.5:4b / Agentic V2": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-0-1796193453266183000.log",
+      "profile": "single-model"
+    },
+    "qwen3.5:4b / Agentic V3": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 3,
+      "log": "run-0-1796193718752551000.log",
+      "profile": "single-model"
+    },
+    "gemma4:26b-a4b / LRU": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "gemma4:26b-a4b / long-context": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "gemma4:26b-a4b / BugFix": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "gemma4:26b-a4b / Tool Calling": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "gemma4:26b-a4b / Agentic V1": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "gemma4:26b-a4b / Agentic V2": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "gemma4:26b-a4b / Agentic V3": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "lfm2.5:24b / LRU": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "lfm2.5:24b / long-context": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "lfm2.5:24b / BugFix": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "lfm2.5:24b / Tool Calling": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "lfm2.5:24b / Agentic V1": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "lfm2.5:24b / Agentic V2": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "lfm2.5:24b / Agentic V3": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "lfm2.5:8b / LRU": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 3,
+      "log": "run-3-1796196121590278000.log",
+      "profile": "single-model"
+    },
+    "lfm2.5:8b / long-context": {
+      "historical": true,
+      "status": "failed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 2,
+      "log": "run-3-1796194863765055000.log",
+      "profile": "single-model"
+    },
+    "lfm2.5:8b / BugFix": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-3-1796197180238552000.log",
+      "profile": "single-model"
+    },
+    "lfm2.5:8b / Tool Calling": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-3-1796197217071447000.log",
+      "profile": "single-model"
+    },
+    "lfm2.5:8b / Agentic V1": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-3-1796197233447146000.log",
+      "profile": "single-model"
+    },
+    "lfm2.5:8b / Agentic V2": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-3-1796197241689712000.log",
+      "profile": "single-model"
+    },
+    "lfm2.5:8b / Agentic V3": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 3,
+      "log": "run-3-1796197256049833000.log",
+      "profile": "single-model"
+    },
+    "lfm3:1.7b / LRU": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 3,
+      "log": "run-4-1796196693085418000.log",
+      "profile": "single-model"
+    },
+    "lfm3:1.7b / long-context": {
+      "historical": true,
+      "status": "completed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 3,
+      "log": "run-4-1796196346402870000.log",
+      "profile": "single-model"
+    },
+    "lfm3:1.7b / BugFix": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-4-1796197307148595000.log",
+      "profile": "single-model"
+    },
+    "lfm3:1.7b / Tool Calling": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-4-1796197362305416000.log",
+      "profile": "single-model"
+    },
+    "lfm3:1.7b / Agentic V1": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-4-1796197368522946000.log",
+      "profile": "single-model"
+    },
+    "lfm3:1.7b / Agentic V2": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 1,
+      "reason": "finished",
+      "completed_repetitions": 1,
+      "log": "run-4-1796197427784398000.log",
+      "profile": "single-model"
+    },
+    "lfm3:1.7b / Agentic V3": {
+      "historical": false,
+      "status": "completed",
+      "repetitions": 3,
+      "reason": "finished",
+      "completed_repetitions": 3,
+      "log": "run-4-1796197499230844000.log",
+      "profile": "single-model"
+    },
+    "devstral-small-2:24b / LRU": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "devstral-small-2:24b / long-context": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "devstral-small-2:24b / BugFix": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "devstral-small-2:24b / Tool Calling": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "devstral-small-2:24b / Agentic V1": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "devstral-small-2:24b / Agentic V2": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "devstral-small-2:24b / Agentic V3": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "memory_pressure_guard_observed_at_qualification"
+    },
+    "muse-glimmer:30b / LRU": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "muse-glimmer:30b / long-context": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "muse-glimmer:30b / BugFix": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "muse-glimmer:30b / Tool Calling": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "muse-glimmer:30b / Agentic V1": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "muse-glimmer:30b / Agentic V2": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "muse-glimmer:30b / Agentic V3": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M / LRU": {
+      "historical": true,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M / long-context": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M / BugFix": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M / Tool Calling": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M / Agentic V1": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M / Agentic V2": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 1,
+      "reason": "conservative_weight_cap"
+    },
+    "hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M / Agentic V3": {
+      "historical": false,
+      "status": "not_run",
+      "repetitions": 3,
+      "reason": "conservative_weight_cap"
+    }
+  }
+}

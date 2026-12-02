@@ -1,0 +1,44 @@
+{
+  "model": "lfm3:1.7b",
+  "family": "Agentic V3",
+  "context": 32768,
+  "profile": "single-model",
+  "repetition": 3,
+  "phase_requested": "unloaded",
+  "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+  "historical": false,
+  "status": "completed",
+  "deadline_seconds": 1800,
+  "model_metadata": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "model_size_bytes": 1681354921,
+  "resident_before": [
+    {
+      "name": "lfm3:1.7b",
+      "model": "lfm3:1.7b",
+      "size": 1742905668,
+      "digest": "f609fc0ab12a126dbb26d8ff621a4de89e4b25661ccc9b0a9110c018a7f3f2d4",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T08:52:22.421376+01:00",
+      "size_vram": 1742905668,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "report": "lfm3-1.7b-agentic-v3.json",
+  "wall_seconds": 73.23394795799999
+}

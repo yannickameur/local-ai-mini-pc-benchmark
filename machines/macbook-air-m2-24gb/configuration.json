@@ -1,0 +1,35 @@
+{
+  "endpoint": "loopback TCP 11434",
+  "server": "existing Ollama.app",
+  "requested_server_profile_applied": false,
+  "temporary_restart": "Apple Events quit returned -128, so the existing server was retained",
+  "observed_server_environment": {
+    "context_length": 0,
+    "num_parallel": 0,
+    "max_loaded_models": 0,
+    "flash_attention": false,
+    "kv_cache_type": ""
+  },
+  "qwen_observed_runner": "MLX 0.32.4-82-gfc344c9 on GPU",
+  "qwen_observed_lru_context": 4096,
+  "qwen_observed_lru_scheduler_parallelism": 8,
+  "sandbox": {
+    "platform": "linux/arm64",
+    "image": "python:3.12-slim",
+    "image_digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "network": "none",
+    "memory_mib": 256,
+    "cpus": 1,
+    "pids": 32,
+    "timeout_seconds": 30
+  },
+  "temporary_qualification": {
+    "endpoint": "loopback TCP 11435",
+    "cloud_inference_disabled": true,
+    "one_inference_workload_at_a_time": true,
+    "profile_evidence_directory": "results/apple-silicon",
+    "kernel_gpu_settings_modified": false,
+    "selected_profile": "results/apple-silicon/selected-profile.json"
+  },
+  "jarvis_reference_commit": "4546be8df455f05031ae5f62ab21f9e8dcf66438"
+}

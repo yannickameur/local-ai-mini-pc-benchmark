@@ -1,0 +1,66 @@
+time=2026-12-02T03:40:08.133+01:00 level=INFO source=routes.go:2484 msg="server config" env="map[HTTPS_PROXY:<redacted> LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY:<redacted> OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11435 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:1 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:<local-path> OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:true OLLAMA_NO_CLOUD:true OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false http_proxy:<redacted> no_proxy:<redacted>"
+time=2026-12-02T03:40:08.270+01:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=Metal compute=0.0 name=MTL0 description="Apple M2" libdirs="" driver=0.0 pci_id="" type=iGPU total="17.8 GiB" available="17.8 GiB"
+time=2026-12-02T03:40:08.637+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T03:40:09.729+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T06:01:01.976+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T06:01:02.881+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:03.729+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:04.258+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:07.804+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:08.333+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:09.828+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:10.402+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:13.882+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:14.410+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:15.938+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:17.097+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:18.017+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:18.594+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:20.030+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:20.603+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+time=2026-12-02T07:13:22.074+01:00 level=INFO source=server.go:53 msg="MLX engine initialized" "MLX version"=0.32.4-82-gfc344c9 device=gpu
+time=2026-12-02T07:13:22.652+01:00 level=INFO source=scheduler.go:229 msg="MLX request scheduler" parallel=1 drafting=shared-verification attention=per-request
+print_info: n_ctx_train           = 128000
+print_info: n_ctx_orig_yarn       = 128000
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+llama_context: n_ctx                 = 4096
+llama_context: n_ctx_seq             = 4096
+llama_context: n_ctx_seq (4096) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 22
+print_info: n_ctx_train           = 128000
+print_info: n_ctx_orig_yarn       = 128000
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+llama_context: n_ctx                 = 8192
+llama_context: n_ctx_seq             = 8192
+llama_context: n_ctx_seq (8192) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 8192
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 8192, n_keep = 4, task.n_tokens = 22
+print_info: n_ctx_train           = 128000
+print_info: n_ctx_orig_yarn       = 128000
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+llama_context: n_ctx                 = 16384
+llama_context: n_ctx_seq             = 16384
+llama_context: n_ctx_seq (16384) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 22
+print_info: n_ctx_train           = 128000
+print_info: n_ctx_orig_yarn       = 128000
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+llama_context: n_ctx                 = 32768
+llama_context: n_ctx_seq             = 32768
+llama_context: n_ctx_seq (32768) < n_ctx_train (128000) -- the full capacity of the model will not be utilized
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 22

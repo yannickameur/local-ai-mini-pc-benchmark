@@ -1,0 +1,72 @@
+{
+  "metal": {
+    "current_allocated_bytes_in_probe_process": 65536,
+    "device": "Apple M2",
+    "has_unified_memory": true,
+    "max_buffer_bytes": 14302248960,
+    "process_thermal_state": 0,
+    "recommended_max_working_set_bytes": 19069665280
+  },
+  "sysctls_read_only": {
+    "iogpu.wired_limit_mb": 0,
+    "iogpu.wired_lwm_mb": 0,
+    "iogpu.dynamic_lwm": 1,
+    "iogpu.disable_wired_collector": 0,
+    "hw.memsize": 25769803776,
+    "hw.memsize_usable": 24959188992
+  },
+  "docker": {
+    "vcpus": 8,
+    "vm_memory_bytes": 8319705088,
+    "host_rss_bytes": {
+      "docker_backend": 350863360,
+      "docker_virtualization_helper": 52248576,
+      "linux_vm_process": 1262731264
+    }
+  },
+  "memory_pressure": [
+    "The system has 25769803776 (1572864 pages with a page size of 16384).",
+    "System-wide memory free percentage: 62%"
+  ],
+  "vm_stat": [
+    "Mach Virtual Memory Statistics: (page size of 16384 bytes)",
+    "Pages free:                                     7275.",
+    "Pages active:                                 401758.",
+    "Pages inactive:                               549619.",
+    "Pages speculative:                               419.",
+    "Pages throttled:                                   0.",
+    "Pages wired down:                             407862.",
+    "Pages purgeable:                                3347.",
+    "\"Translation faults\":                      125017627.",
+    "Pages copy-on-write:                         5678097.",
+    "Pages zero filled:                          73148405.",
+    "Pages reactivated:                           3172648.",
+    "Pages purged:                                 648409.",
+    "File-backed pages:                            477796.",
+    "Anonymous pages:                              474000.",
+    "Pages stored in compressor:                   348267.",
+    "Pages occupied by compressor:                 156455.",
+    "Decompressions:                              1140154.",
+    "Compressions:                                2079836.",
+    "Pageins:                                     9955241.",
+    "Pageouts:                                      40176.",
+    "Swapins:                                           0.",
+    "Swapouts:                                          0."
+  ],
+  "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "thermal": [
+    "Note: No thermal warning level has been recorded",
+    "Note: No performance warning level has been recorded",
+    "Note: No CPU power status has been recorded"
+  ],
+  "power_source": "Now drawing from 'AC Power'",
+  "low_power_mode": false,
+  "initial_ollama_env": {
+    "OLLAMA_CONTEXT_LENGTH": "0",
+    "OLLAMA_FLASH_ATTENTION": "false",
+    "OLLAMA_KV_CACHE_TYPE": null,
+    "OLLAMA_MAX_LOADED_MODELS": "0",
+    "OLLAMA_NUM_PARALLEL": "0",
+    "OLLAMA_NO_CLOUD": "false"
+  }
+}

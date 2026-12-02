@@ -6,6 +6,17 @@ Campagne expérimentale du 29 novembre au 1er décembre 2026. Objectif : identif
 
 **Ce dépôt est une première archive de reproductibilité, non un classement universel des LLM.** Tous les modèles n'ont pas réalisé toutes les épreuves. Les résultats négatifs sont conservés.
 
+## Machines
+
+- [Jarvis — BMAX B8A Pro](machines/jarvis-bmax-b8a-pro/README.md)
+- [MacBook Air M2 — 24 Gio](machines/macbook-air-m2-24gb/README.md)
+- [Comparaison et écarts de protocole](docs/comparison.md)
+- [Contribuer avec une autre machine](CONTRIBUTING.md)
+
+<!-- macos-summary:start -->
+Le suivi Mac comptabilise 19 combinaisons terminées sur 56. Qwen a détecté les trois anomalies du corpus long. Le contrôle LRU avec le raisonnement historique a atteint son délai. La page comparative détaille les profils et les limites.
+<!-- macos-summary:end -->
+
 ## Matériel et tuning
 
 BMAX B8A Pro G9C1, Ryzen 7 8745HS, Radeon 780M intégrée, 32 Go DDR5-4800, Ubuntu 26.04, Ollama 0.40.19, Vulkan. Aucune carte graphique dédiée. BIOS V1.4_272 après mise à jour. La mémoire accessible à Vulkan/Ollama est passée d'environ 15,6 à 24,5 Gio après adaptation de la limite TTM ; il s'agit de RAM partagée, pas de VRAM physique supplémentaire.

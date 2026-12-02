@@ -1,0 +1,14 @@
+{
+  "status": "selected",
+  "name": "single-model",
+  "environment": {
+    "NUM_PARALLEL": "1",
+    "MAX_LOADED_MODELS": "1"
+  },
+  "evidence_runs": [
+    "3f2dd460-17b4-4bce-bc2d-a28c427aa1a5"
+  ],
+  "reason": "verified single-request scheduler and successful deterministic control",
+  "jarvis_equivalent": false,
+  "jarvis_equivalence_limit": "runtime effect of Flash Attention and quantized KV cache not established"
+}

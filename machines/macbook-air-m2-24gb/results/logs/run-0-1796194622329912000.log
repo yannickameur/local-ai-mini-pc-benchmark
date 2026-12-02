@@ -1,0 +1,18 @@
+ab3b88e3-6698-4bb7-b2a3-3d0d5b1d7f23 qwen3.5:4b LRU 1
+Traceback (most recent call last):
+  File "./scripts/campaign_macos.py", line 145, in main
+    record.update(run(args.model, args.family, directory, context))
+  File "./scripts/campaign_macos.py", line 71, in run
+    response = (streaming_generate(payload, directory, DEADLINES[family]) if family == "LRU"
+  File "./scripts/campaign_macos.py", line 51, in streaming_generate
+    raise TimeoutError("Generation deadline reached")
+TimeoutError: Generation deadline reached
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./scripts/campaign_macos.py", line 163, in <module>
+    main()
+  File "./scripts/campaign_macos.py", line 149, in main
+    if family in PROMPTS:
+NameError: name 'family' is not defined
