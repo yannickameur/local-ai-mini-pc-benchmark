@@ -8,14 +8,36 @@ Experimental campaign, November 29–December 1, 2026. Goal: identify local AI m
 
 ## Machines
 
-- [BMAX B8A Pro](machines/bmax-b8a-pro/README.en.md)
-- [MacBook Air M2 — 24 GiB](machines/macbook-air-m2-24gb/README.en.md)
-- [Illustrated machine comparison and model selection](docs/comparison.en.md)
-- [Contribute a new machine](CONTRIBUTING.md)
+| BMAX B8A Pro | MacBook Air M2 (2022) |
+| :---: | :---: |
+| <a href="machines/bmax-b8a-pro/README.en.md"><img src="docs/images/bmax-b8a-pro.svg" width="160" alt="BMAX B8A Pro"></a> | <a href="machines/macbook-air-m2-24gb/README.en.md"><img src="docs/images/macbook-air-m2.svg" width="160" alt="MacBook Air M2"></a> |
+| Ryzen 7 8745HS · Radeon 780M · 32 GiB | Apple M2 · GPU 10 cores · 24 GiB |
+| Ubuntu · Vulkan | macOS · Metal |
+| [Machine details](machines/bmax-b8a-pro/README.en.md) | [Machine details](machines/macbook-air-m2-24gb/README.en.md) |
+
+[Illustrated machine comparison and model selection](docs/comparison.en.md) · [Contribute a new machine](CONTRIBUTING.md)
 
 <!-- macos-summary:start -->
 **Final machine comparison:** Qwen 3.5 4B passes Agentic V3 with 30/30 on both machines (BMAX 63.45 s, Mac GGUF Q4 median 86.75 s). Gemma is selected on BMAX and limited to monitored short tasks on Mac. See the [illustrated comparison and nine-model summary](docs/comparison.en.md).
 <!-- macos-summary:end -->
+
+## Models tested
+
+| Model | Provider | Official reference |
+| --- | --- | --- |
+| <a href="https://huggingface.co/Qwen/Qwen3.5-4B"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" width="32" height="32" alt="Qwen"> Qwen 3.5 4B</a> | Qwen | [Model page](https://huggingface.co/Qwen/Qwen3.5-4B) |
+| <a href="https://huggingface.co/google/gemma-4-26B-A4B-it"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="32" height="32" alt="Google"> Gemma 4 26B-A4B</a> | Google | [Model page](https://huggingface.co/google/gemma-4-26B-A4B-it) |
+| <a href="https://www.liquid.ai/models"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" width="32" height="32" alt="Liquid AI"> LFM 2.5 24B</a> | Liquid AI | [Model page](https://www.liquid.ai/models) |
+| <a href="https://huggingface.co/LiquidAI/LFM2.5-8B-A1B"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" width="32" height="32" alt="Liquid AI"> LFM 2.5 8B</a> | Liquid AI | [Model page](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) |
+| <a href="https://huggingface.co/LiquidAI/LFM3-1.7B"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" width="32" height="32" alt="Liquid AI"> LFM 3 1.7B</a> | Liquid AI | [Model page](https://huggingface.co/LiquidAI/LFM3-1.7B) |
+| <a href="https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/634c17653d11eaedd88b314d/9OgyfKstSZtbmsmuG8MbU.png" width="32" height="32" alt="Mistral AI"> Devstral Small 2 24B</a> | Mistral AI | [Model page](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) |
+| <a href="https://huggingface.co/meta-models/Muse-Glimmer-30B"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64c115d1f661ace7c4022432/EbzfQisFJBEcKWDWLyV5O.png" width="32" height="32" alt="Meta"> Muse Glimmer 30B</a> | Meta | [Model page](https://huggingface.co/meta-models/Muse-Glimmer-30B) |
+| <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-33B"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/646f0d118ff94af23bc44aab/GXHCollpMRgvYqUXQ2BQ7.png" width="32" height="32" alt="Nanbeige LLM Lab"> Nanbeige 4.3 33B Q4</a> | Nanbeige LLM Lab | [Model page](https://huggingface.co/Nanbeige/Nanbeige4.3-33B) |
+| <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" width="32" height="32" alt="Thinking Machines Lab"> Inkling 2 Mini IQ4_NL</a> | Thinking Machines Lab | [Model page](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
+
+Inkling 2 Mini was tested on Mac only; it has not yet been tested on BMAX. Logos are publisher avatars from their official Hugging Face model pages (not individual model logos). Links identify upstream models, not necessarily the exact quantized benchmark artifacts.
+
+Cloud reference (separate): [GPT-5.6 Luna Low via Codex](https://openai.com/codex/).
 
 ## Hardware and tuning
 
