@@ -1,4 +1,4 @@
-# Local AI Mini-PC Benchmark — Jarvis
+# Local AI Mini-PC Benchmark
 
 Français | [English](README.en.md)
 
@@ -8,13 +8,13 @@ Campagne expérimentale du 29 novembre au 1er décembre 2026. Objectif : identif
 
 ## Machines
 
-- [Jarvis — BMAX B8A Pro](machines/jarvis-bmax-b8a-pro/README.md)
+- [BMAX B8A Pro](machines/bmax-b8a-pro/README.md)
 - [MacBook Air M2 — 24 Gio](machines/macbook-air-m2-24gb/README.md)
 - [Comparatif illustré et sélection des modèles](docs/comparison.md)
 - [Contribuer avec une autre machine](CONTRIBUTING.md)
 
 <!-- macos-summary:start -->
-**Comparatif final :** Qwen 3.5 4B réussit Agentic V3 à 30/30 sur les deux machines (Jarvis 63,45 s, Mac GGUF Q4 médiane 86,75 s). Gemma est retenu sur Jarvis et limité aux tâches courtes surveillées sur Mac. Voir la [fiche comparative illustrée et la synthèse des neuf modèles](docs/comparison.md).
+**Comparatif final :** Qwen 3.5 4B réussit Agentic V3 à 30/30 sur les deux machines (BMAX 63,45 s, Mac GGUF Q4 médiane 86,75 s). Gemma est retenu sur BMAX et limité aux tâches courtes surveillées sur Mac. Voir la [fiche comparative illustrée et la synthèse des neuf modèles](docs/comparison.md).
 <!-- macos-summary:end -->
 
 ## Matériel et tuning
@@ -87,7 +87,7 @@ Dans un deuxième terminal, lancer `bash scripts/monitor.sh | tee new-results/me
 - `results/data/` : CSV de synthèse et séries temporelles. Les métriques V3 ont été recalculées depuis les journaux et JSON/JSONL originaux. Les débits LRU et la série contexte incluent des mesures historiques retranscrites.
 - `charts/` : quatre graphiques PNG.
 
-À compléter depuis Jarvis, si disponibles : journaux de sortie LRU manquants, tests indépendants de BugFix, commandes exactes Codex, empreintes des modèles et de l'image Docker, dates/prix d'achat. Ne pas publier de fichiers de configuration personnels, de clés, de logs hors benchmark ou de secrets.
+À compléter depuis BMAX, si disponibles : journaux de sortie LRU manquants, tests indépendants de BugFix, commandes exactes Codex, empreintes des modèles et de l'image Docker, dates/prix d'achat. Ne pas publier de fichiers de configuration personnels, de clés, de logs hors benchmark ou de secrets.
 
 ## Perspectives
 
@@ -103,7 +103,7 @@ Campagne sur deux machines et peu de répétitions, essentiellement Python. Les 
 
 ## Archives des sources historiques
 
-Les trois scripts historiques et le prompt BugFix original ont déjà été importés depuis Jarvis. Le script facultatif `python3 scripts/import_jarvis_sources.py ~/aido-benchmarks` est conservé pour documenter l'importation et l'anonymisation des chemins et adresses spécifiques à la machine. Il n'est pas nécessaire de l'exécuter pour disposer des sources publiées.
+Les trois scripts historiques et le prompt BugFix original ont déjà été importés depuis BMAX. Le script facultatif `python3 scripts/import_bmax_sources.py ~/aido-benchmarks` est conservé pour documenter l'importation et l'anonymisation des chemins et adresses spécifiques à la machine. Il n'est pas nécessaire de l'exécuter pour disposer des sources publiées.
 
 Le script historique Agentic V1 exécute du code généré sur l'hôte : le conserver pour la traçabilité, **ne pas l'exécuter hors environnement isolé**. Les scripts historiques n'ont pas été validés après adaptation et peuvent encore nécessiter leur organisation de répertoires d'origine. Les versions V2 et V3 adaptées dans `scripts/` restent celles à utiliser pour la procédure de reproduction documentée.
 
