@@ -1,0 +1,96 @@
+[
+  {
+    "model": "qwen3.5:4b",
+    "details": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "qwen3_5",
+      "families": null,
+      "parameter_size": "4.5B",
+      "quantization_level": "nvfp4",
+      "runner": "mlx"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "thinking",
+      "tools"
+    ],
+    "info": {
+      "general.architecture": "qwen3_5",
+      "general.parameter_count": 4538986496
+    }
+  },
+  {
+    "model": "qwen3.5:4b-q4_K_M",
+    "details": {
+      "parent_model": "model.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "info": {
+      "general.architecture": "qwen35",
+      "general.base_model.0.name": "Qwen3.5 4B Base",
+      "general.file_type": 15,
+      "general.parameter_count": 4205751296
+    }
+  },
+  {
+    "model": "gemma4:26b-a4b",
+    "details": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "gemma4",
+      "families": null,
+      "parameter_size": "26.2B",
+      "quantization_level": "nvfp4",
+      "runner": "mlx"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "info": {
+      "general.architecture": "gemma4",
+      "general.parameter_count": 26225562962
+    }
+  },
+  {
+    "model": "inkling2-mini-iq4-nl:latest",
+    "details": {
+      "parent_model": "Inkling-2-Mini.IQ4_NL.gguf",
+      "format": "gguf",
+      "family": "inkling2_loop",
+      "families": [
+        "inkling2_loop"
+      ],
+      "parameter_size": "26.1B",
+      "quantization_level": "IQ4_NL",
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "completion"
+    ],
+    "info": {
+      "general.architecture": "inkling2_loop",
+      "general.file_type": 25,
+      "general.parameter_count": 26070385152,
+      "inkling2_loop.expert_used_count": 8
+    }
+  }
+]

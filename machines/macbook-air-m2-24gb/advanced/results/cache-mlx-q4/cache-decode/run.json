@@ -1,0 +1,36 @@
+{
+  "model": "qwen3.5:4b",
+  "family": "cache-decode",
+  "deadline_seconds": 240,
+  "status": "finished",
+  "quality": {
+    "output_lines": 31
+  },
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4082210320,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T19:38:14.576344+01:00",
+      "size_vram": 4082210320,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "options": {
+    "num_ctx": 32768,
+    "num_predict": 512,
+    "temperature": 0,
+    "seed": 42
+  },
+  "wall_seconds": 24.38304104200006
+}

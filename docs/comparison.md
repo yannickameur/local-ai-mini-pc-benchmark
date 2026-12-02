@@ -139,3 +139,5 @@ GPT-5.6 Luna Low reste une référence distante historique pour Agentic V3. Les 
 | muse-glimmer:30b | — | — | — | — | non exécuté (conservative_weight_cap) |
 | hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M | — | — | — | — | non exécuté (conservative_weight_cap) |
 <!-- machine-results:end -->
+
+[Campagne complémentaire du MacBook Air M2](../machines/macbook-air-m2-24gb/advanced/README.md)

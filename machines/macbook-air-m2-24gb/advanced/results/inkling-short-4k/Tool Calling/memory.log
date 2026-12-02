@@ -1,0 +1,1138 @@
+2026-12-02T18:51:51Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   112145.
+Pages active:                                 236320.
+Pages inactive:                              1003681.
+Pages speculative:                               793.
+Pages throttled:                                   0.
+Pages wired down:                             108897.
+Pages purgeable:                                 828.
+"Translation faults":                      292836423.
+Pages copy-on-write:                        17885955.
+Pages zero filled:                         187691132.
+Pages reactivated:                           4833573.
+Pages purged:                                1167721.
+File-backed pages:                           1059137.
+Anonymous pages:                              181657.
+Pages stored in compressor:                   140207.
+Pages occupied by compressor:                  61552.
+Decompressions:                              4317802.
+Compressions:                                6004646.
+Pageins:                                    27529993.
+Pageouts:                                      41592.
+Swapins:                                       98840.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 88%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=0
+"In use system memory"=149995520
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.1
+2026-12-02T18:51:52Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    96464.
+Pages active:                                 192371.
+Pages inactive:                               607738.
+Pages speculative:                              2353.
+Pages throttled:                                   0.
+Pages wired down:                             563026.
+Pages purgeable:                                 857.
+"Translation faults":                      293777873.
+Pages copy-on-write:                        17887628.
+Pages zero filled:                         187708197.
+Pages reactivated:                           4833573.
+Pages purged:                                1167721.
+File-backed pages:                            608929.
+Anonymous pages:                              193533.
+Pages stored in compressor:                   139828.
+Pages occupied by compressor:                  61431.
+Decompressions:                              4318868.
+Compressions:                                6004646.
+Pageins:                                    27532526.
+Pageouts:                                      41592.
+Swapins:                                       99020.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 57%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=0
+"In use system memory"=14804451328
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:51:53Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    19258.
+Pages active:                                 183198.
+Pages inactive:                               179505.
+Pages speculative:                              2640.
+Pages throttled:                                   0.
+Pages wired down:                            1077353.
+Pages purgeable:                                 856.
+"Translation faults":                      293822385.
+Pages copy-on-write:                        17889746.
+Pages zero filled:                         187788892.
+Pages reactivated:                           4833669.
+Pages purged:                                1167721.
+File-backed pages:                            168362.
+Anonymous pages:                              196981.
+Pages stored in compressor:                   139839.
+Pages occupied by compressor:                  61434.
+Decompressions:                              4318923.
+Compressions:                                6004646.
+Pageins:                                    27533310.
+Pageouts:                                      41592.
+Swapins:                                       99044.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 25%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=97
+"In use system memory"=15992242176
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.1
+2026-12-02T18:51:54Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    19225.
+Pages active:                                 183027.
+Pages inactive:                               179799.
+Pages speculative:                              2640.
+Pages throttled:                                   0.
+Pages wired down:                            1077263.
+Pages purgeable:                                 856.
+"Translation faults":                      293829867.
+Pages copy-on-write:                        17890885.
+Pages zero filled:                         187791499.
+Pages reactivated:                           4833669.
+Pages purged:                                1167721.
+File-backed pages:                            168363.
+Anonymous pages:                              197103.
+Pages stored in compressor:                   139839.
+Pages occupied by compressor:                  61434.
+Decompressions:                              4318923.
+Compressions:                                6004646.
+Pageins:                                    27533569.
+Pageouts:                                      41592.
+Swapins:                                       99044.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 25%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=15990636544
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:51:55Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    19229.
+Pages active:                                 183140.
+Pages inactive:                               180054.
+Pages speculative:                              2640.
+Pages throttled:                                   0.
+Pages wired down:                            1076891.
+Pages purgeable:                                3647.
+"Translation faults":                      293838596.
+Pages copy-on-write:                        17892352.
+Pages zero filled:                         187794261.
+Pages reactivated:                           4833669.
+Pages purged:                                1167721.
+File-backed pages:                            168366.
+Anonymous pages:                              197468.
+Pages stored in compressor:                   139839.
+Pages occupied by compressor:                  61434.
+Decompressions:                              4318923.
+Compressions:                                6004646.
+Pageins:                                    27533830.
+Pageouts:                                      41592.
+Swapins:                                       99044.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 25%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=15984541696
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:51:56Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    19231.
+Pages active:                                 183356.
+Pages inactive:                               180318.
+Pages speculative:                              2641.
+Pages throttled:                                   0.
+Pages wired down:                            1076412.
+Pages purgeable:                                1968.
+"Translation faults":                      293846149.
+Pages copy-on-write:                        17893486.
+Pages zero filled:                         187796886.
+Pages reactivated:                           4833669.
+Pages purged:                                1167721.
+File-backed pages:                            168375.
+Anonymous pages:                              197940.
+Pages stored in compressor:                   139834.
+Pages occupied by compressor:                  61430.
+Decompressions:                              4318928.
+Compressions:                                6004646.
+Pageins:                                    27534090.
+Pageouts:                                      41592.
+Swapins:                                       99044.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 25%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=15973629952
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:51:57Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    14734.
+Pages active:                                 186802.
+Pages inactive:                               182046.
+Pages speculative:                              2643.
+Pages throttled:                                   0.
+Pages wired down:                            1075735.
+Pages purgeable:                                4952.
+"Translation faults":                      293859538.
+Pages copy-on-write:                        17894952.
+Pages zero filled:                         187804247.
+Pages reactivated:                           4833675.
+Pages purged:                                1167721.
+File-backed pages:                            168385.
+Anonymous pages:                              203106.
+Pages stored in compressor:                   139822.
+Pages occupied by compressor:                  61428.
+Decompressions:                              4318940.
+Compressions:                                6004646.
+Pageins:                                    27534357.
+Pageouts:                                      41592.
+Swapins:                                       99044.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 25%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=100
+"In use system memory"=15965503488
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:51:58Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     5392.
+Pages active:                                 182850.
+Pages inactive:                               187644.
+Pages speculative:                              1209.
+Pages throttled:                                   0.
+Pages wired down:                            1084892.
+Pages purgeable:                                 506.
+"Translation faults":                      293873052.
+Pages copy-on-write:                        17896077.
+Pages zero filled:                         187819765.
+Pages reactivated:                           4833677.
+Pages purged:                                1168199.
+File-backed pages:                            166790.
+Anonymous pages:                              204913.
+Pages stored in compressor:                   139670.
+Pages occupied by compressor:                  61401.
+Decompressions:                              4318941.
+Compressions:                                6004646.
+Pageins:                                    27534675.
+Pageouts:                                      41592.
+Swapins:                                       99044.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=97
+"In use system memory"=16115728384
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:52:00Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4510.
+Pages active:                                 182735.
+Pages inactive:                               182436.
+Pages speculative:                              1534.
+Pages throttled:                                   0.
+Pages wired down:                            1090779.
+Pages purgeable:                                 619.
+"Translation faults":                      293881953.
+Pages copy-on-write:                        17897546.
+Pages zero filled:                         187823093.
+Pages reactivated:                           4833682.
+Pages purged:                                1168199.
+File-backed pages:                            167115.
+Anonymous pages:                              199590.
+Pages stored in compressor:                   139661.
+Pages occupied by compressor:                  61394.
+Decompressions:                              4318950.
+Compressions:                                6004646.
+Pageins:                                    27535261.
+Pageouts:                                      41592.
+Swapins:                                       99044.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16218062848
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:52:01Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4103.
+Pages active:                                 183239.
+Pages inactive:                               182435.
+Pages speculative:                              1539.
+Pages throttled:                                   0.
+Pages wired down:                            1090777.
+Pages purgeable:                                 793.
+"Translation faults":                      293890325.
+Pages copy-on-write:                        17898682.
+Pages zero filled:                         187825757.
+Pages reactivated:                           4833682.
+Pages purged:                                1168199.
+File-backed pages:                            167132.
+Anonymous pages:                              200081.
+Pages stored in compressor:                   139305.
+Pages occupied by compressor:                  61295.
+Decompressions:                              4319407.
+Compressions:                                6004646.
+Pageins:                                    27535528.
+Pageouts:                                      41592.
+Swapins:                                       99084.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16217260032
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:52:02Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4465.
+Pages active:                                 188116.
+Pages inactive:                               186307.
+Pages speculative:                              1064.
+Pages throttled:                                   0.
+Pages wired down:                            1082323.
+Pages purgeable:                                6303.
+"Translation faults":                      293909660.
+Pages copy-on-write:                        17902045.
+Pages zero filled:                         187830725.
+Pages reactivated:                           4833682.
+Pages purged:                                1168203.
+File-backed pages:                            166697.
+Anonymous pages:                              208790.
+Pages stored in compressor:                   139062.
+Pages occupied by compressor:                  61113.
+Decompressions:                              4319666.
+Compressions:                                6004646.
+Pageins:                                    27535918.
+Pageouts:                                      41592.
+Swapins:                                       99088.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16116072448
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:52:03Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4435.
+Pages active:                                 185581.
+Pages inactive:                               186341.
+Pages speculative:                              1062.
+Pages throttled:                                   0.
+Pages wired down:                            1084858.
+Pages purgeable:                                1090.
+"Translation faults":                      293918501.
+Pages copy-on-write:                        17903514.
+Pages zero filled:                         187833513.
+Pages reactivated:                           4833682.
+Pages purged:                                1168203.
+File-backed pages:                            166701.
+Anonymous pages:                              206283.
+Pages stored in compressor:                   139055.
+Pages occupied by compressor:                  61111.
+Decompressions:                              4319684.
+Compressions:                                6004646.
+Pageins:                                    27536179.
+Pageouts:                                      41592.
+Swapins:                                       99092.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16115793920
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.1
+2026-12-02T18:52:04Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4436.
+Pages active:                                 185588.
+Pages inactive:                               186251.
+Pages speculative:                              1062.
+Pages throttled:                                   0.
+Pages wired down:                            1084940.
+Pages purgeable:                                1201.
+"Translation faults":                      293926102.
+Pages copy-on-write:                        17904636.
+Pages zero filled:                         187836206.
+Pages reactivated:                           4833682.
+Pages purged:                                1168203.
+File-backed pages:                            166701.
+Anonymous pages:                              206200.
+Pages stored in compressor:                   139054.
+Pages occupied by compressor:                  61111.
+Decompressions:                              4319685.
+Compressions:                                6004646.
+Pageins:                                    27536438.
+Pageouts:                                      41592.
+Swapins:                                       99092.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117137408
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18688 0.0
+2026-12-02T18:52:05Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4157.
+Pages active:                                 185954.
+Pages inactive:                               186252.
+Pages speculative:                              1062.
+Pages throttled:                                   0.
+Pages wired down:                            1084940.
+Pages purgeable:                                6303.
+"Translation faults":                      293935371.
+Pages copy-on-write:                        17906119.
+Pages zero filled:                         187838958.
+Pages reactivated:                           4833682.
+Pages purged:                                1168203.
+File-backed pages:                            166704.
+Anonymous pages:                              206564.
+Pages stored in compressor:                   138734.
+Pages occupied by compressor:                  61023.
+Decompressions:                              4320047.
+Compressions:                                6004646.
+Pageins:                                    27536699.
+Pageouts:                                      41592.
+Swapins:                                       99116.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117137408
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18704 0.0
+2026-12-02T18:52:06Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4705.
+Pages active:                                 185932.
+Pages inactive:                               186232.
+Pages speculative:                               555.
+Pages throttled:                                   0.
+Pages wired down:                            1084943.
+Pages purgeable:                                1177.
+"Translation faults":                      293942885.
+Pages copy-on-write:                        17907244.
+Pages zero filled:                         187841542.
+Pages reactivated:                           4833682.
+Pages purged:                                1168207.
+File-backed pages:                            166209.
+Anonymous pages:                              206510.
+Pages stored in compressor:                   138731.
+Pages occupied by compressor:                  61021.
+Decompressions:                              4320050.
+Compressions:                                6004646.
+Pageins:                                    27536958.
+Pageouts:                                      41592.
+Swapins:                                       99116.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117530624
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18704 0.0
+2026-12-02T18:52:07Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    25242.
+Pages active:                                 176532.
+Pages inactive:                               175252.
+Pages speculative:                               590.
+Pages throttled:                                   0.
+Pages wired down:                            1084760.
+Pages purgeable:                                1087.
+"Translation faults":                      293951931.
+Pages copy-on-write:                        17908715.
+Pages zero filled:                         187844357.
+Pages reactivated:                           4833682.
+Pages purged:                                1168207.
+File-backed pages:                            166008.
+Anonymous pages:                              186366.
+Pages stored in compressor:                   138719.
+Pages occupied by compressor:                  61012.
+Decompressions:                              4320062.
+Compressions:                                6004646.
+Pageins:                                    27537262.
+Pageouts:                                      41592.
+Swapins:                                       99116.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=97
+"In use system memory"=16116432896
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:08Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    24749.
+Pages active:                                 176781.
+Pages inactive:                               175305.
+Pages speculative:                               643.
+Pages throttled:                                   0.
+Pages wired down:                            1084906.
+Pages purgeable:                                1242.
+"Translation faults":                      293965388.
+Pages copy-on-write:                        17911198.
+Pages zero filled:                         187847882.
+Pages reactivated:                           4833682.
+Pages purged:                                1168207.
+File-backed pages:                            166144.
+Anonymous pages:                              186585.
+Pages stored in compressor:                   138711.
+Pages occupied by compressor:                  61004.
+Decompressions:                              4320070.
+Compressions:                                6004646.
+Pageins:                                    27537671.
+Pageouts:                                      41592.
+Swapins:                                       99116.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16116531200
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:10Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    25024.
+Pages active:                                 176545.
+Pages inactive:                               175287.
+Pages speculative:                               646.
+Pages throttled:                                   0.
+Pages wired down:                            1084893.
+Pages purgeable:                                3754.
+"Translation faults":                      293974228.
+Pages copy-on-write:                        17912661.
+Pages zero filled:                         187850669.
+Pages reactivated:                           4833682.
+Pages purged:                                1168207.
+File-backed pages:                            166200.
+Anonymous pages:                              186278.
+Pages stored in compressor:                   138694.
+Pages occupied by compressor:                  60993.
+Decompressions:                              4320087.
+Compressions:                                6004646.
+Pageins:                                    27537988.
+Pageouts:                                      41592.
+Swapins:                                       99120.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16116875264
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:11Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    25073.
+Pages active:                                 176291.
+Pages inactive:                               175530.
+Pages speculative:                               651.
+Pages throttled:                                   0.
+Pages wired down:                            1084852.
+Pages purgeable:                                 870.
+"Translation faults":                      293984181.
+Pages copy-on-write:                        17913794.
+Pages zero filled:                         187854745.
+Pages reactivated:                           4833682.
+Pages purged:                                1168591.
+File-backed pages:                            166207.
+Anonymous pages:                              186265.
+Pages stored in compressor:                   138693.
+Pages occupied by compressor:                  60991.
+Decompressions:                              4320088.
+Compressions:                                6004646.
+Pageins:                                    27538247.
+Pageouts:                                      41592.
+Swapins:                                       99120.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117202944
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:12Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    25515.
+Pages active:                                 175865.
+Pages inactive:                               175465.
+Pages speculative:                               656.
+Pages throttled:                                   0.
+Pages wired down:                            1084895.
+Pages purgeable:                                 827.
+"Translation faults":                      293992988.
+Pages copy-on-write:                        17915276.
+Pages zero filled:                         187857485.
+Pages reactivated:                           4833682.
+Pages purged:                                1168591.
+File-backed pages:                            166213.
+Anonymous pages:                              185773.
+Pages stored in compressor:                   138652.
+Pages occupied by compressor:                  60992.
+Decompressions:                              4320149.
+Compressions:                                6004646.
+Pageins:                                    27538514.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117104640
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:13Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    20862.
+Pages active:                                 178603.
+Pages inactive:                               177464.
+Pages speculative:                               659.
+Pages throttled:                                   0.
+Pages wired down:                            1084808.
+Pages purgeable:                                 763.
+"Translation faults":                      294005286.
+Pages copy-on-write:                        17916399.
+Pages zero filled:                         187864796.
+Pages reactivated:                           4833682.
+Pages purged:                                1168591.
+File-backed pages:                            166222.
+Anonymous pages:                              190504.
+Pages stored in compressor:                   138652.
+Pages occupied by compressor:                  60992.
+Decompressions:                              4320149.
+Compressions:                                6004646.
+Pageins:                                    27538781.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=97
+"In use system memory"=16115630080
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.1
+2026-12-02T18:52:14Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    20865.
+Pages active:                                 178547.
+Pages inactive:                               177429.
+Pages speculative:                               661.
+Pages throttled:                                   0.
+Pages wired down:                            1084897.
+Pages purgeable:                                 763.
+"Translation faults":                      294014116.
+Pages copy-on-write:                        17917878.
+Pages zero filled:                         187867642.
+Pages reactivated:                           4833682.
+Pages purged:                                1168591.
+File-backed pages:                            166232.
+Anonymous pages:                              190405.
+Pages stored in compressor:                   138643.
+Pages occupied by compressor:                  60989.
+Decompressions:                              4320158.
+Compressions:                                6004646.
+Pageins:                                    27539044.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117907456
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:15Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    20875.
+Pages active:                                 178538.
+Pages inactive:                               177455.
+Pages speculative:                               661.
+Pages throttled:                                   0.
+Pages wired down:                            1084870.
+Pages purgeable:                                 848.
+"Translation faults":                      294022812.
+Pages copy-on-write:                        17919332.
+Pages zero filled:                         187870379.
+Pages reactivated:                           4833682.
+Pages purged:                                1168596.
+File-backed pages:                            166232.
+Anonymous pages:                              190422.
+Pages stored in compressor:                   138643.
+Pages occupied by compressor:                  60989.
+Decompressions:                              4320158.
+Compressions:                                6004646.
+Pageins:                                    27539305.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117563392
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.1
+2026-12-02T18:52:16Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    20885.
+Pages active:                                 178502.
+Pages inactive:                               177446.
+Pages speculative:                               661.
+Pages throttled:                                   0.
+Pages wired down:                            1084906.
+Pages purgeable:                                 764.
+"Translation faults":                      294030452.
+Pages copy-on-write:                        17920464.
+Pages zero filled:                         187873089.
+Pages reactivated:                           4833682.
+Pages purged:                                1168596.
+File-backed pages:                            166248.
+Anonymous pages:                              190361.
+Pages stored in compressor:                   138641.
+Pages occupied by compressor:                  60988.
+Decompressions:                              4320160.
+Compressions:                                6004646.
+Pageins:                                    27539566.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16118136832
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:17Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    21357.
+Pages active:                                 177932.
+Pages inactive:                               177535.
+Pages speculative:                               672.
+Pages throttled:                                   0.
+Pages wired down:                            1084910.
+Pages purgeable:                                3314.
+"Translation faults":                      294039223.
+Pages copy-on-write:                        17921943.
+Pages zero filled:                         187875849.
+Pages reactivated:                           4833682.
+Pages purged:                                1168596.
+File-backed pages:                            166268.
+Anonymous pages:                              189871.
+Pages stored in compressor:                   138622.
+Pages occupied by compressor:                  60982.
+Decompressions:                              4320171.
+Compressions:                                6004646.
+Pageins:                                    27539846.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16118218752
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:19Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    21351.
+Pages active:                                 177970.
+Pages inactive:                               177516.
+Pages speculative:                               672.
+Pages throttled:                                   0.
+Pages wired down:                            1084897.
+Pages purgeable:                                 827.
+"Translation faults":                      294046824.
+Pages copy-on-write:                        17923077.
+Pages zero filled:                         187878527.
+Pages reactivated:                           4833682.
+Pages purged:                                1168596.
+File-backed pages:                            166272.
+Anonymous pages:                              189886.
+Pages stored in compressor:                   138622.
+Pages occupied by compressor:                  60982.
+Decompressions:                              4320171.
+Compressions:                                6004646.
+Pageins:                                    27540105.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16118169600
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18720 0.0
+2026-12-02T18:52:20Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2974.44M  free = 1121.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    21357.
+Pages active:                                 177988.
+Pages inactive:                               177510.
+Pages speculative:                               672.
+Pages throttled:                                   0.
+Pages wired down:                            1084881.
+Pages purgeable:                                 827.
+"Translation faults":                      294055518.
+Pages copy-on-write:                        17924556.
+Pages zero filled:                         187881238.
+Pages reactivated:                           4833682.
+Pages purged:                                1168596.
+File-backed pages:                            166272.
+Anonymous pages:                              189898.
+Pages stored in compressor:                   138621.
+Pages occupied by compressor:                  60980.
+Decompressions:                              4320172.
+Compressions:                                6004646.
+Pageins:                                    27540366.
+Pageouts:                                      41592.
+Swapins:                                       99132.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117907456
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18736 0.0
+2026-12-02T18:52:21Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2966.44M  free = 1129.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    21323.
+Pages active:                                 178025.
+Pages inactive:                               177506.
+Pages speculative:                               672.
+Pages throttled:                                   0.
+Pages wired down:                            1084867.
+Pages purgeable:                                 840.
+"Translation faults":                      294063123.
+Pages copy-on-write:                        17925679.
+Pages zero filled:                         187883840.
+Pages reactivated:                           4833682.
+Pages purged:                                1168596.
+File-backed pages:                            166275.
+Anonymous pages:                              189928.
+Pages stored in compressor:                   138637.
+Pages occupied by compressor:                  60995.
+Decompressions:                              4320197.
+Compressions:                                6004646.
+Pageins:                                    27540625.
+Pageouts:                                      41592.
+Swapins:                                       99152.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=98
+"In use system memory"=16117694464
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18736 0.0
+2026-12-02T18:52:22Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2966.44M  free = 1129.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    22434.
+Pages active:                                 177599.
+Pages inactive:                               176886.
+Pages speculative:                               672.
+Pages throttled:                                   0.
+Pages wired down:                            1084802.
+Pages purgeable:                                3378.
+"Translation faults":                      294071934.
+Pages copy-on-write:                        17927143.
+Pages zero filled:                         187886679.
+Pages reactivated:                           4833701.
+Pages purged:                                1168596.
+File-backed pages:                            166264.
+Anonymous pages:                              188893.
+Pages stored in compressor:                   138637.
+Pages occupied by compressor:                  60995.
+Decompressions:                              4320197.
+Compressions:                                6004646.
+Pageins:                                    27540886.
+Pageouts:                                      41592.
+Swapins:                                       99152.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 24%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=99
+"In use system memory"=16117104640
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18736 0.0
+2026-12-02T18:52:23Z
+hw.memsize: 25769803776
+vm.swapusage: total = 4096.00M  used = 2966.44M  free = 1129.56M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    22505.
+Pages active:                                 192244.
+Pages inactive:                               179758.
+Pages speculative:                               669.
+Pages throttled:                                   0.
+Pages wired down:                            1067217.
+Pages purgeable:                                7049.
+"Translation faults":                      294079507.
+Pages copy-on-write:                        17928275.
+Pages zero filled:                         187889332.
+Pages reactivated:                           4833787.
+Pages purged:                                1168596.
+File-backed pages:                            166261.
+Anonymous pages:                              206410.
+Pages stored in compressor:                   138637.
+Pages occupied by compressor:                  60995.
+Decompressions:                              4320197.
+Compressions:                                6004646.
+Pageins:                                    27541145.
+Pageouts:                                      41592.
+Swapins:                                       99152.
+Swapouts:                                     289984.
+The system has 25769803776 (1572864 pages with a page size of 16384).
+System-wide memory free percentage: 25%
+kern.memorystatus_vm_pressure_level: 1
+"Device Utilization %"=0
+"In use system memory"=15828877312
+NAME                           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+inkling2-mini-iq4-nl:latest    1e4b8752ee52    15 GB    100% GPU     4096       llamacpp    4 minutes from now
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Now drawing from 'AC Power'
+ollama_process: 18736 0.0

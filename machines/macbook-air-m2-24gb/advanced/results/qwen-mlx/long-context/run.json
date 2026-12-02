@@ -1,0 +1,56 @@
+{
+  "model": "qwen3.5:4b",
+  "family": "long-context",
+  "deadline_seconds": 420,
+  "status": "finished",
+  "options": {
+    "num_ctx": 32768
+  },
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4764063264,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T19:19:57.6352+01:00",
+      "size_vram": 4764063264,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "quality": {
+    "strict_json": false,
+    "parsed_schema": true,
+    "detected": [
+      "add_0012",
+      "add_0250",
+      "add_0487"
+    ],
+    "missed": [],
+    "explicit_incorrect_expressions": [
+      "add_0012",
+      "add_0250",
+      "add_0487"
+    ],
+    "false_positives": 0
+  },
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 70258138083,
+    "load_duration": 1510088917,
+    "prompt_eval_count": 18066,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 62236842458,
+    "eval_count": 131,
+    "eval_duration": 6461693667
+  },
+  "wall_seconds": 71.25339199999996
+}

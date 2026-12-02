@@ -1,0 +1,40 @@
+{
+  "options": {
+    "num_ctx": 4096
+  },
+  "resident": [
+    {
+      "name": "inkling2-mini-iq4-nl:latest",
+      "model": "inkling2-mini-iq4-nl:latest",
+      "size": 15164631940,
+      "digest": "1e4b8752ee520a2a5d6c8b4a699dcb519171ab1fa10c1cea0911ff73ce2fdf76",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "inkling2_loop",
+        "families": [
+          "inkling2_loop"
+        ],
+        "parameter_size": "26.1B",
+        "quantization_level": "IQ4_NL"
+      },
+      "expires_at": "2026-12-02T19:52:29.185245+01:00",
+      "size_vram": 15164631940,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  ],
+  "quality": {
+    "docker_tests_deferred": true
+  },
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 155727291500,
+    "load_duration": 1809902834,
+    "prompt_eval_count": 67,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 1189118000,
+    "eval_count": 2328,
+    "eval_duration": 152722924000
+  }
+}

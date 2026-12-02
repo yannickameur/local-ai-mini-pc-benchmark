@@ -1,0 +1,12 @@
+{
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     3865.\nPages active:                                 418411.\nPages inactive:                               872800.\nPages speculative:                             18271.\nPages throttled:                                   0.\nPages wired down:                             130243.\nPages purgeable:                                 353.\n\"Translation faults\":                      256586043.\nPages copy-on-write:                        14867739.\nPages zero filled:                         159500268.\nPages reactivated:                           4254923.\nPages purged:                                1054619.\nFile-backed pages:                           1052439.\nAnonymous pages:                              257043.\nPages stored in compressor:                   185909.\nPages occupied by compressor:                  79798.\nDecompressions:                              3700260.\nCompressions:                                5094255.\nPageins:                                    23459564.\nPageouts:                                      41298.\nSwapins:                                       79197.\nSwapouts:                                     231716.\n",
+  "pressure": "The system has 25769803776 (1572864 pages with a page size of 16384).\nSystem-wide memory free percentage: 86%\n",
+  "swap": "total = 4096.00M  used = 2396.56M  free = 1699.44M  (encrypted)\n",
+  "docker_vm_configured_bytes": "8319705088\n",
+  "docker_process_rss_kib": [
+    95632,
+    230928,
+    93104,
+    1122048
+  ]
+}

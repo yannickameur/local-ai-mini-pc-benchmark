@@ -1,0 +1,11 @@
+{
+  "model": "inkling2-mini-iq4-nl:latest",
+  "family": "Tool Calling",
+  "deadline_seconds": 420,
+  "status": "finished",
+  "report": "inkling2-mini-iq4-nl-latest-toolcalling.json",
+  "options": {
+    "num_ctx": 4096
+  },
+  "wall_seconds": 32.46385766700001
+}
