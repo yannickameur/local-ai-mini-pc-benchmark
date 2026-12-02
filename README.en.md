@@ -10,11 +10,11 @@ Experimental campaign, November 29–December 1, 2026. Goal: identify local AI m
 
 - [Jarvis — BMAX B8A Pro](machines/jarvis-bmax-b8a-pro/README.en.md)
 - [MacBook Air M2 — 24 GiB](machines/macbook-air-m2-24gb/README.en.md)
-- [Machine comparison and protocol differences](docs/comparison.en.md)
+- [Illustrated machine comparison and model selection](docs/comparison.en.md)
 - [Contribute a new machine](CONTRIBUTING.md)
 
 <!-- macos-summary:start -->
-The Mac tracker records 19 completed combinations out of 56. Qwen found all three anomalies in the long corpus. The historical-reasoning LRU control reached its deadline. The comparison page records profiles and limitations.
+**Final machine comparison:** Qwen 3.5 4B passes Agentic V3 with 30/30 on both machines (Jarvis 63.45 s, Mac GGUF Q4 median 86.75 s). Gemma is selected on Jarvis and limited to monitored short tasks on Mac. See the [illustrated comparison and nine-model summary](docs/comparison.en.md).
 <!-- macos-summary:end -->
 
 ## Hardware and tuning
@@ -95,7 +95,7 @@ Qualify DEV, REVIEW, QA, ANALYST, ARCHITECT and UX/UI profiles separately. Do no
 
 ## Limitations
 
-One machine, few repetitions and predominantly Python tasks. Prompts, generation budgets, tokenizers, caches and orchestrators differ across experiments. Loading time depends in part on the system cache. Scores do not predict quality on a complex project or UX/UI performance. The TTM increase led to episodes of memory pressure; long-term stability has not been demonstrated.
+Two machines, few repetitions and predominantly Python tasks. Prompts, generation budgets, tokenizers, caches and orchestrators differ across experiments. Loading time depends in part on the system cache. Scores do not predict quality on a complex project or UX/UI performance. The TTM increase led to episodes of memory pressure; long-term stability has not been demonstrated.
 
 ## License
 
