@@ -2,7 +2,7 @@
 
 [Français](README.md) | English
 
-Experimental campaign, November 29–December 1, 2026. Goal: identify local AI models suitable for software development and other AI roles on a mini-PC costing less than €400 (declared budget; purchase price is not documented here).
+Experimental campaign, November 29–December 2, 2026. Goal: identify local AI models suitable for software development and other AI roles on a mini-PC costing less than €400 (declared budget; purchase price is not documented here).
 
 **This repository is an initial reproducibility archive, not a universal LLM ranking.** Not every model completed every benchmark. Negative results are retained.
 
@@ -39,49 +39,21 @@ Inkling 2 Mini was tested on Mac only; it has not yet been tested on BMAX. Logos
 
 Cloud reference (separate): [GPT-5.6 Luna Low via Codex](https://openai.com/codex/).
 
-## Hardware and tuning
-
-BMAX B8A Pro G9C1, Ryzen 7 8745HS, integrated Radeon 780M, 32 GB DDR5-4800, Ubuntu 26.04, Ollama 0.40.19, Vulkan. No dedicated graphics card. BIOS V1.4_272 after update. Memory accessible to Vulkan/Ollama increased from approximately 15.6 to 24.5 GiB after adjusting the TTM limit. This is shared system memory, not additional physical VRAM.
-
-See the [configuration and protocol](docs/protocol.en.md).
-
 ## Results
 
-![Raw generation speed](charts/generation-lru.png)
+![Agentic V3 — qualified configurations](charts/agentic-v3-final.svg)
 
-Historical throughput figures come from the LRU test (some complete output traces are still missing). They do not measure code quality, and generated reasoning tokens count toward throughput.
+| Machine | Selected model | Agentic V3 | Time |
+| --- | --- | --- | --- |
+| BMAX | Qwen 3.5 4B | 30/30 | 63.45 s |
+| BMAX | Gemma 4 26B | 30/30 | 99.29 s |
+| Mac M2 | Qwen 3.5 4B GGUF, Q4 KV | 30/30 | 86.75 s (median, 3 runs) |
 
-| Model | Approx. disk size | Long context (3 bugs) | BugFix | Tool calling | Agentic V1 | Agentic V2 | Agentic V3 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Qwen 3.5 4B | 3.3 GB | 3/3 | 4/9 | 5/5 | 5/5 | 20/20 | 30/30 |
-| Gemma 4 26B-A4B | 18 GB | 3/3 | 9/9 | 5/5 | 5/5 | 20/20 | 30/30 |
-| LFM 2.5 24B | 14 GB | 3/3 | No final code | 5/5 | 0/5 | — | — |
-| LFM 2.5 8B | 5.2 GB | 0/3 | — | — | — | — | — |
-| LFM 3 1.7B | 1.1 GB | 3/3 | — | — | — | — | — |
-| Devstral Small 2 24B | 15 GB | — | — | — | — | — | — |
-| Muse Glimmer 30B | 18 GB | — | — | — | — | — | — |
-| Nanbeige 4.3 33B Q4 | 20 GB | — | — | — | — | — | — |
-| GPT-5.6 Luna Low (Codex, cloud) | — | — | — | — | — | — | 30/30 |
+![Mac Qwen KV cache comparison](charts/mac-qwen-kv-final.svg)
 
-— = not evaluated. The nine-test BugFix suites were reconstructed separately using equivalent criteria, but are not strictly identical. Long-context scores are annotations of the results, not scores produced by an automated testing script. V2 and V3 use the same project; V3 adds ten tests not supplied to the agent.
+[Strengths, weaknesses and model selection](docs/comparison.en.md) · [Final Mac results](machines/macbook-air-m2-24gb/advanced/final/README.en.md) · [BMAX data](results/data)
 
-![Agentic V3 durations](charts/agentic-v3-duration.png)
-
-| Model | Visible tests | Hidden tests | Duration | Peak system RAM | Min. available RAM |
-|---|---:|---:|---:|---:|---:|
-| Qwen 3.5 4B | 20/20 | 10/10 | 63.45 s | 9.75 GiB | 20.38 GiB |
-| Gemma 4 26B | 20/20 | 10/10 | 99.29 s | 26.35 GiB | 3.78 GiB |
-| Luna 5.6 Low | 20/20 | 10/10 | 33.56 s | 4.79 GiB | 25.35 GiB |
-
-Local run durations include initial and final Docker validation; Codex duration measures its execution, excluding independent final validation. Luna inference runs remotely. All three models produced the same fixes on this small project; this does not establish general equivalence.
-
-![RAM during runs](charts/agentic-v3-memory.png)
-
-Time series start when monitoring starts, not exactly when the request starts. These figures measure total system RAM, not isolated LLM consumption. Logs were sampled approximately once per second.
-
-![Gemma context and speed](charts/gemma-context.png)
-
-The same short prompt was used with allocated contexts from 4K to 32K. At 4K, Gemma's two main KV buffers use 380 MiB in FP16 and 201.88 MiB in Q8 (−46.9%). This is not a reduction in total RAM usage and excludes other buffers.
+All durations are specific to this benchmark; model formats and timing boundaries differ. Gemma on Mac is qualified only for monitored short BugFix and Tool Calling tasks at 2K, not Agentic V3. Inkling has not yet been tested on BMAX.
 
 ## Reproduce V2 and V3 locally
 
@@ -107,7 +79,7 @@ In a second terminal, run `bash scripts/monitor.sh | tee new-results/memory.log`
 - `prompts/`: original long-context corpus, transcribed LRU/BugFix prompts and [original BugFix prompt](prompts/bugfix-original.txt).
 - `results/logs/`: available benchmark traces, with selected paths, hostnames and session IDs anonymized; ANSI codes removed from text logs.
 - `results/data/`: summary CSVs and time series. V3 metrics were recalculated from original logs and JSON/JSONL files. LRU throughput and context series include transcribed historical measurements.
-- `charts/`: four PNG charts. Chart labels and original logs may remain in French.
+- `charts/`: final SVG summary charts.
 
 Still to complete, if available: missing full LRU output logs, independent BugFix tests, exact Codex commands, model and Docker image fingerprints, purchase dates/prices. Do not publish personal configuration files, keys, unrelated logs or secrets.
 

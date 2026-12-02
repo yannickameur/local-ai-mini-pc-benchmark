@@ -27,6 +27,8 @@ Deux machines, neuf modèles locaux étudiés, un objectif : choisir les modèle
 - **Atouts :** portable, refroidissement passif silencieux, accélération Metal ; Qwen GGUF qualifié à 32K avec cache Q4 ; Gemma réussit les tâches courtes à 2K sous surveillance.
 - **Limites :** 24 Gio unifiés et jeu de travail Metal recommandé de 17,76 Gio ; modèles volumineux proches du garde-fou mémoire ; Gemma V3 interrompu et Inkling non qualifié en contexte long. Pas de conclusion thermique au-delà de la courte fenêtre mesurée.
 
+![Configurations Agentic V3 qualifiées](../charts/agentic-v3-final.svg)
+
 ## Modèles retenus par machine
 
 | Usage | BMAX | MacBook Air M2 |

@@ -27,6 +27,8 @@ Two machines, nine local models studied, one goal: choose models that suit each 
 - **Strengths:** portable, silent passive cooling, Metal acceleration; Qwen GGUF qualified at 32K with Q4 cache; Gemma passes short 2K tasks under monitoring.
 - **Limitations:** 24 GiB unified memory, recommended Metal working set of 17.76 GiB; large models approach the memory guard; Gemma V3 interrupted and Inkling not qualified for long context. No thermal conclusion beyond the short measured window.
 
+![Qualified Agentic V3 configurations](../charts/agentic-v3-final.svg)
+
 ## Selected models by machine
 
 | Use | BMAX | MacBook Air M2 |
