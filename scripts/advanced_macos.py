@@ -81,7 +81,7 @@ def worker(family, model, directory):
             with patch.object(bench, "score_code", return_value={"docker_tests_deferred": True}):
                 return bench.run(model, family, directory, context)
         return bench.run(model, family, directory, context)
-    context = 32768 if family in {"cache-long", "cache-decode"} else 4096
+    context = int(os.environ.get("ADVANCED_NUM_CTX", 32768 if family in {"cache-long", "cache-decode"} else 4096))
     options = {"num_ctx": context, "num_predict": 512 if family in {"cache-long", "cache-decode"} else 32,
                "temperature": 0, "seed": 42}
     prompt = ((bench.ROOT / "prompts/long-context.txt").read_text() if family == "cache-long"

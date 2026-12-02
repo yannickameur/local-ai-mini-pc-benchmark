@@ -1,0 +1,47 @@
+{
+  "options": {
+    "num_ctx": 2048,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 42
+  },
+  "resident": [
+    {
+      "name": "gemma4:26b-a4b",
+      "model": "gemma4:26b-a4b",
+      "size": 16319615336,
+      "digest": "48eb98ec778c163d87f69d735fcdd79e345063af9af4685613fd018ae5debf5e",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": ""
+      },
+      "expires_at": "2026-12-02T21:59:45.110341+01:00",
+      "size_vram": 16319615336,
+      "context_length": 2048,
+      "runner": "mlx"
+    }
+  ],
+  "quality": {
+    "unfenced": false,
+    "lines": 46,
+    "syntax_valid": true,
+    "reference_tests": {
+      "returncode": 0,
+      "output": "test_completed_not_repeated (test_reference.TaskQueueTests.test_completed_not_repeated) ... ok\ntest_duplicate (test_reference.TaskQueueTests.test_duplicate) ... ok\ntest_empty (test_reference.TaskQueueTests.test_empty) ... ok\ntest_fifo (test_reference.TaskQueueTests.test_fifo) ... ok\ntest_priority (test_reference.TaskQueueTests.test_priority) ... ok\ntest_retry_can_succeed (test_reference.TaskQueueTests.test_retry_can_succeed) ... ok\ntest_retry_limit (test_reference.TaskQueueTests.test_retry_limit) ... ok\ntest_signatures (test_reference.TaskQueueTests.test_signatures) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n"
+    }
+  },
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 21674169708,
+    "load_duration": 7113905291,
+    "prompt_eval_count": 340,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 1913151375,
+    "eval_count": 391,
+    "eval_duration": 12645067875
+  }
+}
