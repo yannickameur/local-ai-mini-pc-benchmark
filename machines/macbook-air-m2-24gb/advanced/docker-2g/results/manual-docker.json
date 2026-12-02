@@ -1,0 +1,11 @@
+{
+  "source": "operator-supplied measurements",
+  "before": {"vcpus": 8, "configured_ram_gib": 8, "configured_swap_mib": 1024, "reference_seconds": [1.492]},
+  "after": {
+    "vcpus": 2, "configured_ram_gib": 2, "configured_swap_mib": 512, "docker_reported_ram_bytes": 2062344192,
+    "initial_after_probe_seconds": 0.248, "initial_after_memory_indicator_percent": 89,
+    "repeated_reference_seconds": [0.263, 0.205, 0.217, 0.213, 0.208],
+    "mean_seconds": 0.2212, "median_seconds": 0.213, "reduction_vs_initial_using_mean_percent": 85.2,
+    "memory_indicator_percent": 90, "system_swap_used_mib": 2542.31, "loaded_ollama_models": 0
+  }
+}
