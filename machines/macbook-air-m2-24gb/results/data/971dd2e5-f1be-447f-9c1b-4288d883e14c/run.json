@@ -1,0 +1,23 @@
+{
+  "model": "qwen3.5:4b",
+  "family": "Agentic V1",
+  "context": 32768,
+  "repetition": 1,
+  "phase_requested": "unloaded",
+  "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "historical": true,
+  "status": "completed",
+  "deadline_seconds": 1800,
+  "model_metadata": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "model_size_bytes": 3973305013,
+  "report": "qwen3.5-4b-agentic.json",
+  "wall_seconds": 51.010713667000005
+}

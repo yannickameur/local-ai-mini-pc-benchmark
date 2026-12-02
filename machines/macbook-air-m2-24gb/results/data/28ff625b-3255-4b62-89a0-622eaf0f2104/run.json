@@ -1,0 +1,67 @@
+{
+  "model": "qwen3.5:4b",
+  "family": "BugFix",
+  "context": 32768,
+  "repetition": 1,
+  "phase_requested": "unloaded",
+  "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "historical": true,
+  "status": "completed",
+  "deadline_seconds": 600,
+  "model_metadata": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "model_size_bytes": 3973305013,
+  "options": {
+    "num_ctx": 32768,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 42
+  },
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4073821712,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-01T22:00:53.886684+01:00",
+      "size_vram": 4073821712,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "quality": {
+    "unfenced": true,
+    "lines": 33,
+    "syntax_valid": true,
+    "reference_tests": {
+      "returncode": 1,
+      "output": "test_completed_not_repeated (test_reference.TaskQueueTests.test_completed_not_repeated) ... ok\ntest_duplicate (test_reference.TaskQueueTests.test_duplicate) ... FAIL\ntest_empty (test_reference.TaskQueueTests.test_empty) ... ok\ntest_fifo (test_reference.TaskQueueTests.test_fifo) ... FAIL\ntest_priority (test_reference.TaskQueueTests.test_priority) ... FAIL\ntest_retry_can_succeed (test_reference.TaskQueueTests.test_retry_can_succeed) ... ok\ntest_retry_limit (test_reference.TaskQueueTests.test_retry_limit) ... ok\ntest_signatures (test_reference.TaskQueueTests.test_signatures) ... ok\n\n======================================================================\nFAIL: test_duplicate (test_reference.TaskQueueTests.test_duplicate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/project/test_reference.py\", line 34, in test_duplicate\n    self.assertFalse(self.queue.add(\"same\", 100, lambda: self.events.append(\"duplicate\")))\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_fifo (test_reference.TaskQueueTests.test_fifo)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/project/test_reference.py\", line 30, in test_fifo\n    self.assertEqual(self.events, [\"z\", \"a\"])\nAssertionError: Lists differ: ['a', 'z'] != ['z', 'a']\n\nFirst differing element 0:\n'a'\n'z'\n\n- ['a', 'z']\n+ ['z', 'a']\n\n======================================================================\nFAIL: test_priority (test_reference.TaskQueueTests.test_priority)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/project/test_reference.py\", line 23, in test_priority\n    self.assertEqual(self.events, [\"second\"])\nAssertionError: Lists differ: ['first'] != ['second']\n\nFirst differing element 0:\n'first'\n'second'\n\n- ['first']\n+ ['second']\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nFAILED (failures=3)\n"
+    }
+  },
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 11147569375,
+    "load_duration": 1108090584,
+    "prompt_eval_count": 311,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 1031960584,
+    "eval_count": 192,
+    "eval_duration": 8931342833
+  },
+  "wall_seconds": 12.708660042
+}

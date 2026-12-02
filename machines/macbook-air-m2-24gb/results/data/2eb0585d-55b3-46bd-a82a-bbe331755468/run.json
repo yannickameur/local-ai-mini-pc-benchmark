@@ -1,0 +1,14 @@
+{
+  "model": "qwen3.5:4b",
+  "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "family": "apple-baseline-lru",
+  "profile": "existing",
+  "repetition": 3,
+  "context": null,
+  "phase_requested": "warm",
+  "historical": false,
+  "deadline_seconds": 240,
+  "status": "timed_out",
+  "options": {},
+  "reason": "deadline"
+}

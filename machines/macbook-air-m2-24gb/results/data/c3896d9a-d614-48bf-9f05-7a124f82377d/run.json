@@ -1,0 +1,67 @@
+{
+  "model": "qwen3.5:4b",
+  "family": "long-context",
+  "context": 32768,
+  "profile": "single-model",
+  "repetition": 2,
+  "phase_requested": "warm",
+  "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "historical": true,
+  "status": "completed",
+  "deadline_seconds": 900,
+  "model_metadata": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "model_size_bytes": 3973305013,
+  "options": {
+    "num_ctx": 32768
+  },
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4873901600,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T07:41:11.066319+01:00",
+      "size_vram": 4873901600,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "quality": {
+    "strict_json": false,
+    "parsed_schema": true,
+    "detected": [
+      "add_0012",
+      "add_0250",
+      "add_0487"
+    ],
+    "missed": [],
+    "false_positives": 0
+  },
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 7229922708,
+    "load_duration": 698833,
+    "prompt_eval_count": 18066,
+    "prompt_eval_cached_count": 18062,
+    "prompt_eval_duration": 54305167,
+    "eval_count": 131,
+    "eval_duration": 7133966083
+  },
+  "wall_seconds": 7.251958333999994
+}

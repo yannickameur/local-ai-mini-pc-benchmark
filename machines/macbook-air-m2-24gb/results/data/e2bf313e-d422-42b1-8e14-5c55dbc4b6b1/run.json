@@ -1,0 +1,52 @@
+{
+  "model": "qwen3.5:4b",
+  "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "family": "apple-lru-no-thinking",
+  "profile": "single-model",
+  "repetition": 1,
+  "context": 4096,
+  "phase_requested": "unloaded",
+  "historical": false,
+  "deadline_seconds": 120,
+  "status": "completed",
+  "options": {
+    "num_ctx": 4096
+  },
+  "resident_before": [],
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4082210340,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T04:02:34.177464+01:00",
+      "size_vram": 4082210340,
+      "context_length": 4096,
+      "runner": "mlx"
+    }
+  ],
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 54002813334,
+    "load_duration": 1209849875,
+    "prompt_eval_count": 61,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 256655666,
+    "eval_count": 578,
+    "eval_duration": 52505446750
+  },
+  "quality": {
+    "unfenced": false,
+    "lines": 61,
+    "syntax_valid": false
+  },
+  "wall_seconds": 54.007079833
+}

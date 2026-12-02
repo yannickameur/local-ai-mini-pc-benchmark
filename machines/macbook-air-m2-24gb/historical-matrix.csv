@@ -1,0 +1,9 @@
+model,LRU,long-context,BugFix,Tool Calling,Agentic V1,Agentic V2,Agentic V3
+qwen3.5:4b,22.32 t/s,3/3,4/9,5/5,5/5,20/20,30/30
+gemma4:26b-a4b,31.07 t/s,3/3,9/9,5/5,5/5,20/20,30/30
+lfm2.5:24b,39.81 t/s,3/3,no final code,5/5,0/5,,
+lfm2.5:8b,58.61 t/s,0/3,,,,,
+lfm3:1.7b,57.52 t/s,3/3,,,,,
+devstral-small-2:24b,4.89 t/s,,,,,,
+muse-glimmer:30b,4.32 t/s,,,,,,
+hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M,3.43 t/s,,,,,,

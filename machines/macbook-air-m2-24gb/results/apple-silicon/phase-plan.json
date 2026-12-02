@@ -1,0 +1,10 @@
+{
+  "protocol": "Apple Silicon qualification before the general campaign",
+  "baseline": {"model": "qwen3.5:4b", "fixture": "prompts/lru.txt", "repetitions": 3, "deadline_seconds": 240},
+  "profiles_requested": ["parallel-1", "single-model", "flash", "fp16", "q8", "context-4096", "context-8192", "context-16384", "context-32768"],
+  "q4_condition": "Run only if effective support is verified for the model runner",
+  "server": {"initial_port": 11434, "temporary_port": 11435, "bind": "loopback", "temporary_cloud_disabled": true},
+  "sustained": {"model": "qwen3.5:4b", "requests": 6, "context": 4096},
+  "model_contexts": [4096, 8192, 16384, 32768],
+  "general_campaign_starts_after": ["reference", "profile trials", "model qualification", "sustained series", "profile selection"]
+}

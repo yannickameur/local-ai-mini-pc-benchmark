@@ -1,0 +1,17 @@
+{
+  "model": "devstral-small-2:24b",
+  "digest": "24277f07f62db8f9cb68e9dfc679ea1818a7fbac47a50eff0a701d3f645b63c8",
+  "family": "apple-load",
+  "profile": "single-model",
+  "repetition": 1,
+  "context": 4096,
+  "phase_requested": "unloaded",
+  "historical": false,
+  "deadline_seconds": 120,
+  "status": "failed",
+  "options": {
+    "num_ctx": 4096
+  },
+  "reason": "memory_pressure_guard",
+  "wall_seconds": 2.0446285830000193
+}

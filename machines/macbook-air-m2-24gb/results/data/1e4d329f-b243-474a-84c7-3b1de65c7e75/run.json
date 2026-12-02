@@ -1,0 +1,23 @@
+{
+  "model": "qwen3.5:4b",
+  "family": "LRU",
+  "context": 4096,
+  "repetition": 1,
+  "phase_requested": "unloaded",
+  "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "historical": true,
+  "status": "interrupted",
+  "deadline_seconds": 600,
+  "model_metadata": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "model_size_bytes": 3973305013,
+  "wall_seconds": 226.069710208,
+  "reason": "operator_prioritized_remaining_historical_families_after_226_seconds_without_final_response"
+}

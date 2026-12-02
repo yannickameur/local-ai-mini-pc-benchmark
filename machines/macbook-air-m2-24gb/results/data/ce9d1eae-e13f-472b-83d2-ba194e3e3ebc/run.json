@@ -1,0 +1,80 @@
+{
+  "model": "qwen3.5:4b",
+  "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+  "family": "apple-lru-no-thinking",
+  "profile": "single-model",
+  "repetition": 3,
+  "context": 4096,
+  "phase_requested": "warm",
+  "historical": false,
+  "deadline_seconds": 120,
+  "status": "completed",
+  "options": {
+    "num_ctx": 4096
+  },
+  "resident_before": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4204828192,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T05:24:19.232402+01:00",
+      "size_vram": 4204828192,
+      "context_length": 4096,
+      "runner": "mlx"
+    }
+  ],
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4289271328,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T06:06:00.07722+01:00",
+      "size_vram": 4289271328,
+      "context_length": 4096,
+      "runner": "mlx"
+    }
+  ],
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 12926361417,
+    "load_duration": 284958,
+    "prompt_eval_count": 61,
+    "prompt_eval_cached_count": 60,
+    "prompt_eval_duration": 19916,
+    "eval_count": 286,
+    "eval_duration": 12902609875
+  },
+  "quality": {
+    "unfenced": false,
+    "lines": 36,
+    "syntax_valid": true,
+    "within_100_lines": true,
+    "model_tests": {
+      "returncode": 5,
+      "output": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n"
+    },
+    "independent_tests": {
+      "returncode": 0,
+      "output": "test_ordered_dictionary_and_reentrant_lock_instances (test_reference.CacheTests.test_ordered_dictionary_and_reentrant_lock_instances) ... ok\ntest_reads_refresh_recency (test_reference.CacheTests.test_reads_refresh_recency) ... ok\ntest_threaded_access (test_reference.CacheTests.test_threaded_access) ... ok\ntest_update_changes_value_and_recency (test_reference.CacheTests.test_update_changes_value_and_recency) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nOK\n"
+    }
+  },
+  "wall_seconds": 13.598322125
+}
