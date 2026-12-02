@@ -31,3 +31,5 @@ Chart generation requires Matplotlib. Each attempt has its own directory. An unl
 Python tests run in Docker’s Linux VM with networking disabled, a read-only mount and the historical resource limits. Agentic V1 keeps the original project and five tests and uses a Docker adapter. BugFix uses a new independent eight-case suite. Tool Calling scores structured calls without executing tools. Long context uses the original Jarvis corpus. Automatic scoring checks the three known expressions and records Markdown fences separately.
 
 Qualification reserves 3 GiB below the Metal recommendation, yielding a model weight ceiling of 15,848,439,808 bytes. A job skipped at that ceiling has no measured compatibility outcome. The tracker stops if the `memory_pressure -Q` free indicator drops below 15%, macOS reports a CPU speed cap, or disk space drops below 30 GiB. The macOS indicator differs from Linux `MemAvailable` and PSI. `vm_stat` supplies the actual page size. Swap counters are cumulative and `vm.swapusage` describes current occupancy. GPU clocks and power were not measured.
+
+[Complementary campaign · V3, MLX and GGUF, memory and cache](advanced/README.en.md)

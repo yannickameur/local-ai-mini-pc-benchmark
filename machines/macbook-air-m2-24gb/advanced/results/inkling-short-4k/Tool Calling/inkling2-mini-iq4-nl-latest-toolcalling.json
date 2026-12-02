@@ -1,0 +1,193 @@
+[
+  {
+    "test": 1,
+    "prompt": "Read src/main.py.",
+    "expected_tool": "read_file",
+    "expected_arguments": {
+      "path": "src/main.py"
+    },
+    "passed": true,
+    "result": {
+      "model": "inkling2-mini-iq4-nl:latest",
+      "created_at": "2026-12-02T18:52:02.226994Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "thinking": "The user wants me to read src/main.py. Let me do that.",
+        "tool_calls": [
+          {
+            "id": "gvcn9E9rvQ6JhrmaOjcC8oYG6eMvgzxp",
+            "function": {
+              "index": 0,
+              "name": "read_file",
+              "arguments": {
+                "path": "src/main.py"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 11015795125,
+      "load_duration": 1558785167,
+      "prompt_eval_count": 444,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 5528460000,
+      "eval_count": 56,
+      "eval_duration": 3915011000
+    }
+  },
+  {
+    "test": 2,
+    "prompt": "Find references to TaskQueue.",
+    "expected_tool": "search_code",
+    "expected_arguments": {
+      "query": "TaskQueue"
+    },
+    "passed": true,
+    "result": {
+      "model": "inkling2-mini-iq4-nl:latest",
+      "created_at": "2026-12-02T18:52:06.807768Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "thinking": "The user wants me to find references to TaskQueue. Let me search the codebase.",
+        "tool_calls": [
+          {
+            "id": "XYYfQz7m4JuoBMwzPFLJWZiwCTSOfkIP",
+            "function": {
+              "index": 0,
+              "name": "search_code",
+              "arguments": {
+                "query": "TaskQueue"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 4577961833,
+      "load_duration": 2350250,
+      "prompt_eval_count": 443,
+      "prompt_eval_cached_count": 434,
+      "prompt_eval_duration": 526379000,
+      "eval_count": 54,
+      "eval_duration": 4039703000
+    }
+  },
+  {
+    "test": 3,
+    "prompt": "Run tests in tests/unit.",
+    "expected_tool": "run_tests",
+    "expected_arguments": {
+      "path": "tests/unit"
+    },
+    "passed": false,
+    "result": {
+      "model": "inkling2-mini-iq4-nl:latest",
+      "created_at": "2026-12-02T18:52:12.296342Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "thinking": "The user wants me to run tests in tests/unit. Let me first explore the project structure to understand what we're working with.",
+        "tool_calls": [
+          {
+            "id": "2W14g9RFWYRvu7dcRDfyn5zhP7kKDHwS",
+            "function": {
+              "index": 0,
+              "name": "list_files",
+              "arguments": {
+                "path": "."
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 5487834125,
+      "load_duration": 549459,
+      "prompt_eval_count": 444,
+      "prompt_eval_cached_count": 434,
+      "prompt_eval_duration": 547501000,
+      "eval_count": 63,
+      "eval_duration": 4935418000
+    }
+  },
+  {
+    "test": 4,
+    "prompt": "Show the current Git working tree status.",
+    "expected_tool": "git_status",
+    "expected_arguments": {},
+    "passed": true,
+    "result": {
+      "model": "inkling2-mini-iq4-nl:latest",
+      "created_at": "2026-12-02T18:52:16.529575Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "thinking": "The user wants to show the current Git working tree status. I should call git_status.",
+        "tool_calls": [
+          {
+            "id": "qjy8CBp3kc8IGUakF53OcHxnXg1iOLI8",
+            "function": {
+              "index": 0,
+              "name": "git_status",
+              "arguments": {}
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 4231576000,
+      "load_duration": 1717458,
+      "prompt_eval_count": 445,
+      "prompt_eval_cached_count": 434,
+      "prompt_eval_duration": 638670000,
+      "eval_count": 46,
+      "eval_duration": 3580727000
+    }
+  },
+  {
+    "test": 5,
+    "prompt": "List files in src/components.",
+    "expected_tool": "list_files",
+    "expected_arguments": {
+      "path": "src/components"
+    },
+    "passed": true,
+    "result": {
+      "model": "inkling2-mini-iq4-nl:latest",
+      "created_at": "2026-12-02T18:52:21.632235Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "thinking": "The user wants me to list files in src/components. I should use the list_files tool.",
+        "tool_calls": [
+          {
+            "id": "xs95uxJaGVETPttXCFcOJbsCavQAz2ob",
+            "function": {
+              "index": 0,
+              "name": "list_files",
+              "arguments": {
+                "path": "src/components"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 5101330541,
+      "load_duration": 1696708,
+      "prompt_eval_count": 444,
+      "prompt_eval_cached_count": 434,
+      "prompt_eval_duration": 545001000,
+      "eval_count": 58,
+      "eval_duration": 4545153000
+    }
+  }
+]

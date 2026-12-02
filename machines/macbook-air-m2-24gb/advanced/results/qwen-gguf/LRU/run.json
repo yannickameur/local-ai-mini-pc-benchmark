@@ -1,0 +1,55 @@
+{
+  "model": "qwen3.5:4b-q4_K_M",
+  "family": "LRU",
+  "deadline_seconds": 240,
+  "status": "finished",
+  "options": {
+    "num_ctx": 4096
+  },
+  "resident": [
+    {
+      "name": "qwen3.5:4b-q4_K_M",
+      "model": "qwen3.5:4b-q4_K_M",
+      "size": 3152229169,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-02T19:27:26.435869+01:00",
+      "size_vram": 3152229169,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  ],
+  "quality": {
+    "unfenced": true,
+    "lines": 0,
+    "syntax_valid": true,
+    "within_100_lines": true,
+    "model_tests": {
+      "returncode": 5,
+      "output": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n"
+    },
+    "independent_tests": {
+      "status": "no_conventional_cache_api"
+    }
+  },
+  "metrics": {
+    "done_reason": "length",
+    "total_duration": 172355958834,
+    "load_duration": 2565761917,
+    "prompt_eval_count": 59,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 497448000,
+    "eval_count": 4037,
+    "eval_duration": 169284063000
+  },
+  "wall_seconds": 173.060432042
+}

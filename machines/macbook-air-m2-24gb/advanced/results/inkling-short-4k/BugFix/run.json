@@ -1,0 +1,48 @@
+{
+  "model": "inkling2-mini-iq4-nl:latest",
+  "family": "BugFix",
+  "deadline_seconds": 180,
+  "status": "finished",
+  "options": {
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 42
+  },
+  "resident": [
+    {
+      "name": "inkling2-mini-iq4-nl:latest",
+      "model": "inkling2-mini-iq4-nl:latest",
+      "size": 15164631940,
+      "digest": "1e4b8752ee520a2a5d6c8b4a699dcb519171ab1fa10c1cea0911ff73ce2fdf76",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "inkling2_loop",
+        "families": [
+          "inkling2_loop"
+        ],
+        "parameter_size": "26.1B",
+        "quantization_level": "IQ4_NL"
+      },
+      "expires_at": "2026-12-02T19:56:49.280306+01:00",
+      "size_vram": 15164631940,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  ],
+  "quality": {
+    "docker_tests_deferred": true
+  },
+  "metrics": {
+    "done_reason": "length",
+    "total_duration": 146173788084,
+    "load_duration": 2319744250,
+    "prompt_eval_count": 377,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 4430230000,
+    "eval_count": 2048,
+    "eval_duration": 139417831000
+  },
+  "wall_seconds": 147.959663667
+}

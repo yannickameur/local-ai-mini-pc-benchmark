@@ -1,0 +1,30 @@
+{
+  "artifact": {
+    "name": "inkling2-mini-iq4-nl:latest",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "modified_at": "2026-12-02T19:08:58.738188608+01:00",
+    "size": 14922755876,
+    "digest": "1e4b8752ee520a2a5d6c8b4a699dcb519171ab1fa10c1cea0911ff73ce2fdf76",
+    "details": {
+      "parent_model": "Inkling-2-Mini.IQ4_NL.gguf",
+      "format": "gguf",
+      "family": "inkling2_loop",
+      "families": [
+        "inkling2_loop"
+      ],
+      "parameter_size": "26.1B",
+      "quantization_level": "IQ4_NL",
+      "context_length": 1048576,
+      "embedding_length": 2304,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "completion"
+    ]
+  },
+  "environment": {
+    "NUM_PARALLEL": "1",
+    "MAX_LOADED_MODELS": "1"
+  }
+}

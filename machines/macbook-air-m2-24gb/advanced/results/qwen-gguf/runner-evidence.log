@@ -1,0 +1,30 @@
+time=2026-12-02T19:19:34.099+01:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model <local-path> --port <ephemeral> --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj <local-path> --flash-attn auto -b 512 -ub 512"
+llama_context: flash_attn            = auto
+llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB
+llama_kv_cache: size =  128.00 MiB (  4096 cells,   8 layers,  1/1 seqs), K (f16):   64.00 MiB, V (f16):   64.00 MiB
+resolve_fused_ops: Flash Attention enabled
+warmup: flash attention is enabled
+time=2026-12-02T19:22:27.232+01:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model <local-path> --port <ephemeral> --host 127.0.0.1 --no-webui --offline -c 32768 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj <local-path> --flash-attn auto -b 1024 -ub 1024"
+llama_context: flash_attn            = auto
+llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB
+llama_kv_cache: size = 1024.00 MiB ( 32768 cells,   8 layers,  1/1 seqs), K (f16):  512.00 MiB, V (f16):  512.00 MiB
+resolve_fused_ops: Flash Attention enabled
+warmup: flash attention is enabled
+time=2026-12-02T19:24:02.897+01:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model <local-path> --port <ephemeral> --host 127.0.0.1 --no-webui --offline -c 32768 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj <local-path> --flash-attn auto -b 1024 -ub 1024"
+llama_context: flash_attn            = auto
+llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB
+llama_kv_cache: size = 1024.00 MiB ( 32768 cells,   8 layers,  1/1 seqs), K (f16):  512.00 MiB, V (f16):  512.00 MiB
+resolve_fused_ops: Flash Attention enabled
+warmup: flash attention is enabled
+time=2026-12-02T19:24:17.255+01:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model <local-path> --port <ephemeral> --host 127.0.0.1 --no-webui --offline -c 32768 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj <local-path> --flash-attn auto -b 1024 -ub 1024"
+llama_context: flash_attn            = auto
+llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB
+llama_kv_cache: size = 1024.00 MiB ( 32768 cells,   8 layers,  1/1 seqs), K (f16):  512.00 MiB, V (f16):  512.00 MiB
+resolve_fused_ops: Flash Attention enabled
+warmup: flash attention is enabled
+time=2026-12-02T19:24:35.956+01:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model <local-path> --port <ephemeral> --host 127.0.0.1 --no-webui --offline -c 32768 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj <local-path> --flash-attn auto -b 1024 -ub 1024"
+llama_context: flash_attn            = auto
+llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB
+llama_kv_cache: size = 1024.00 MiB ( 32768 cells,   8 layers,  1/1 seqs), K (f16):  512.00 MiB, V (f16):  512.00 MiB
+resolve_fused_ops: Flash Attention enabled
+warmup: flash attention is enabled

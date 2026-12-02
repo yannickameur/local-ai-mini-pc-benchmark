@@ -1,0 +1,49 @@
+{
+  "model": "qwen3.5:4b",
+  "family": "cache-long",
+  "deadline_seconds": 420,
+  "status": "finished",
+  "quality": {
+    "strict_json": true,
+    "parsed_schema": true,
+    "detected": [
+      "add_0012",
+      "add_0250",
+      "add_0487"
+    ],
+    "missed": [],
+    "explicit_incorrect_expressions": [
+      "add_0012",
+      "add_0250",
+      "add_0487"
+    ],
+    "false_positives": 0
+  },
+  "resident": [
+    {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "size": 4764063248,
+      "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "nvfp4"
+      },
+      "expires_at": "2026-12-02T19:32:46.264134+01:00",
+      "size_vram": 4764063248,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "options": {
+    "num_ctx": 32768,
+    "num_predict": 512,
+    "temperature": 0,
+    "seed": 42
+  },
+  "wall_seconds": 73.00519950000012
+}
