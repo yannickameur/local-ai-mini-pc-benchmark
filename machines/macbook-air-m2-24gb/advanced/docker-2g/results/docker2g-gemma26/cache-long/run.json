@@ -1,0 +1,49 @@
+{
+  "model": "gemma4:26b-a4b",
+  "family": "cache-long",
+  "deadline_seconds": 420,
+  "status": "finished",
+  "quality": {
+    "strict_json": false,
+    "parsed_schema": true,
+    "detected": [
+      "add_0012",
+      "add_0250",
+      "add_0487"
+    ],
+    "missed": [],
+    "explicit_incorrect_expressions": [
+      "add_0012",
+      "add_0250",
+      "add_0487"
+    ],
+    "false_positives": 0
+  },
+  "resident": [
+    {
+      "name": "gemma4:26b-a4b",
+      "model": "gemma4:26b-a4b",
+      "size": 17101459816,
+      "digest": "48eb98ec778c163d87f69d735fcdd79e345063af9af4685613fd018ae5debf5e",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": ""
+      },
+      "expires_at": "2026-12-02T21:20:17.695234+01:00",
+      "size_vram": 17101459816,
+      "context_length": 32768,
+      "runner": "mlx"
+    }
+  ],
+  "options": {
+    "num_ctx": 32768,
+    "num_predict": 512,
+    "temperature": 0,
+    "seed": 42
+  },
+  "wall_seconds": 111.54809449999999
+}

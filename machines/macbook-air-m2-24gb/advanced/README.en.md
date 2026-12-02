@@ -46,6 +46,8 @@ In the additional 4,096-context profile with Docker stopped, Inkling scored 4/5 
 
 With both Qwen variants installed, Docker Desktop running, the local `python:3.12-slim` image and Ollama idle on port 11434, run `python3 scripts/advanced_macos.py --comparative --cache`. The `--heavy` profile requires Docker stopped and the IQ4_NL variant imported under `inkling2-mini-iq4-nl:latest`. The `--inkling-suite` flag uses the previous load probe. Run `--inkling-docker-off` and `--inkling-short-4k` separately while Docker is stopped, then run `--score-deferred` after restart. Regenerate tables and charts with `scripts/report_advanced_macos.py` and `scripts/chart_advanced_macos.py`. [Charts](charts)
 
+[2 GiB Docker Desktop follow-up](docker-2g/README.en.md)
+
 <!-- auto -->
 
 | Machine | Total s | Ollama s | Load s | Prefill s | Decode s | In | Cached | Uncached | Out | Req. | Tools | Outside s |

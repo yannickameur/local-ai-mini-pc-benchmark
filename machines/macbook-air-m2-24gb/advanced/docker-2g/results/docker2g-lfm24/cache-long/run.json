@@ -1,0 +1,43 @@
+{
+  "model": "lfm2.5:24b",
+  "family": "cache-long",
+  "deadline_seconds": 420,
+  "status": "finished",
+  "quality": {
+    "strict_json": false,
+    "parsed_schema": false,
+    "detected": null,
+    "missed": null,
+    "explicit_incorrect_expressions": null,
+    "false_positives": null
+  },
+  "resident": [
+    {
+      "name": "lfm2.5:24b",
+      "model": "lfm2.5:24b",
+      "size": 15321037536,
+      "digest": "00a755688d0f0e0848bc967f84f28151a4d09a9a5e69c3750ef97a4e21a58fc8",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "lfm2moe",
+        "families": [
+          "lfm2moe"
+        ],
+        "parameter_size": "24.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-02T21:18:12.76203+01:00",
+      "size_vram": 15321037536,
+      "context_length": 32768,
+      "runner": "llamacpp"
+    }
+  ],
+  "options": {
+    "num_ctx": 32768,
+    "num_predict": 512,
+    "temperature": 0,
+    "seed": 42
+  },
+  "wall_seconds": 85.037648375
+}

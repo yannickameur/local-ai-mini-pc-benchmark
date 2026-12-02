@@ -1,0 +1,26 @@
+{
+  "configuration": {
+    "cpus": 2,
+    "memory_bytes": 2062344192
+  },
+  "seconds": [
+    0.178000375,
+    0.12964929199999997,
+    0.11901895800000001,
+    0.17291887500000003,
+    0.13268616599999994
+  ],
+  "fixture": "python:3.12-slim python -B -c pass, original V3 restrictions",
+  "system": {
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    17193.\nPages active:                                 540839.\nPages inactive:                               810179.\nPages speculative:                              1624.\nPages throttled:                                   0.\nPages wired down:                             119520.\nPages purgeable:                               20572.\n\"Translation faults\":                      301775040.\nPages copy-on-write:                        18113690.\nPages zero filled:                         193337393.\nPages reactivated:                           4847855.\nPages purged:                                1217477.\nFile-backed pages:                            865283.\nAnonymous pages:                              487359.\nPages stored in compressor:                    67776.\nPages occupied by compressor:                  34033.\nDecompressions:                              4454217.\nCompressions:                                6004646.\nPageins:                                    27715703.\nPageouts:                                      41592.\nSwapins:                                      127926.\nSwapouts:                                     289984.\n",
+    "pressure": "The system has 25769803776 (1572864 pages with a page size of 16384).\nSystem-wide memory free percentage: 89%\n",
+    "swap": "total = 4096.00M  used = 2518.31M  free = 1577.69M  (encrypted)\n",
+    "docker_vm_configured_bytes": "2062344192\n",
+    "docker_process_rss_kib": [
+      98368,
+      256496,
+      96496,
+      1026656
+    ]
+  }
+}
