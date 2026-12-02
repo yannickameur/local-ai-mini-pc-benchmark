@@ -131,7 +131,7 @@ def table(headers, rows, fields):
 
 
 def main():
-    historical = [dict(machine="Jarvis", **agent(ROOT / "results/logs/qwen3.5-4b-agentic-v3.json"))]
+    historical = [dict(machine="BMAX", **agent(ROOT / "results/logs/qwen3.5-4b-agentic-v3.json"))]
     historical += [dict(machine="Mac", **agent(path)) for path in sorted(
         (MACHINE / "results/data").glob("*/qwen3.5-4b-agentic-v3.json"))]
     rows = rows_for_runs()
