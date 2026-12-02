@@ -10,11 +10,11 @@ Campagne expérimentale du 29 novembre au 1er décembre 2026. Objectif : identif
 
 - [Jarvis — BMAX B8A Pro](machines/jarvis-bmax-b8a-pro/README.md)
 - [MacBook Air M2 — 24 Gio](machines/macbook-air-m2-24gb/README.md)
-- [Comparaison et écarts de protocole](docs/comparison.md)
+- [Comparatif illustré et sélection des modèles](docs/comparison.md)
 - [Contribuer avec une autre machine](CONTRIBUTING.md)
 
 <!-- macos-summary:start -->
-Le suivi Mac comptabilise 19 combinaisons terminées sur 56. Qwen a détecté les trois anomalies du corpus long. Le contrôle LRU avec le raisonnement historique a atteint son délai. La page comparative détaille les profils et les limites.
+**Comparatif final :** Qwen 3.5 4B réussit Agentic V3 à 30/30 sur les deux machines (Jarvis 63,45 s, Mac GGUF Q4 médiane 86,75 s). Gemma est retenu sur Jarvis et limité aux tâches courtes surveillées sur Mac. Voir la [fiche comparative illustrée et la synthèse des neuf modèles](docs/comparison.md).
 <!-- macos-summary:end -->
 
 ## Matériel et tuning
@@ -95,7 +95,7 @@ Qualifier les profils DEV, REVIEW, QA, ANALYST, ARCHITECT et UX/UI séparément.
 
 ## Limites
 
-Campagne sur une machine et peu de répétitions, essentiellement Python. Les prompts, budgets, tokeniseurs, caches et orchestrateurs diffèrent selon les expériences. Le temps de chargement dépend notamment du cache système. Les scores ne prédisent ni la qualité sur un projet complexe, ni une performance en UX/UI. L'augmentation TTM a entraîné des épisodes de pression mémoire ; la stabilité à long terme n'a pas été démontrée.
+Campagne sur deux machines et peu de répétitions, essentiellement Python. Les prompts, budgets, tokeniseurs, caches et orchestrateurs diffèrent selon les expériences. Le temps de chargement dépend notamment du cache système. Les scores ne prédisent ni la qualité sur un projet complexe, ni une performance en UX/UI. L'augmentation TTM a entraîné des épisodes de pression mémoire ; la stabilité à long terme n'a pas été démontrée.
 
 ## Licence
 
