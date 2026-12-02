@@ -44,7 +44,7 @@ def main():
             if path.suffix == ".json":
                 json.loads(path.read_text())
     docs = [*MACHINE.glob("*.md"), *ROOT.glob("README*.md"), *ROOT.glob("docs/comparison*.md"),
-            *(ROOT / "machines/jarvis-bmax-b8a-pro").glob("*.md")]
+            *(ROOT / "machines/bmax-b8a-pro").glob("*.md")]
     for path in docs:
         for link in MARKDOWN_LINK.findall(path.read_text()):
             if "://" in link or link.startswith("#"):
