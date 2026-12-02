@@ -6,17 +6,17 @@ This campaign preserves the [first campaign](../README.en.md). Tables are regene
 
 ## Why Agentic V3 takes five minutes on the Mac
 
-The median Mac trial took 315.05 s, of which Ollama reported 312.92 s. Jarvis took 63.45 s, of which Ollama reported 62.02 s. Decode accounts for 218.80 s of the 251.59 s total difference. Task-specific throughput is 18.53 tokens/s on the median Mac run and 22.21 on Jarvis. The Mac mainly produced 4.33 times as many tokens. The three Mac trials had the same 14 requests, 24 executed tool calls and 5,021 output tokens. Jarvis used 10 requests, 15 tool calls and 1,160 output tokens. Both passed 30/30 through different resolution paths.
+The median Mac trial took 315.05 s, of which Ollama reported 312.92 s. BMAX took 63.45 s, of which Ollama reported 62.02 s. Decode accounts for 218.80 s of the 251.59 s total difference. Task-specific throughput is 18.53 tokens/s on the median Mac run and 22.21 on BMAX. The Mac mainly produced 4.33 times as many tokens. The three Mac trials had the same 14 requests, 24 executed tool calls and 5,021 output tokens. BMAX used 10 requests, 15 tool calls and 1,160 output tokens. Both passed 30/30 through different resolution paths.
 
-Prefill accounts for about 31.88 s of the difference. The Mac reused 45,073 of 53,902 tokens (83.6%) and Jarvis reused 18,401 of 21,718 (84.7%). That leaves 8,829 and 3,317 uncached input tokens respectively. Aggregate load times were similar. Time outside the Ollama total was 2.13 s on the median Mac run and 1.43 s on Jarvis. This covers containers, HTTP time outside the server metric and harness overhead. Historical traces lack separate Docker timing. The new harness times Docker execution, cleanup and HTTP without transmitting timing data to the agent.
+Prefill accounts for about 31.88 s of the difference. The Mac reused 45,073 of 53,902 tokens (83.6%) and BMAX reused 18,401 of 21,718 (84.7%). That leaves 8,829 and 3,317 uncached input tokens respectively. Aggregate load times were similar. Time outside the Ollama total was 2.13 s on the median Mac run and 1.43 s on BMAX. This covers containers, HTTP time outside the server metric and harness overhead. Historical traces lack separate Docker timing. The new harness times Docker execution, cleanup and HTTP without transmitting timing data to the agent.
 
-In the median Mac run, turns 9–11 (a rewrite, a test invocation and another rewrite) account for 3,858 tokens and about 212 s of decode. All three replies also contain free text despite `think=false`. Jarvis reached validation with one test invocation and without that sequence of revisions.
+In the median Mac run, turns 9–11 (a rewrite, a test invocation and another rewrite) account for 3,858 tokens and about 212 s of decode. All three replies also contain free text despite `think=false`. BMAX reached validation with one test invocation and without that sequence of revisions.
 
-The new instrumented MLX run scored 30/30 in 249.86 s, with the same 5,021 output tokens and 24 tool calls. The six Docker runs took 1.71 s in total, and cleanup took 0.17 s. HTTP timers sum to 247.91 s. The decode rate of 23.07 tokens/s is close to Jarvis on this task. [MLX timings](results/qwen-mlx/Agentic%20V3/timings.json)
+The new instrumented MLX run scored 30/30 in 249.86 s, with the same 5,021 output tokens and 24 tool calls. The six Docker runs took 1.71 s in total, and cleanup took 0.17 s. HTTP timers sum to 247.91 s. The decode rate of 23.07 tokens/s is close to BMAX on this task. [MLX timings](results/qwen-mlx/Agentic%20V3/timings.json)
 
 ## Variants, memory and protocol
 
-- Qwen `qwen3.5:4b` is the first campaign's NVFP4 MLX variant. The GGUF candidate `qwen3.5:4b-q4_K_M` comes from the Ollama registry. Jarvis lists a similar weight size, with no manifest available. Differences may come from the runner, quantization or template. [Ollama GGUF variant](https://ollama.com/library/qwen3.5:4b-q4_K_M)
+- Qwen `qwen3.5:4b` is the first campaign's NVFP4 MLX variant. The GGUF candidate `qwen3.5:4b-q4_K_M` comes from the Ollama registry. BMAX lists a similar weight size, with no manifest available. Differences may come from the runner, quantization or template. [Ollama GGUF variant](https://ollama.com/library/qwen3.5:4b-q4_K_M)
 - Both variants use the same prompts, settings and criteria. Runs start with the model unloaded, with context set to 4,096 for LRU and 32,768 for other tasks. The original V3 suite runs in Docker. Independent validation remains outside the reported V3 duration.
 - The cache profiles change one setting at a time between Flash off and on, then between FP16, Q8 and Q4 with Flash requested. The 500-function corpus measures quality and prefill. The gardening list is a decode control capped at 512 tokens. Effective cache format requires runner log evidence. macOS GPU memory is a system-wide measurement.
 - Gemma was retested at 4,096 with Docker stopped and the memory guards enabled. This short control does not qualify V3 with Docker active or long context.
@@ -54,7 +54,7 @@ With both Qwen variants installed, Docker Desktop running, the local `python:3.1
 
 | Machine | Total s | Ollama s | Load s | Prefill s | Decode s | In | Cached | Uncached | Out | Req. | Tools | Outside s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Jarvis | 63.45 | 62.02 | 1.92 | 7.80 | 52.23 | 21718 | 18401 | 3317 | 1160 | 10 | 15 | 1.43 |
+| BMAX | 63.45 | 62.02 | 1.92 | 7.80 | 52.23 | 21718 | 18401 | 3317 | 1160 | 10 | 15 | 1.43 |
 | Mac | 263.73 | 261.87 | 1.14 | 33.02 | 227.36 | 53902 | 45073 | 8829 | 5021 | 14 | 24 | 1.86 |
 | Mac | 321.70 | 319.56 | 1.45 | 41.29 | 276.39 | 53902 | 45073 | 8829 | 5021 | 14 | 24 | 2.14 |
 | Mac | 315.05 | 312.92 | 1.84 | 39.68 | 271.03 | 53902 | 45073 | 8829 | 5021 | 14 | 24 | 2.13 |
