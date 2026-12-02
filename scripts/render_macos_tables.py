@@ -88,8 +88,8 @@ def comparisons(runs, french):
                     mac = f"{quality} + {hidden} · {display(run.get('agent_wall_seconds') for run in done)} s"
             rows.append((model, source[family] or EMPTY, mac if done else EMPTY,
                          ", ".join(profiles) or EMPTY, ", ".join(sorted(v[:12] for v in versions)) or EMPTY, status))
-        headings = ("Modèle", "Jarvis", "Mac", "Profil Mac", "Empreinte Mac", "Statut Mac") if french else (
-            "Model", "Jarvis", "Mac", "Mac profile", "Mac digest", "Mac status")
+        headings = ("Modèle", "BMAX", "Mac", "Profil Mac", "Empreinte Mac", "Statut Mac") if french else (
+            "Model", "BMAX", "Mac", "Mac profile", "Mac digest", "Mac status")
         measure.append(table(headings, rows))
     return "\n".join(measure)
 
