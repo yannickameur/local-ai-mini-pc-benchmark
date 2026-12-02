@@ -1,4 +1,4 @@
-# Local AI Mini-PC Benchmark — Jarvis
+# Local AI Mini-PC Benchmark
 
 [Français](README.md) | English
 
@@ -8,13 +8,13 @@ Experimental campaign, November 29–December 1, 2026. Goal: identify local AI m
 
 ## Machines
 
-- [Jarvis — BMAX B8A Pro](machines/jarvis-bmax-b8a-pro/README.en.md)
+- [BMAX B8A Pro](machines/bmax-b8a-pro/README.en.md)
 - [MacBook Air M2 — 24 GiB](machines/macbook-air-m2-24gb/README.en.md)
 - [Illustrated machine comparison and model selection](docs/comparison.en.md)
 - [Contribute a new machine](CONTRIBUTING.md)
 
 <!-- macos-summary:start -->
-**Final machine comparison:** Qwen 3.5 4B passes Agentic V3 with 30/30 on both machines (Jarvis 63.45 s, Mac GGUF Q4 median 86.75 s). Gemma is selected on Jarvis and limited to monitored short tasks on Mac. See the [illustrated comparison and nine-model summary](docs/comparison.en.md).
+**Final machine comparison:** Qwen 3.5 4B passes Agentic V3 with 30/30 on both machines (BMAX 63.45 s, Mac GGUF Q4 median 86.75 s). Gemma is selected on BMAX and limited to monitored short tasks on Mac. See the [illustrated comparison and nine-model summary](docs/comparison.en.md).
 <!-- macos-summary:end -->
 
 ## Hardware and tuning
@@ -103,6 +103,6 @@ Two machines, few repetitions and predominantly Python tasks. Prompts, generatio
 
 ## Historical source archive
 
-The three historical scripts and the original BugFix prompt have already been imported from Jarvis. The optional helper `python3 scripts/import_jarvis_sources.py ~/aido-benchmarks` is retained to document the import process and sanitize machine-specific paths and addresses. It is not required to obtain the published sources.
+The three historical scripts and the original BugFix prompt have already been imported from BMAX. The optional helper `python3 scripts/import_bmax_sources.py ~/aido-benchmarks` is retained to document the import process and sanitize machine-specific paths and addresses. It is not required to obtain the published sources.
 
 The historical Agentic V1 script executes generated code on the host: keep it for traceability, **do not run it outside an isolated environment**. The historical scripts have not been validated after adaptation and may still require their original directory layout. Use the adapted V2/V3 scripts in `scripts/` for the documented local reproduction procedure.
