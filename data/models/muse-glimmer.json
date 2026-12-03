@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "muse-glimmer",
+  "name": "Muse Glimmer 30B",
+  "publisher": "Meta",
+  "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+  "version": "Muse Glimmer 30B",
+  "parameters": 29776626688,
+  "architecture": "muse_glimmer",
+  "license": "Apache-2.0",
+  "modalities": [
+    "text"
+  ],
+  "logo": "https://cdn-avatars.huggingface.co/v1/production/uploads/64c115d1f661ace7c4022432/EbzfQisFJBEcKWDWLyV5O.png"
+}

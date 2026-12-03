@@ -1,4 +1,4 @@
-# BMAX B8A Pro
+# BMAX
 
 Français | [English](README.en.md)
 

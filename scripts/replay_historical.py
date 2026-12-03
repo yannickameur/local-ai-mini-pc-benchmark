@@ -43,7 +43,12 @@ def replay(family):
         endpoint = os.environ.get("OLLAMA_BENCH_URL", "http://127.0.0.1:11434")
         if not endpoint.startswith("http://127.0.0.1:") or not endpoint.rsplit(":", 1)[-1].isdigit():
             raise ValueError("A local loopback Ollama endpoint is required")
+        context = os.environ.get("OLLAMA_BENCH_CONTEXT")
         for node in ast.walk(tree):
+            if context and isinstance(node, ast.Dict):
+                for i, key in enumerate(node.keys):
+                    if isinstance(key, ast.Constant) and key.value == "num_ctx":
+                        node.values[i] = ast.Constant(int(context))
             if isinstance(node, ast.Constant) and node.value == "http://127.0.0.1:11434/api/chat":
                 node.value = endpoint + "/api/chat"
         sys.argv = [sys.argv[0], sys.argv[2]]

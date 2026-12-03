@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "mac-m2",
+  "name": "MacBook Air M2",
+  "architecture": "arm64",
+  "cpu": "Apple M2",
+  "gpu": "Apple M2 10-core",
+  "gpu_kind": "integrated",
+  "ram_bytes": 25769803776,
+  "os": "macOS 27.2.1 (26B131)",
+  "kernel": "Darwin 27.2.0",
+  "docker": "29.10.1",
+  "python": "3.9.6",
+  "image": "docs/images/macbook-air-m2.svg"
+}

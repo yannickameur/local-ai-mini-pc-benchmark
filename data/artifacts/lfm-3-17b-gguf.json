@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "lfm-3-17b-gguf",
+  "model": "lfm-3-17b",
+  "identifier": "lfm3:1.7b",
+  "format": "gguf",
+  "digest": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+  "digest_kind": "ollama_manifest_sha256",
+  "quantization": "Q4_K_M",
+  "size_bytes": 1099638680,
+  "source": "https://ollama.com/library/lfm3:1.7b"
+}

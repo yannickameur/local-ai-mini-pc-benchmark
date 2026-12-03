@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "lfm-25-8b-gguf",
+  "model": "lfm-25-8b",
+  "identifier": "lfm2.5:8b",
+  "format": "gguf",
+  "digest": "9cf756159fc2f3b9128c6a3f544ec90c5e9b8afdbb4179a57b8aea9de589cfb2",
+  "digest_kind": "ollama_manifest_sha256",
+  "quantization": "Q4_K_M",
+  "size_bytes": 5156075525,
+  "source": "https://ollama.com/library/lfm2.5:8b"
+}

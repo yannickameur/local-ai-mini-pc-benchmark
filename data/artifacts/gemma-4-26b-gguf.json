@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "gemma-4-26b-gguf",
+  "model": "gemma-4-26b",
+  "identifier": "gemma4:26b-a4b",
+  "format": "gguf",
+  "digest": "001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+  "digest_kind": "ollama_manifest_sha256",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18731025629,
+  "source": "https://ollama.com/library/gemma4:26b-a4b",
+  "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+}

@@ -1,0 +1,53 @@
+{
+  "lru-v1": {
+    "family": "LRU",
+    "suite": "LRU reference tests",
+    "score_total": 1
+  },
+  "long-context-v1": {
+    "family": "long-context",
+    "suite": "500-function corpus, strict JSON and three anomalies",
+    "score_total": 3
+  },
+  "bugfix-common-v1": {
+    "family": "BugFix",
+    "suite": "Common eight-test task queue",
+    "score_total": 8
+  },
+  "bugfix-bmax-archive-v1": {
+    "family": null,
+    "suite": "Historical BMAX nine-test suite, archive only",
+    "score_total": 9
+  },
+  "tool-calling-v1": {
+    "family": "Tool Calling",
+    "suite": "Five exact tool and argument cases",
+    "score_total": 5
+  },
+  "agentic-v1": {
+    "family": "Agentic V1",
+    "suite": "Invoice project, five tests",
+    "score_total": 5
+  },
+  "agentic-v2": {
+    "family": "Agentic V2",
+    "suite": "Six-file store, twenty visible tests",
+    "score_total": 20
+  },
+  "agentic-v3": {
+    "family": "Agentic V3",
+    "suite": "Six-file store, twenty visible and ten hidden tests",
+    "score_total": 20,
+    "hidden_total": 10
+  },
+  "lru-bmax-throughput-v1": {
+    "family": null,
+    "suite": "Historical BMAX generation throughput, no independent functional score",
+    "score_total": 1
+  },
+  "long-context-bmax-archive-v1": {
+    "family": null,
+    "suite": "Historical BMAX anomaly detection, three reported cases",
+    "score_total": 3
+  }
+}

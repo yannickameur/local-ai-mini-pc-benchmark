@@ -1,0 +1,138 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,89}$"
+    },
+    "contributor": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+    },
+    "measured_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "public_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "machine": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,89}$"
+    },
+    "executed_on": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "protocol": {
+      "type": "string",
+      "pattern": "^v[0-9]+$"
+    },
+    "benchmark_commit": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pull_request": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "maintainer",
+            "community"
+          ]
+        },
+        "technical": {
+          "enum": [
+            "pending",
+            "schema_validated",
+            "schema_invalid"
+          ]
+        },
+        "reproduction": {
+          "enum": [
+            "not_independently_reproduced",
+            "independently_reproduced"
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "technical",
+        "reproduction"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 250
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "result.json"
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "contributor",
+    "measured_by",
+    "machine",
+    "executed_on",
+    "protocol",
+    "benchmark_commit",
+    "provenance",
+    "evidence",
+    "runs"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.local-ai-benchmark.invalid/v1/campaign.json"
+}

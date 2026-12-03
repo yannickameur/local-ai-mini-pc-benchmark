@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "lfm-25-8b",
+  "name": "LFM 2.5 8B",
+  "publisher": "Liquid AI",
+  "url": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B",
+  "version": "LFM 2.5 8B",
+  "parameters": 8467856832,
+  "architecture": "lfm2_moe",
+  "license": "LFM Open Model License 1.0",
+  "modalities": [
+    "text"
+  ],
+  "active_parameters": 1500000000,
+  "logo": "https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png"
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "example-fjord",
+  "machine": "example-mini",
+  "contributor": "fictional-fjord",
+  "measured_by": "fictional-fjord",
+  "executed_on": "2026-01-16",
+  "benchmark_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "protocol": "v1",
+  "evidence": [],
+  "runs": [
+    {
+      "schema_version": 1,
+      "id": "example-fjord-tools-q4",
+      "contribution": "example-fjord",
+      "machine": "example-mini",
+      "model": "example-orchid-model",
+      "artifact": "example-orchid-q4",
+      "benchmark": "tool-calling-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": "fictional",
+        "backend": "CPU",
+        "context_tokens": 4096,
+        "flash_attention": false,
+        "kv_k": "f16",
+        "kv_v": "f16",
+        "load": "cold_runner",
+        "timing": "attempt_wall"
+      },
+      "repetition": 1,
+      "started_at": "2026-01-16T12:00:00Z",
+      "duration_seconds": 2,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 5,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "examples/community/evidence/example-fjord/q4.txt"
+      ]
+    }
+  ],
+  "provenance": {
+    "origin": "community",
+    "technical": "pending",
+    "reproduction": "not_independently_reproduced"
+  },
+  "example": true,
+  "notes": "Fictional validation fixture; no inference was run."
+}

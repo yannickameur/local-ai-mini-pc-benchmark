@@ -11,3 +11,5 @@
 7. Publish scrubbed raw data, scripts, bilingual summaries and charts through a pull request. Verify historical files remain intact. [Contribution guide](../CONTRIBUTING.md)
 
 The [BMAX execution protocol](../machines/bmax-b8a-pro/final/README.en.md) specifies Linux guardrails, runner isolation and how to resume from saved results.
+
+BMAX anchors the sub-€400 challenge without a dedicated graphics card. Record optional purchase prices with their scope and provenance. Contributions follow the [v1 data format](community-data.md) and its validation checks.

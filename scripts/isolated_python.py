@@ -1,14 +1,20 @@
 """Run a Python unit-test project with the published Docker resource limits."""
+import os
 import subprocess
 from uuid import uuid4
 
 IMAGE = "python:3.12-slim"
 
 
+def docker_session_label():
+    session = os.environ.get("BENCH_DOCKER_SESSION")
+    return ["--label", f"local-ai-benchmark.session={session}"] if session else []
+
+
 def run_tests(root, pattern):
     name = "mac-bench-" + uuid4().hex
     root.chmod(0o755)
-    cmd = ["docker", "run", "--rm", "--pull", "never", "--name", name,
+    cmd = ["docker", "run", "--rm", "--pull", "never", *docker_session_label(), "--name", name,
            "--network", "none", "--read-only", "--cap-drop", "ALL",
            "--security-opt", "no-new-privileges", "--user", "65534:65534",
            "--pids-limit", "32", "--memory", "256m", "--cpus", "1",

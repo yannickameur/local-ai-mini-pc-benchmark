@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "gemma-4-26b",
+  "name": "Gemma 4 26B-A4B",
+  "publisher": "Google",
+  "url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+  "version": "Gemma 4 26B-A4B",
+  "parameters": 25805936206,
+  "architecture": "gemma4",
+  "license": "Apache-2.0",
+  "modalities": [
+    "text",
+    "image",
+    "audio"
+  ],
+  "active_parameters": 3800000000,
+  "logo": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png"
+}

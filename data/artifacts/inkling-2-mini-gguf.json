@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "inkling-2-mini-gguf",
+  "model": "inkling-2-mini",
+  "identifier": "inkling2-mini-iq4-nl:latest",
+  "format": "gguf",
+  "digest": "1e4b8752ee520a2a5d6c8b4a699dcb519171ab1fa10c1cea0911ff73ce2fdf76",
+  "digest_kind": "ollama_manifest_sha256",
+  "quantization": "IQ4_NL",
+  "size_bytes": 14922755876,
+  "source": "https://huggingface.co/prithivMLmods/Inkling-2-Mini-GGUF/blob/main/Inkling-2-Mini.IQ4_NL.gguf"
+}

@@ -4,9 +4,11 @@
 
 The challenge remains local AI on a sub-€400 mini-PC (declared budget; purchase price not documented). BMAX is our reference machine; other platforms provide comparison points for its capabilities, performance and limitations. On Agentic V3, optimized BMAX takes approximately 23% less time than the optimized MacBook Air M2, with the same Qwen GGUF artifact and the same 30/30 score. These results are not a general hardware ranking. This overview focuses on the final qualified configurations.
 
+BMAX is the reference for the sub-€400 challenge without a dedicated GPU. Other machines show what more expensive hardware delivers on documented workloads. Purchase prices are optional. Compare only documented configurations and keep timing boundaries visible.
+
 ## The two machines
 
-| BMAX B8A Pro | MacBook Air M2 (2022) |
+| BMAX | MacBook Air M2 (2022) |
 | :---: | :---: |
 | ![BMAX mini-PC illustration](images/bmax-b8a-pro.svg) | ![MacBook Air illustration](images/macbook-air-m2.svg) |
 | Ryzen 7 8745HS · Radeon 780M | Apple M2 · 10-core GPU |
@@ -82,6 +84,8 @@ Historical cloud reference GPT-5.6 Luna Low obtains 30/30 in 33.56 s, excluding 
 The historical BMAX BugFix suite uses nine cases. The new BMAX runs use the common eight-case suite from Mac. macOS and Linux memory indicators are not directly equivalent. Conclusions apply to these tasks, not general model quality.
 
 ## Data and reproducibility
+
+[Community reports](https://yannickameur.github.io/local-ai-mini-pc-benchmark/) · [Contribute your benchmarks](../CONTRIBUTING.md)
 
 [BMAX final campaign](../machines/bmax-b8a-pro/final/README.en.md) · [Historical BMAX results](../results/data) · [Final Mac qualification](../machines/macbook-air-m2-24gb/advanced/final/README.en.md) · [Multi-machine protocol](machine-protocol.en.md)
 

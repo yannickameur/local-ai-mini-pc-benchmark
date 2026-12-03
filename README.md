@@ -4,7 +4,7 @@ Français | [English](README.en.md)
 
 ## Le challenge : une IA locale sur un mini-PC à moins de 400 €
 
-Jusqu'où peut-on aller avec un mini-PC à moins de 400 €, sans carte graphique dédiée ni API payante pour l'inférence locale ? Le BMAX B8A Pro est la machine de référence de ce challenge (budget déclaré inférieur à 400 €, prix d'achat non documenté).
+Jusqu'où peut-on aller avec un mini-PC à moins de 400 €, sans carte graphique dédiée ni API payante pour l'inférence locale ? Le BMAX est la machine de référence de ce challenge (budget déclaré inférieur à 400 €, prix d'achat non documenté).
 
 L'objectif est de mesurer ses capacités réelles en développement, analyse, correction de code et appels d'outils, puis de les confronter à d'autres architectures, y compris des machines plus coûteuses. Les contributions multi-machines prolongent ce challenge : elles permettent d'évaluer ce que l'optimisation logicielle et le choix des modèles rendent possible avec un budget limité.
 
@@ -12,16 +12,18 @@ L'objectif est de mesurer ses capacités réelles en développement, analyse, co
 
 **Ce dépôt est une première archive de reproductibilité, non un classement universel des LLM.** Tous les modèles n'ont pas réalisé toutes les épreuves. Les résultats négatifs sont conservés.
 
+> Les résultats communautaires sont déclarés par leurs auteurs. Leur format peut être contrôlé automatiquement, mais leurs performances ne sont pas certifiées par les mainteneurs du projet.
+
 ## Machines
 
-| BMAX B8A Pro | MacBook Air M2 (2022) |
+| BMAX | MacBook Air M2 (2022) |
 | :---: | :---: |
-| <a href="machines/bmax-b8a-pro/README.md"><img src="docs/images/bmax-b8a-pro.svg" width="160" alt="BMAX B8A Pro"></a> | <a href="machines/macbook-air-m2-24gb/README.md"><img src="docs/images/macbook-air-m2.svg" width="160" alt="MacBook Air M2"></a> |
+| <a href="machines/bmax-b8a-pro/README.md"><img src="docs/images/bmax-b8a-pro.svg" width="160" alt="BMAX"></a> | <a href="machines/macbook-air-m2-24gb/README.md"><img src="docs/images/macbook-air-m2.svg" width="160" alt="MacBook Air M2"></a> |
 | Ryzen 7 8745HS · Radeon 780M · 32 Gio | Apple M2 · GPU 10 cœurs · 24 Gio |
 | Ubuntu · Vulkan | macOS · Metal |
 | [Fiche machine](machines/bmax-b8a-pro/README.md) | [Fiche machine](machines/macbook-air-m2-24gb/README.md) |
 
-[Comparatif illustré et sélection des modèles](docs/comparison.md) · [Contribuer avec une autre machine](CONTRIBUTING.md)
+[Comparatif illustré et sélection des modèles](docs/comparison.md) · [**Participer au benchmark**](CONTRIBUTING.fr.md) · [Rapports communautaires](https://yannickameur.github.io/local-ai-mini-pc-benchmark/index.fr.html)
 
 <!-- machine-summary:start -->
 [Configurations retenues et preuves expérimentales](docs/comparison.md)

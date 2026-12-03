@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "example-harbor",
+  "machine": "example-mini",
+  "contributor": "fictional-harbor",
+  "measured_by": "fictional-harbor",
+  "executed_on": "2026-01-16",
+  "benchmark_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "protocol": "v1",
+  "evidence": [],
+  "runs": [
+    {
+      "schema_version": 1,
+      "id": "example-harbor-tools-q4",
+      "contribution": "example-harbor",
+      "machine": "example-mini",
+      "model": "example-orchid-model",
+      "artifact": "example-orchid-q4",
+      "benchmark": "tool-calling-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": "fictional",
+        "backend": "CPU",
+        "context_tokens": 4096,
+        "flash_attention": false,
+        "kv_k": "f16",
+        "kv_v": "f16",
+        "load": "cold_runner",
+        "timing": "attempt_wall"
+      },
+      "repetition": 1,
+      "started_at": "2026-01-16T12:00:00Z",
+      "duration_seconds": 2,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 5,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "examples/community/evidence/example-harbor/q4.txt"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "example-harbor-tools-q8",
+      "contribution": "example-harbor",
+      "machine": "example-mini",
+      "model": "example-orchid-model",
+      "artifact": "example-orchid-q8",
+      "benchmark": "tool-calling-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": "fictional",
+        "backend": "CPU",
+        "context_tokens": 4096,
+        "flash_attention": false,
+        "kv_k": "f16",
+        "kv_v": "f16",
+        "load": "cold_runner",
+        "timing": "attempt_wall"
+      },
+      "repetition": 1,
+      "started_at": "2026-01-16T12:00:00Z",
+      "duration_seconds": 12,
+      "execution": "memory_guard",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "examples/community/evidence/example-harbor/q8.txt"
+      ]
+    }
+  ],
+  "provenance": {
+    "origin": "community",
+    "technical": "pending",
+    "reproduction": "not_independently_reproduced"
+  },
+  "example": true,
+  "notes": "Fictional validation fixture; no inference was run."
+}
