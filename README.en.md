@@ -2,7 +2,13 @@
 
 [Français](README.md) | English
 
-Reproducible local LLM benchmarks across hardware platforms, focusing on model quality, performance, memory optimization, tool calling and agentic coding.
+## The challenge: local AI on a sub-€400 mini-PC
+
+How far can a sub-€400 mini-PC go without a dedicated graphics card or paid APIs for local inference? The BMAX B8A Pro is the reference machine for this challenge (declared budget below €400; purchase price not documented).
+
+The goal is to measure its practical capabilities in software development, analysis, bug fixing and tool calling, then compare them with other hardware platforms, including more expensive machines. Multi-machine contributions extend this challenge by showing what software optimization and model selection can achieve on a limited budget.
+
+**First result:** on Agentic V3, using the same Qwen 3.5 4B GGUF artifact and each machine's optimized configuration, BMAX scores 30/30 in 66.76 s versus 86.75 s for the MacBook Air M2, approximately 23% less resolution time. Each median is based on three successful runs. This result applies to this benchmark, not to the machines' overall performance.
 
 **This repository is an initial reproducibility archive, not a universal LLM ranking.** Not every model completed every benchmark. Negative results are retained.
 
@@ -18,7 +24,7 @@ Reproducible local LLM benchmarks across hardware platforms, focusing on model q
 [Illustrated machine comparison and model selection](docs/comparison.en.md) · [Contribute a new machine](CONTRIBUTING.md)
 
 <!-- machine-summary:start -->
-**Qwen 3.5 4B GGUF** passes Agentic V3 in all three repetitions of the selected profile on each machine. BMAX uses Q8 (66.76 s median) and MacBook Air M2 uses Q4 (86.75 s median). [Illustrated comparison](docs/comparison.en.md)
+[Selected configurations and experimental evidence](docs/comparison.en.md)
 <!-- machine-summary:end -->
 
 ## Models tested

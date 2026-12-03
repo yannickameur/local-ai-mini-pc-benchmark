@@ -2,7 +2,13 @@
 
 Français | [English](README.en.md)
 
-Benchmarks reproductibles de LLM locaux sur différentes architectures matérielles : qualité, performances, optimisation mémoire, appels d’outils et développement agentique.
+## Le challenge : une IA locale sur un mini-PC à moins de 400 €
+
+Jusqu'où peut-on aller avec un mini-PC à moins de 400 €, sans carte graphique dédiée ni API payante pour l'inférence locale ? Le BMAX B8A Pro est la machine de référence de ce challenge (budget déclaré inférieur à 400 €, prix d'achat non documenté).
+
+L'objectif est de mesurer ses capacités réelles en développement, analyse, correction de code et appels d'outils, puis de les confronter à d'autres architectures, y compris des machines plus coûteuses. Les contributions multi-machines prolongent ce challenge : elles permettent d'évaluer ce que l'optimisation logicielle et le choix des modèles rendent possible avec un budget limité.
+
+**Premier résultat :** sur Agentic V3, avec le même artefact Qwen 3.5 4B GGUF et les configurations optimisées de chaque machine, le BMAX obtient 30/30 en 66,76 s contre 86,75 s pour le MacBook Air M2, soit environ 23 % de temps de résolution en moins. Chaque médiane repose sur trois essais réussis. Ce résultat porte sur cet exercice, et non sur les performances générales des deux ordinateurs.
 
 **Ce dépôt est une première archive de reproductibilité, non un classement universel des LLM.** Tous les modèles n'ont pas réalisé toutes les épreuves. Les résultats négatifs sont conservés.
 
@@ -18,7 +24,7 @@ Benchmarks reproductibles de LLM locaux sur différentes architectures matériel
 [Comparatif illustré et sélection des modèles](docs/comparison.md) · [Contribuer avec une autre machine](CONTRIBUTING.md)
 
 <!-- machine-summary:start -->
-**Qwen 3.5 4B GGUF** réussit Agentic V3 sur les trois répétitions du profil retenu pour chaque machine. BMAX utilise Q8 (médiane de 66,76 s) et le MacBook Air M2 utilise Q4 (médiane de 86,75 s). [Comparatif illustré](docs/comparison.md)
+[Configurations retenues et preuves expérimentales](docs/comparison.md)
 <!-- machine-summary:end -->
 
 ## Modèles testés

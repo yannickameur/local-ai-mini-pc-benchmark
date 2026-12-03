@@ -2,7 +2,7 @@
 
 Français | [English](comparison.en.md)
 
-Deux machines, neuf modèles locaux étudiés, un objectif : choisir les modèles adaptés à chaque configuration et à chaque tâche. La synthèse privilégie les configurations finales qualifiées, sans reprendre les chronologies de tuning.
+Le challenge reste celui de l'IA locale sur un mini-PC à moins de 400 € (budget déclaré, prix d'achat non documenté). Le BMAX est notre machine de référence ; les autres machines servent à situer ses capacités, ses performances et ses limites. Sur Agentic V3, le BMAX optimisé termine environ 23 % plus rapidement que le MacBook Air M2 optimisé, avec le même artefact Qwen GGUF et le même score de 30/30. Les résultats ne constituent pas un classement général du matériel. La synthèse privilégie les configurations finales qualifiées.
 
 ## Les deux machines
 

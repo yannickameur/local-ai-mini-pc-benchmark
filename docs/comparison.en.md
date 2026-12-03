@@ -2,7 +2,7 @@
 
 [Français](comparison.md) | English
 
-Two machines, nine local models studied, one goal: choose models that suit each configuration and task. This overview focuses on the final qualified configurations rather than the tuning timeline.
+The challenge remains local AI on a sub-€400 mini-PC (declared budget; purchase price not documented). BMAX is our reference machine; other platforms provide comparison points for its capabilities, performance and limitations. On Agentic V3, optimized BMAX takes approximately 23% less time than the optimized MacBook Air M2, with the same Qwen GGUF artifact and the same 30/30 score. These results are not a general hardware ranking. This overview focuses on the final qualified configurations.
 
 ## The two machines
 
