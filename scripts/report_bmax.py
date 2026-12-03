@@ -84,6 +84,13 @@ def summarize(directory, record, evidence):
                    peak_memory_psi_full=max(s["psi"]["full"] for s in samples),
                    swap_out_pages=samples[-1]["swap_out_pages"] - samples[0]["swap_out_pages"],
                    peak_swap_used_kib=max(s["swap_used_kib"] for s in samples))
+        temperatures = [v for s in samples for v in s["temperature_millic"].values() if v is not None]
+        if temperatures:
+            row["temperature_peak_c"] = max(temperatures) / 1000
+        for key in ("mem_info_gtt_used", "mem_info_vram_used"):
+            values = [s["gpu_bytes"][key] for s in samples if s["gpu_bytes"].get(key) is not None]
+            if values:
+                row[key] = max(values)
         if "swap_in_pages" in samples[0]:
             row["swap_in_pages"] = samples[-1]["swap_in_pages"] - samples[0]["swap_in_pages"]
     reports = list(directory.glob("*-agentic*.json"))

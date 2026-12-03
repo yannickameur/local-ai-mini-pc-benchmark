@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "example-orchid-q4",
+  "model": "example-orchid-model",
+  "identifier": "fictional-orchid:q4",
+  "format": "gguf",
+  "quantization": "Q4",
+  "size_bytes": 500000000,
+  "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "digest_kind": "ollama_manifest_sha256",
+  "source": null
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "gemma-4-26b-mac",
+  "model": "gemma-4-26b",
+  "identifier": "gemma4:26b-a4b",
+  "format": "safetensors",
+  "digest": "48eb98ec778c163d87f69d735fcdd79e345063af9af4685613fd018ae5debf5e",
+  "digest_kind": "ollama_manifest_sha256",
+  "quantization": null,
+  "size_bytes": 16146867483,
+  "source": "https://ollama.com/library/gemma4:26b-a4b"
+}

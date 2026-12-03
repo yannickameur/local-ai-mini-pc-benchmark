@@ -1,0 +1,41 @@
+name: Contribution data
+on:
+  pull_request:
+    paths:
+      - 'data/**'
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: PR number for a trusted data-only rerun
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Validate candidate blobs as data
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pull_request }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          if [[ ! -f scripts/check_contribution_pr.py ]]; then
+            echo "::notice::Trusted validator is not installed on the base yet. Bootstrap checks ran locally."
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "refs/pull/$PR_NUMBER/head"
+          head=$(git rev-parse FETCH_HEAD)
+          if [[ -n "$EXPECTED_HEAD" ]]; then test "$head" = "$EXPECTED_HEAD"; fi
+          python -m pip install -r requirements-community.txt
+          python scripts/check_contribution_pr.py "$(git rev-parse HEAD)" "$head"

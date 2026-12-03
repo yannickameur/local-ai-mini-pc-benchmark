@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "reference": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]{0,89}$"
+      },
+      "uniqueItems": true
+    },
+    "reproductions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "campaign": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,89}$"
+          },
+          "run": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,89}$"
+          },
+          "reproduction_campaign": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,89}$"
+          },
+          "reproduction_run": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,89}$"
+          },
+          "verifier": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "campaign",
+          "run",
+          "reproduction_campaign",
+          "reproduction_run",
+          "verifier",
+          "date",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "reference",
+    "reproductions"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.local-ai-benchmark.invalid/v1/trust.json"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "example-orchid-model",
+  "name": "Fictional Orchid",
+  "publisher": "Fictional Publisher",
+  "version": "0.1",
+  "parameters": 1000000000,
+  "architecture": "fictional",
+  "license": null,
+  "url": "https://example.invalid/orchid",
+  "modalities": [
+    "text"
+  ]
+}

@@ -1,0 +1,964 @@
+{
+  "schema_version": 1,
+  "id": "bmax-historical",
+  "machine": "bmax",
+  "contributor": "yannickameur",
+  "measured_by": null,
+  "executed_on": null,
+  "benchmark_commit": null,
+  "protocol": "v1",
+  "evidence": [
+    "results/data/agentic-v3.csv",
+    "machines/macbook-air-m2-24gb/historical-matrix.csv"
+  ],
+  "runs": [
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-qwen-35-4b",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "qwen-35-4b",
+      "artifact": "qwen-35-4b-archive",
+      "benchmark": "agentic-v3",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": "Vulkan",
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": 63.45338692899895,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 20,
+        "total": 20,
+        "hidden_passed": 10,
+        "hidden_total": 10
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "results/data/agentic-v3.csv"
+      ],
+      "metrics": {
+        "resolution_seconds": 63.45338692899895,
+        "system_peak_bytes": 10471079936.0,
+        "available_min_bytes": 21883781120.0,
+        "system_memory_definition": "linux_memtotal_minus_memavailable",
+        "available_memory_definition": "linux_memavailable"
+      },
+      "source_record": "results/data/agentic-v3.csv#Qwen 3.5 4B"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-gemma-4-26b",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "gemma-4-26b",
+      "artifact": "gemma-4-26b-archive",
+      "benchmark": "agentic-v3",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": "Vulkan",
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": 99.29142845699971,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 20,
+        "total": 20,
+        "hidden_passed": 10,
+        "hidden_total": 10
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "results/data/agentic-v3.csv"
+      ],
+      "metrics": {
+        "resolution_seconds": 99.29142845699971,
+        "system_peak_bytes": 28293726208.0,
+        "available_min_bytes": 4061134848.0,
+        "system_memory_definition": "linux_memtotal_minus_memavailable",
+        "available_memory_definition": "linux_memavailable"
+      },
+      "source_record": "results/data/agentic-v3.csv#Gemma 4 26B"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-qwen-35-4b-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "qwen-35-4b",
+      "artifact": "qwen-35-4b-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 22.32
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#qwen3.5:4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-qwen-35-4b-long-context-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "qwen-35-4b",
+      "artifact": "qwen-35-4b-archive",
+      "benchmark": "long-context-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 3,
+        "total": 3
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#qwen3.5:4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-qwen-35-4b-bugfix-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "qwen-35-4b",
+      "artifact": "qwen-35-4b-archive",
+      "benchmark": "bugfix-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "partially_passed",
+      "score": {
+        "passed": 4,
+        "total": 9
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#qwen3.5:4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-qwen-35-4b-tool-calling-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "qwen-35-4b",
+      "artifact": "qwen-35-4b-archive",
+      "benchmark": "tool-calling-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 5,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#qwen3.5:4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-qwen-35-4b-agentic-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "qwen-35-4b",
+      "artifact": "qwen-35-4b-archive",
+      "benchmark": "agentic-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 5,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#qwen3.5:4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-qwen-35-4b-agentic-v2",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "qwen-35-4b",
+      "artifact": "qwen-35-4b-archive",
+      "benchmark": "agentic-v2",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 20,
+        "total": 20
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#qwen3.5:4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-gemma-4-26b-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "gemma-4-26b",
+      "artifact": "gemma-4-26b-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 31.07
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#gemma4:26b-a4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-gemma-4-26b-long-context-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "gemma-4-26b",
+      "artifact": "gemma-4-26b-archive",
+      "benchmark": "long-context-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 3,
+        "total": 3
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#gemma4:26b-a4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-gemma-4-26b-bugfix-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "gemma-4-26b",
+      "artifact": "gemma-4-26b-archive",
+      "benchmark": "bugfix-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 9,
+        "total": 9
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#gemma4:26b-a4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-gemma-4-26b-tool-calling-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "gemma-4-26b",
+      "artifact": "gemma-4-26b-archive",
+      "benchmark": "tool-calling-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 5,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#gemma4:26b-a4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-gemma-4-26b-agentic-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "gemma-4-26b",
+      "artifact": "gemma-4-26b-archive",
+      "benchmark": "agentic-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 5,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#gemma4:26b-a4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-gemma-4-26b-agentic-v2",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "gemma-4-26b",
+      "artifact": "gemma-4-26b-archive",
+      "benchmark": "agentic-v2",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 20,
+        "total": 20
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#gemma4:26b-a4b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-25-24b-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-25-24b",
+      "artifact": "lfm-25-24b-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 39.81
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm2.5:24b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-25-24b-long-context-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-25-24b",
+      "artifact": "lfm-25-24b-archive",
+      "benchmark": "long-context-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 3,
+        "total": 3
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm2.5:24b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-25-24b-bugfix-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-25-24b",
+      "artifact": "lfm-25-24b-archive",
+      "benchmark": "bugfix-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "stop_reason": "No final code recorded",
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm2.5:24b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-25-24b-tool-calling-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-25-24b",
+      "artifact": "lfm-25-24b-archive",
+      "benchmark": "tool-calling-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 5,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm2.5:24b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-25-24b-agentic-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-25-24b",
+      "artifact": "lfm-25-24b-archive",
+      "benchmark": "agentic-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "failed",
+      "score": {
+        "passed": 0,
+        "total": 5
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm2.5:24b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-25-8b-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-25-8b",
+      "artifact": "lfm-25-8b-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 58.61
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm2.5:8b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-25-8b-long-context-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-25-8b",
+      "artifact": "lfm-25-8b-archive",
+      "benchmark": "long-context-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "failed",
+      "score": {
+        "passed": 0,
+        "total": 3
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm2.5:8b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-3-17b-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-3-17b",
+      "artifact": "lfm-3-17b-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 57.52
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm3:1.7b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-lfm-3-17b-long-context-bmax-archive-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "lfm-3-17b",
+      "artifact": "lfm-3-17b-archive",
+      "benchmark": "long-context-bmax-archive-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "passed",
+      "score": {
+        "passed": 3,
+        "total": 3
+      },
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {},
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#lfm3:1.7b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-devstral-small-2-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "devstral-small-2",
+      "artifact": "devstral-small-2-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 4.89
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#devstral-small-2:24b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-muse-glimmer-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "muse-glimmer",
+      "artifact": "muse-glimmer-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 4.32
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#muse-glimmer:30b"
+    },
+    {
+      "schema_version": 1,
+      "id": "bmax-historical-nanbeige-43-lru-bmax-throughput-v1",
+      "contribution": "bmax-historical",
+      "machine": "bmax",
+      "model": "nanbeige-43",
+      "artifact": "nanbeige-43-archive",
+      "benchmark": "lru-bmax-throughput-v1",
+      "configuration": {
+        "schema_version": 1,
+        "engine": "Ollama",
+        "version": null,
+        "backend": null,
+        "context_tokens": null,
+        "flash_attention": null,
+        "kv_k": null,
+        "kv_v": null,
+        "load": "unknown",
+        "timing": "unknown"
+      },
+      "repetition": 1,
+      "started_at": null,
+      "duration_seconds": null,
+      "execution": "completed",
+      "functional": "not_evaluated",
+      "score": null,
+      "provenance": "campaign",
+      "evidence": [
+        "machines/macbook-air-m2-24gb/historical-matrix.csv"
+      ],
+      "metrics": {
+        "generation_tokens_per_second": 3.43
+      },
+      "source_record": "machines/macbook-air-m2-24gb/historical-matrix.csv#hf.co/axteam/Nanbeige4.3-33B-GGUF:Q4_K_M"
+    }
+  ],
+  "provenance": {
+    "origin": "maintainer",
+    "technical": "pending",
+    "reproduction": "not_independently_reproduced"
+  },
+  "notes": "Original timing series. Model digests and exact benchmark commit unavailable."
+}

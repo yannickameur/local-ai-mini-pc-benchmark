@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "qwen-35-4b",
+  "name": "Qwen 3.5 4B",
+  "publisher": "Qwen",
+  "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+  "version": "3.5 4B",
+  "parameters": 4659865088,
+  "architecture": "qwen3_5",
+  "license": "Apache-2.0",
+  "modalities": [
+    "text",
+    "image"
+  ],
+  "logo": "https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg"
+}

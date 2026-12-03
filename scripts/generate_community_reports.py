@@ -1,0 +1,276 @@
+"""Generate a static benchmark catalogue from validated v1 JSON."""
+import argparse
+from collections import defaultdict
+import csv
+from html import escape
+import json
+from pathlib import Path
+from statistics import median
+from urllib.parse import quote
+
+from validate_contributions import ROOT, REPOSITORY, catalog
+
+DISCLAIMER = {
+    "fr": "Les résultats communautaires sont déclarés par leurs auteurs. Leur format peut être contrôlé automatiquement, mais leurs performances ne sont pas certifiées par les mainteneurs du projet.",
+    "en": "Community results are reported by their authors. Their format can be checked automatically. Project maintainers do not certify the reported performance.",
+}
+LABELS = {
+    "fr": ["Défi BMAX", "Machines", "Modèles", "Benchmarks", "Contributeurs"],
+    "en": ["BMAX challenge", "Machines", "Models", "Benchmarks", "Contributors"],
+}
+COLUMNS = ["Run", "Machine", "Model / artifact", "Benchmark", "Profile", "Time (s)", "Execution", "Functional",
+           "Score", "Attribution", "Provenance", "Reproduction", "Evidence"]
+
+
+def local_link(path):
+    return REPOSITORY + "/blob/main/" + quote(path, safe="/")
+
+
+def a(url, label):
+    return f'<a href="{escape(url, quote=True)}">{escape(str(label))}</a>'
+
+
+def table(headers, rows, *, safe=False):
+    cells = (lambda value: str(value)) if safe else (lambda value: escape(str(value)))
+    return ("<table><thead><tr>" + "".join(f"<th>{escape(title)}</th>" for title in headers) +
+            "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{cells(value)}</td>" for value in row) +
+                                            "</tr>" for row in rows) + "</tbody></table>")
+
+
+def page(output, lang, name, title, content):
+    names = ("index", "machines", "models", "benchmarks", "contributors")
+    nav = " · ".join(a(("index.html" if lang == "en" else "index.fr.html") if key == "index"
+                       else f"{key}.{lang}.html", label) for key,label in zip(names,LABELS[lang]))
+    other = "index.fr.html" if lang == "en" else "index.html"
+    (output / name).write_text(
+        f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        f'<title>{escape(title)}</title><style>body{{margin:2rem auto;padding:0 1rem;max-width:90rem;font:16px/1.5 system-ui;color:#17233c}}'
+        'nav,header,section{margin-bottom:1.6rem} table{width:100%;border-collapse:collapse;display:block;overflow:auto}'
+        'td,th{padding:.45rem;text-align:left;border-bottom:1px solid #dce5ef} img{max-width:100%;height:auto}'
+        '.note{background:#edf4ff;padding:1rem;border-radius:.4rem} .tag{font-weight:bold} a{color:#194da5}</style>'
+        f'<nav>{nav} · {a(other,"Français" if lang=="en" else "English")}</nav>'
+        f'<h1>{escape(title)}</h1><p class="note">{escape(DISCLAIMER[lang])}</p>{content}</html>\n',
+        encoding="utf-8")
+
+
+def numeric(value):
+    return "—" if value is None else f"{value:.2f}"
+
+
+def by_repetition(records):
+    groups = defaultdict(list)
+    for campaign, run in records:
+        if (run["execution"] == "completed" and run["functional"] == "passed" and
+            run["duration_seconds"] is not None and run["configuration"]["timing"] != "unknown"):
+            groups[(campaign["id"],run["machine"],run["benchmark"],run["artifact"],campaign["protocol"],
+                    campaign["benchmark_commit"],json.dumps(run["configuration"],sort_keys=True))].append(run)
+    return list(groups.values())
+
+
+def aggregates(records):
+    for group in by_repetition(records):
+        measured=[run["duration_seconds"] for run in group]
+        yield group[0], len(measured), median(measured) if len(measured)>1 else None, min(measured), max(measured)
+
+
+def svg(path, rows, title, subtitle):
+    width = 900
+    height = 100+70*len(rows)
+    maximum = max((high for _,_,_,_,high in rows),default=1) or 1
+    scale = 470/maximum
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
+           f'<title>{escape(title)}</title><desc>{escape(subtitle)}</desc>',
+           f'<rect width="{width}" height="{height}" rx="14" fill="#f3f7fc"/>',
+           f'<g font-family="system-ui,sans-serif" fill="#17233c"><text x="20" y="32" font-size="21">{escape(title)}</text>',
+           f'<text x="20" y="55" font-size="13">{escape(subtitle)}</text>']
+    for i,(label,n,value,low,high) in enumerate(rows):
+        y=82+i*70
+        out.append(f'<text x="20" y="{y+17}" font-size="14">{escape(label)}</text>')
+        out.append(f'<rect x="295" y="{y}" width="{value*scale:.2f}" height="22" rx="4" fill="#265fc5"/>')
+        out.append(f'<path d="M {295+low*scale:.2f} {y+28} H {295+high*scale:.2f}" stroke="#17233c"/>')
+        out.append(f'<text x="780" y="{y+17}" font-size="14">{value:.2f} s · n={n}</text>')
+    path.write_text("\n".join(out+["</g></svg>\n"]),encoding="utf-8")
+
+
+def profile(run):
+    c=run["configuration"]
+    return " / ".join(str(value) for value in (c["engine"],c["version"] or "?",c["backend"] or "?",
+                                              c["context_tokens"] or "?",c["kv_k"] or "?",c["kv_v"] or "?",
+                                              "FA" if c["flash_attention"] else "FA off" if c["flash_attention"] is False else "FA ?",
+                                              c["timing"]))
+
+
+def person(campaign):
+    handle=campaign["measured_by"]
+    submitter=campaign["contributor"]
+    if handle:
+        label=campaign.get("public_name", "@"+handle)
+        author=a("https://github.com/"+handle,label)+" "+escape("@"+handle) if label!="@"+handle else a("https://github.com/"+handle,label)
+        return author if handle.lower()==submitter.lower() else author+" · "+a("https://github.com/"+submitter,"PR @"+submitter)
+    return a("https://github.com/"+submitter,"Project @"+submitter)+" · operator unrecorded"
+
+
+def run_rows(data, records, reproduced, lang):
+    for campaign, run in records:
+        score=run["score"]
+        points="—" if score is None else f"{score['passed']}/{score['total']}"
+        if score and "hidden_total" in score:
+            points += f" + {score['hidden_passed']}/{score['hidden_total']}"
+        attestation=reproduced.get(run["id"])
+        status="not_independently_reproduced"
+        if attestation:
+            status="independently_reproduced · "+attestation["date"]+" · "+a("https://github.com/"+attestation["verifier"],"@"+attestation["verifier"])
+            status += " · "+" ".join(a(local_link(value),f"Reproduction {i}") for i,value in enumerate(attestation["evidence"],1))
+        origin=campaign["provenance"]["origin"]
+        tag="Référence projet" if lang=="fr" else "Project reference"
+        if origin=="community":
+            tag="Communauté" if lang=="fr" else "Community"
+        links=[a(local_link(value),f"#{idx}") for idx,value in enumerate(run["evidence"],1)]
+        links.append(a(local_link("data/campaigns/"+campaign["id"]+".json"),campaign["id"]))
+        if campaign.get("pull_request"):
+            links.append(a(campaign["pull_request"],"PR"))
+        yield (escape(run["id"]),escape(data["machines"][run["machine"]]["name"]),
+               escape(data["models"][run["model"]]["name"]+" / "+run["artifact"]),
+               escape(run["benchmark"]+" / "+campaign["protocol"]),escape(profile(run)),numeric(run["duration_seconds"]),
+               run["execution"],run["functional"],points,person(campaign),f'<span class="tag">{tag}</span> · schema_validated',status," ".join(links))
+
+
+def summaries(data, records):
+    for run,n,mid,lo,hi in aggregates(records):
+        yield (data["machines"][run["machine"]]["name"],run["contribution"],run["benchmark"],run["artifact"],
+               profile(run),n,numeric(mid),numeric(lo),numeric(hi))
+
+
+def generate(root, output):
+    data=catalog(root)
+    records=[(campaign,run) for campaign in data["campaigns"].values() for run in campaign["runs"]]
+    reproduced={row["run"]:row for row in data["trust"]["reproductions"]}
+    output.mkdir(parents=True,exist_ok=True)
+    with (output/"runs.csv").open("w",newline="",encoding="utf-8") as stream:
+        writer=csv.writer(stream)
+        writer.writerow(["run","campaign","machine","model","artifact","benchmark","protocol","submitter","measured_by","origin",
+                         "technical","reproduction","execution","functional","seconds","configuration","metrics"])
+        for c,r in records:
+            writer.writerow([r["id"],c["id"],r["machine"],r["model"],r["artifact"],r["benchmark"],c["protocol"],
+                             c["contributor"],c["measured_by"],c["provenance"]["origin"],"schema_validated",
+                             "independently_reproduced" if r["id"] in reproduced else "not_independently_reproduced",
+                             r["execution"],r["functional"],r["duration_seconds"],
+                             json.dumps(r["configuration"],sort_keys=True),json.dumps(r.get("metrics",{}),sort_keys=True)])
+    for lang in ("fr","en"):
+        fr=lang=="fr"
+        headline=("IA locale à moins de 400 €, sans GPU dédié" if fr else "Local AI under €400, without a dedicated GPU")
+        intro=("Le BMAX est la référence du défi. Les autres machines servent à mesurer les gains documentés d’un investissement matériel. "
+               "Le budget BMAX est déclaré inférieur à 400 €. Le prix payé est inconnu. Les prix proviennent des configurations listées et ne sont pas convertis."
+               if fr else "BMAX anchors the challenge. Other machines show what additional hardware investment delivers in documented tests. "
+               "The stated BMAX budget is under €400. The purchase price is unknown. Purchase prices apply to the listed configurations and currencies.")
+        limits=("Chaque agrégat porte sur une seule campagne, un artefact, une suite et un profil effectif. "
+                "Les profils, systèmes et périmètres différents restent visibles. Aucune valeur mémoire Linux n’est agrégée avec macOS."
+                if fr else "Each aggregate uses one campaign, one artifact, one test suite and one effective profile. "
+                "Different profiles, systems and timing boundaries remain visible. Linux and macOS memory measures are kept separate.")
+        chart=[]
+        chosen={"bmax-final":"q8_0","mac-m2-final":"q4_0"}
+        for run,n,mid,lo,hi in aggregates(records):
+            if (run["benchmark"]=="agentic-v3" and run["artifact"]=="qwen-35-4b-gguf" and run["contribution"] in chosen and
+                chosen[run["contribution"]]==run["configuration"]["kv_k"] and mid is not None):
+                chart.append((data["machines"][run["machine"]]["name"]+" · "+run["configuration"]["kv_k"],n,mid,lo,hi))
+        svg(output/f"reference.{lang}.svg",chart,
+            "Défi BMAX à moins de 400 € — Agentic V3" if fr else "BMAX sub-€400 challenge — Agentic V3",
+            "BMAX sans GPU dédié. Médianes des profils retenus et un point de comparaison." if fr else
+            "BMAX without a dedicated GPU. Medians for selected profiles and one comparison point.")
+        chart_html=f'<img src="reference.{lang}.svg" alt="{escape(headline)}">'
+        counts=defaultdict(int)
+        for _,run in records:
+            counts[run["execution"]]+=1
+        overview=f"<p>{escape(intro)}</p>{chart_html}<p>{escape(limits)}</p>" + table(["Execution","Runs"],sorted(counts.items()))
+        overview+=table(["Machine","Campaign","Benchmark","Artifact","Profile","n","Median (s)","Min (s)","Max (s)"],
+                        summaries(data,records))
+        overview+=f'<p>{a("runs.csv","CSV")} · {a(local_link("CONTRIBUTING.fr.md" if fr else "CONTRIBUTING.md"),"Participer au benchmark" if fr else "Contribute your benchmarks")}</p>'
+        page(output,lang,"index.fr.html" if fr else "index.html",headline,overview)
+
+        def sections(collection, fields, render):
+            blocks=[]
+            for key, record in data[collection].items():
+                matches=[(c,r) for c,r in records if r[fields]==key]
+                blocks.append(f'<section id="{escape(key)}"><h2>{escape(record["name"])}</h2>{render(record)}'
+                              +assessment(matches,fr)+table(COLUMNS,run_rows(data,matches,reproduced,lang),safe=True)+"</section>")
+            return "".join(blocks)
+
+        def machine(m):
+            # The two original schematics are reviewed reference assets.
+            photo=f'<img width="150" src="{REPOSITORY.replace("github.com","raw.githubusercontent.com")}/main/{quote(m["image"])}" alt="{escape(m["name"])}">' if m.get("image") else ""
+            price=m.get("price")
+            text=("Prix inconnu" if fr else "Price unknown")
+            if price:
+                text=f"{price['amount']} {price['currency']} · {price['date']} · {price['scope']} · {price['provenance']}"
+            proof=" ".join(a(local_link(value),"Evidence") for value in (price or {}).get("evidence",[]))
+            hardware = f"{m['cpu']} · {m['architecture']} · {m['os']} · {m.get('gpu') or 'GPU ?'} ({m['gpu_kind']})"
+            hardware += f" · {m['ram_bytes']/2**30:.2f} " + ("Gio" if fr else "GiB")
+            return photo+f'<p>{escape(hardware)}. {escape(text)} {proof}</p>'
+
+        def model(m):
+            logo=f'<img width="34" src="{escape(m["logo"],quote=True)}" alt="{escape(m["publisher"])}">' if m.get("logo") else ""
+            details = [m.get("version"),m.get("architecture"),m.get("license"),"/".join(m["modalities"])]
+            if m.get("parameters"):
+                details.append(f"{m['parameters']:,} parameters")
+            if m.get("active_parameters"):
+                details.append(f"{m['active_parameters']:,} active")
+            artifacts = [(x["id"],x["identifier"],x["format"],x["quantization"] or "—",x["digest_kind"] or "—",
+                          x["digest"] or "—",x["size_bytes"] or "—",x.get("template_sha256") or "—",
+                          x["source"] or "—") for x in data["artifacts"].values() if x["model"]==m["id"]]
+            return (logo+" "+a(m["url"],m["publisher"]) + "<p>"+escape(" · ".join(filter(None,details)))+"</p>" +
+                    table(["Artifact","Runtime ID","Format","Quantization","Digest type","Digest","Bytes","Template digest","Source"],artifacts))
+
+        page(output,lang,f"machines.{lang}.html",LABELS[lang][1],sections("machines","machine",machine))
+        page(output,lang,f"models.{lang}.html",LABELS[lang][2],sections("models","model",model))
+        benchmarks=[]
+        for key,b in data["benchmarks"].items():
+            matches=[(c,r) for c,r in records if r["benchmark"]==key]
+            groups = defaultdict(list)
+            for run, n, middle, low, high in aggregates(matches):
+                c = run["configuration"]
+                source = data["campaigns"][run["contribution"]]
+                if source["provenance"]["origin"] == "maintainer" and not (
+                    key == "agentic-v3" and chosen.get(source["id"]) == c["kv_k"]
+                ):
+                    continue
+                groups[(run["artifact"], c["context_tokens"], source["protocol"], c["timing"])].append(
+                    (run,n,middle,low,high))
+            charts = []
+            for index, (cohort, rows) in enumerate(groups.items(),1):
+                file = f"{key}-{index}.{lang}.svg"
+                title = " · ".join(str(value) for value in (key,*cohort))
+                plotted = [(str(i),n,middle if middle is not None else low,low,high)
+                           for i,(_,n,middle,low,high) in enumerate(rows,1)]
+                svg(output/file,plotted,title,"Médiane si n > 1, mesure unique si n = 1." if fr else
+                    "Median for n > 1. Single measurement for n = 1.")
+                key_rows = [(i,data["machines"][r["machine"]]["name"],r["contribution"],profile(r),n,
+                             numeric(middle),numeric(low),numeric(high)) for i,(r,n,middle,low,high) in enumerate(rows,1)]
+                charts.append(f'<img src="{file}" alt="{escape(title)}">' +
+                              table(["#","Machine","Campaign","Profile","n","Median (s)","Min (s)","Max (s)"],key_rows))
+            benchmarks.append(f'<section id="{escape(key)}"><h2>{escape(key)}</h2><p>{escape(b["suite"])}</p>'
+                              +"".join(charts)+assessment(matches,fr)
+                              +table(COLUMNS,run_rows(data,matches,reproduced,lang),safe=True)+"</section>")
+        page(output,lang,f"benchmarks.{lang}.html",LABELS[lang][3],"".join(benchmarks))
+        contributors=[]
+        for campaign in data["campaigns"].values():
+            contributors.append((person(campaign),a(local_link("data/campaigns/"+campaign["id"]+".json"),campaign["id"]),
+                                 campaign["provenance"]["origin"],a(campaign["pull_request"],"PR") if campaign.get("pull_request") else "—"))
+        page(output,lang,f"contributors.{lang}.html",LABELS[lang][4],
+             table(["Attribution","Campaign","Origin","PR"],contributors,safe=True))
+
+
+def assessment(records, french):
+    passed=sorted({run["benchmark"] for _,run in records if run["functional"]=="passed"})
+    limited=sorted({run["benchmark"] for _,run in records if run["functional"] in {"failed","partially_passed"}
+                    or run["execution"] not in {"completed","not_run"}})
+    if not passed and not limited:
+        return ""
+    return (f'<p>{"Réussites observées" if french else "Observed passes"}: {escape(", ".join(passed) or "—")}. '
+            f'{"Limites observées" if french else "Observed limitations"}: {escape(", ".join(limited) or "—")}.</p>')
+
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    generate(ROOT,args.output)

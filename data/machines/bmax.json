@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "bmax",
+  "name": "BMAX",
+  "architecture": "x86_64",
+  "cpu": "AMD Ryzen 7 8745HS",
+  "gpu": "AMD Radeon 780M",
+  "gpu_kind": "integrated",
+  "ram_bytes": 34359738368,
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-44-generic",
+  "docker": "29.10.1",
+  "python": "3.14.4",
+  "image": "docs/images/bmax-b8a-pro.svg",
+  "notes": "Founding challenge: stated budget under €400. Purchase amount and receipt unavailable."
+}

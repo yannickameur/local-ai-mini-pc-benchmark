@@ -1,5 +1,6 @@
 import os, json, sys, urllib.request, subprocess, tempfile, time, uuid, re
 from pathlib import Path
+from isolated_python import docker_session_label
 
 MODEL = sys.argv[1]
 # The paid API branch is disabled in this public local-only edition.
@@ -107,7 +108,7 @@ def main():
         (root/'test_shop.py').write_text(TESTS)
         def run_tests(hidden=False):
             name='aido-test-'+uuid.uuid4().hex[:12]
-            cmd=['docker','run','--rm','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--user','65534:65534','--pids-limit','32','--memory','256m','--cpus','1','--tmpfs','/tmp:rw,noexec,nosuid,size=32m','--mount',f'type=bind,src={root},dst=/project,readonly','-w','/project','-e','PYTHONDONTWRITEBYTECODE=1',IMAGE,'python','-B','-m','unittest','discover','-v','-p','test_hidden.py' if hidden else 'test_shop.py']
+            cmd=['docker','run','--rm','--pull','never',*docker_session_label(),'--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--user','65534:65534','--pids-limit','32','--memory','256m','--cpus','1','--tmpfs','/tmp:rw,noexec,nosuid,size=32m','--mount',f'type=bind,src={root},dst=/project,readonly','-w','/project','-e','PYTHONDONTWRITEBYTECODE=1',IMAGE,'python','-B','-m','unittest','discover','-v','-p','test_hidden.py' if hidden else 'test_shop.py']
             try:
                 r=subprocess.run(cmd,capture_output=True,text=True,timeout=30)
                 output=r.stdout+r.stderr
@@ -157,7 +158,7 @@ def main():
                     history.extend(items)
                     result['done_reason']='stop' if result.get('status')=='completed' else 'length' if (result.get('incomplete_details') or {}).get('reason')=='max_output_tokens' else 'api_incomplete'
                 else:
-                    payload={'model':MODEL,'messages':messages,'tools':TOOLS,'stream':False,'think':False,'options':{'num_ctx':32768,'num_predict':2048,'temperature':0,'seed':42}}
+                    payload={'model':MODEL,'messages':messages,'tools':TOOLS,'stream':False,'think':False,'options':{'num_ctx':int(os.environ.get('OLLAMA_BENCH_CONTEXT', '32768')),'num_predict':2048,'temperature':0,'seed':42}}
                     req=urllib.request.Request(os.environ.get('OLLAMA_BENCH_URL', 'http://127.0.0.1:11434').rstrip('/') + '/api/chat',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
                     with urllib.request.urlopen(req,timeout=300) as r: result=json.load(r)
                     msg=result['message']; calls=msg.get('tool_calls') or []; messages.append(msg)

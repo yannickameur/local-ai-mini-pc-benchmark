@@ -9,6 +9,7 @@ import signal
 import subprocess
 import sys
 import time
+from uuid import uuid4
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
@@ -33,7 +34,7 @@ def sample():
     sensors = {}
     for path in sorted(Path("/sys/class/hwmon").glob("hwmon*")):
         name = (path / "name").read_text().strip()
-        if name in {"k10temp", "amdgpu"}:
+        if name in {"k10temp", "amdgpu", "coretemp", "cpu_thermal", "x86_pkg_temp"}:
             sensors[name] = read_number(path / "temp1_input")
     gpu = {path.name: read_number(path)
            for path in Path("/sys/class/drm").glob("card*/device/mem_info_*_used")}
@@ -44,15 +45,15 @@ def sample():
                 temperature_millic=sensors, gpu_bytes=gpu)
 
 
-def guard(start, current):
-    if current["available_kib"] < 2 * 1024**2:
-        return "MemAvailable below 2 GiB"
-    if current["swap_out_pages"] - start["swap_out_pages"] > 128 * 1024**2 / os.sysconf("SC_PAGE_SIZE"):
-        return "More than 128 MiB swapped out during attempt"
+def guard(start, current, *, min_available_mib=2048, swap_out_mib=128, max_temperature_c=90):
+    if current["available_kib"] < min_available_mib * 1024:
+        return f"MemAvailable below {min_available_mib} MiB"
+    if current["swap_out_pages"] - start["swap_out_pages"] > swap_out_mib * 1024**2 / os.sysconf("SC_PAGE_SIZE"):
+        return f"More than {swap_out_mib} MiB swapped out during attempt"
     if current["psi"]["full"] >= 5:
         return "Memory PSI full avg10 at least 5%"
-    if any((value or 0) >= 90000 for value in current["temperature_millic"].values()):
-        return "CPU or GPU temperature at least 90 C"
+    if any((value or 0) >= max_temperature_c * 1000 for value in current["temperature_millic"].values()):
+        return f"CPU or GPU temperature at least {max_temperature_c} C"
 
 
 def check_host(shared_port, since):
@@ -86,16 +87,25 @@ def stop(process):
 def attempt(args, directory, entry):
     initial = sample()
     since = int(time.time())
-    reason = guard(initial, initial) or check_host(args.shared_port, since)
+    limits = getattr(args, "limits", {})
+    reason = guard(initial, initial, **limits) or check_host(args.shared_port, since)
     if reason:
         return dict(status="guard_interrupted", reason=reason)
-    env = dict(os.environ, OLLAMA_HOST=URL, OLLAMA_MODELS=str(args.store.resolve()),
+    session = uuid4().hex
+    env = dict(os.environ, BENCH_DOCKER_SESSION=session, OLLAMA_HOST=URL, OLLAMA_MODELS=str(args.store.resolve()),
                OLLAMA_DEBUG="1", OLLAMA_IGPU_ENABLE="1", OLLAMA_VULKAN="1",
                OLLAMA_FLASH_ATTENTION="true", OLLAMA_NUM_PARALLEL="1",
                OLLAMA_MAX_LOADED_MODELS="1", OLLAMA_KV_CACHE_TYPE=entry["cache"],
                OLLAMA_CONTEXT_LENGTH=str(entry["context"]), OLLAMA_NOPRUNE="1",
                BENCH_OUTPUT_DIR=str(directory), OLLAMA_BENCH_URL=URL,
-               ADVANCED_NUM_CTX=str(entry["context"]))
+               ADVANCED_NUM_CTX=str(entry["context"]), OLLAMA_BENCH_CONTEXT=str(entry["context"]))
+    if "backend" in entry:
+        env.update(OLLAMA_VULKAN=str(int(entry["backend"] == "Vulkan")),
+                   OLLAMA_IGPU_ENABLE=str(int(entry["backend"] == "Vulkan")),
+                   OLLAMA_FLASH_ATTENTION=str(entry["flash_attention"]).lower())
+        if entry["backend"] == "CPU":
+            env.update(OLLAMA_LLM_LIBRARY="cpu", CUDA_VISIBLE_DEVICES="-1",
+                       HIP_VISIBLE_DEVICES="-1", ROCR_VISIBLE_DEVICES="-1")
     with (directory / "runner.log").open("w") as log:
         runner = subprocess.Popen(["ollama", "serve"], env=env, stdout=log, stderr=log,
                                   start_new_session=True)
@@ -111,9 +121,13 @@ def attempt(args, directory, entry):
             else:
                 raise RuntimeError("Private Ollama startup timeout")
             installed = next(row for row in api("tags")["models"] if row["name"] == entry["model"])
-            if installed["size"] > 20_000_000_000:
+            if entry.get("expected_digest") and entry["expected_digest"] != installed["digest"]:
+                raise RuntimeError("Installed Ollama manifest digest differs from the selected artifact")
+            if installed["size"] > 20_000_000_000 and "expected_digest" not in entry:
                 raise RuntimeError("Model exceeds the 20 GB limit")
             entry["digest"] = installed["digest"]
+            if "backend" in entry:
+                entry["engine_version"] = api("version")["version"]
             save(directory / "run.json", entry)
             command = [sys.executable, __file__, "--worker", entry["model"], entry["family"],
                        str(directory), str(entry["context"])]
@@ -128,7 +142,7 @@ def attempt(args, directory, entry):
                     while worker.poll() is None:
                         current = sample()
                         memory.write(json.dumps(current) + "\n")
-                        reason = guard(initial, current)
+                        reason = guard(initial, current, **limits)
                         now = time.monotonic()
                         if now >= next_check:
                             reason = reason or check_host(args.shared_port, since)
@@ -166,6 +180,13 @@ def attempt(args, directory, entry):
             return dict(status="completed", seconds=time.monotonic() - start)
         finally:
             stop(runner)
+            if entry["family"] != "memory":
+                containers = subprocess.run(
+                    ["docker", "ps", "-aq", "--filter", f"label=local-ai-benchmark.session={session}"],
+                    capture_output=True, text=True, timeout=15, check=True,
+                ).stdout.split()
+                if containers:
+                    subprocess.run(["docker", "rm", "-f", *containers], capture_output=True, timeout=15, check=True)
 
 
 def worker(model, family, directory, context):

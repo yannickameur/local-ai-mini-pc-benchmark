@@ -4,7 +4,7 @@
 
 ## The challenge: local AI on a sub-€400 mini-PC
 
-How far can a sub-€400 mini-PC go without a dedicated graphics card or paid APIs for local inference? The BMAX B8A Pro is the reference machine for this challenge (declared budget below €400; purchase price not documented).
+How far can a sub-€400 mini-PC go without a dedicated graphics card or paid APIs for local inference? The BMAX is the reference machine for this challenge (declared budget below €400; purchase price not documented).
 
 The goal is to measure its practical capabilities in software development, analysis, bug fixing and tool calling, then compare them with other hardware platforms, including more expensive machines. Multi-machine contributions extend this challenge by showing what software optimization and model selection can achieve on a limited budget.
 
@@ -12,16 +12,18 @@ The goal is to measure its practical capabilities in software development, analy
 
 **This repository is an initial reproducibility archive, not a universal LLM ranking.** Not every model completed every benchmark. Negative results are retained.
 
+> Community results are reported by their authors. Their format can be checked automatically. Project maintainers do not certify the reported performance.
+
 ## Machines
 
-| BMAX B8A Pro | MacBook Air M2 (2022) |
+| BMAX | MacBook Air M2 (2022) |
 | :---: | :---: |
-| <a href="machines/bmax-b8a-pro/README.en.md"><img src="docs/images/bmax-b8a-pro.svg" width="160" alt="BMAX B8A Pro"></a> | <a href="machines/macbook-air-m2-24gb/README.en.md"><img src="docs/images/macbook-air-m2.svg" width="160" alt="MacBook Air M2"></a> |
+| <a href="machines/bmax-b8a-pro/README.en.md"><img src="docs/images/bmax-b8a-pro.svg" width="160" alt="BMAX"></a> | <a href="machines/macbook-air-m2-24gb/README.en.md"><img src="docs/images/macbook-air-m2.svg" width="160" alt="MacBook Air M2"></a> |
 | Ryzen 7 8745HS · Radeon 780M · 32 GiB | Apple M2 · GPU 10 cores · 24 GiB |
 | Ubuntu · Vulkan | macOS · Metal |
 | [Machine details](machines/bmax-b8a-pro/README.en.md) | [Machine details](machines/macbook-air-m2-24gb/README.en.md) |
 
-[Illustrated machine comparison and model selection](docs/comparison.en.md) · [Contribute a new machine](CONTRIBUTING.md)
+[Illustrated machine comparison and model selection](docs/comparison.en.md) · [**Contribute your benchmarks**](CONTRIBUTING.md) · [Community reports](https://yannickameur.github.io/local-ai-mini-pc-benchmark/)
 
 <!-- machine-summary:start -->
 [Selected configurations and experimental evidence](docs/comparison.en.md)

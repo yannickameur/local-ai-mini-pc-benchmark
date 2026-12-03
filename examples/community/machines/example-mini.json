@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "example-mini",
+  "name": "Fictional Mini",
+  "architecture": "x86_64",
+  "cpu": "Fictional CPU",
+  "gpu_kind": "integrated",
+  "ram_bytes": 17179869184,
+  "os": "Fictional Linux",
+  "price": {
+    "amount": 321,
+    "currency": "EUR",
+    "date": "2026-01-15",
+    "scope": "Fictional mini-PC, RAM and SSD",
+    "provenance": "declared"
+  }
+}
