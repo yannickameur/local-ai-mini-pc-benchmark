@@ -9,3 +9,5 @@ Français · [English](machine-protocol.en.md)
 5. Poser les seuils mémoire et thermiques avant la campagne. Qualifier les gros modèles par paliers. Arrêter au garde-fou et attribuer un statut aux étapes restantes. Conserver également les sorties incorrectes et les délais atteints.
 6. Archiver les métriques par requête et les horodatages. Distinguer durée totale, chargement, préremplissage, décodage, cache, appels d’outils et temps Docker. Éviter d’additionner les chronomètres recouvrants. Présenter médiane, étendue et nombre d’essais, ainsi que les effets de version et de plate-forme qui limitent l’interprétation.
 7. Publier mesures brutes expurgées, scripts, résumé bilingue et graphiques dans une Pull Request. Vérifier que les fichiers historiques sont inchangés. [Guide de contribution](../CONTRIBUTING.md)
+
+Le [protocole d’exécution BMAX](../machines/bmax-b8a-pro/final/README.md) précise les garde-fous Linux, l’isolation du runner et la reprise à partir des résultats enregistrés.

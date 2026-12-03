@@ -1,0 +1,10 @@
+{
+  "id": "lfm17-bugfix",
+  "model": "lfm3:1.7b",
+  "family": "BugFix",
+  "context": 32768,
+  "cache": "q8_0",
+  "status": "guard_interrupted",
+  "digest": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+  "reason": "More than 128 MiB swapped out during attempt"
+}

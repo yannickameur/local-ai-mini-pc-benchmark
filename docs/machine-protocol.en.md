@@ -9,3 +9,5 @@
 5. Establish memory and thermal thresholds before running. Qualify large models progressively. Stop at guard thresholds and mark the remaining steps. Preserve incorrect outputs and timeouts.
 6. Archive per-request metrics and timestamps. Separate wall time, load, prefill, decode, cache, tool calls and Docker timing. Keep overlapping clocks separate. Report median, range and sample count, and document version and platform differences that limit inference.
 7. Publish scrubbed raw data, scripts, bilingual summaries and charts through a pull request. Verify historical files remain intact. [Contribution guide](../CONTRIBUTING.md)
+
+The [BMAX execution protocol](../machines/bmax-b8a-pro/final/README.en.md) specifies Linux guardrails, runner isolation and how to resume from saved results.

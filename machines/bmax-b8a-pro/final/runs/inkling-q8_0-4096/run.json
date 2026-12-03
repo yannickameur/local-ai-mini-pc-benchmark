@@ -1,0 +1,10 @@
+{
+  "id": "inkling-q8_0-4096",
+  "model": "inkling2-mini-iq4-nl:latest",
+  "family": "memory",
+  "context": 4096,
+  "cache": "q8_0",
+  "status": "guard_interrupted",
+  "digest": "1e4b8752ee520a2a5d6c8b4a699dcb519171ab1fa10c1cea0911ff73ce2fdf76",
+  "reason": "More than 128 MiB swapped out during attempt"
+}

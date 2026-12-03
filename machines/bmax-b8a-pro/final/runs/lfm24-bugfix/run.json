@@ -1,0 +1,10 @@
+{
+  "id": "lfm24-bugfix",
+  "model": "lfm2.5:24b",
+  "family": "BugFix",
+  "context": 32768,
+  "cache": "q8_0",
+  "status": "guard_interrupted",
+  "digest": "00a755688d0f0e0848bc967f84f28151a4d09a9a5e69c3750ef97a4e21a58fc8",
+  "reason": "More than 128 MiB swapped out during attempt"
+}

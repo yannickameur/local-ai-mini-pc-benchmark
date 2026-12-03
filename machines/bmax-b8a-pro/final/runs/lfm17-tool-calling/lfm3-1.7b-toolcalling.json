@@ -1,0 +1,188 @@
+[
+  {
+    "test": 1,
+    "prompt": "Read src/main.py.",
+    "expected_tool": "read_file",
+    "expected_arguments": {
+      "path": "src/main.py"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm3:1.7b",
+      "created_at": "2026-12-03T07:16:54.945039096Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_qixu0w1m",
+            "function": {
+              "index": 0,
+              "name": "read_file",
+              "arguments": {
+                "path": "src/main.py"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1523705129,
+      "load_duration": 899618253,
+      "prompt_eval_count": 282,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 299091000,
+      "eval_count": 19,
+      "eval_duration": 319187000
+    }
+  },
+  {
+    "test": 2,
+    "prompt": "Find references to TaskQueue.",
+    "expected_tool": "search_code",
+    "expected_arguments": {
+      "query": "TaskQueue"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm3:1.7b",
+      "created_at": "2026-12-03T07:16:55.501632098Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_1kv14p95",
+            "function": {
+              "index": 0,
+              "name": "search_code",
+              "arguments": {
+                "query": "TaskQueue"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 555335311,
+      "load_duration": 736386,
+      "prompt_eval_count": 283,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 252017000,
+      "eval_count": 18,
+      "eval_duration": 300278000
+    }
+  },
+  {
+    "test": 3,
+    "prompt": "Run tests in tests/unit.",
+    "expected_tool": "run_tests",
+    "expected_arguments": {
+      "path": "tests/unit"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm3:1.7b",
+      "created_at": "2026-12-03T07:16:56.094206408Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_7glvk3qa",
+            "function": {
+              "index": 0,
+              "name": "run_tests",
+              "arguments": {
+                "path": "tests/unit"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 591421179,
+      "load_duration": 771974,
+      "prompt_eval_count": 284,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 252013000,
+      "eval_count": 20,
+      "eval_duration": 336159000
+    }
+  },
+  {
+    "test": 4,
+    "prompt": "Show the current Git working tree status.",
+    "expected_tool": "git_status",
+    "expected_arguments": {},
+    "passed": true,
+    "result": {
+      "model": "lfm3:1.7b",
+      "created_at": "2026-12-03T07:16:56.50979978Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_bth4vov4",
+            "function": {
+              "index": 0,
+              "name": "git_status",
+              "arguments": {}
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 414535543,
+      "load_duration": 718181,
+      "prompt_eval_count": 285,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 250154000,
+      "eval_count": 10,
+      "eval_duration": 161601000
+    }
+  },
+  {
+    "test": 5,
+    "prompt": "List files in src/components.",
+    "expected_tool": "list_files",
+    "expected_arguments": {
+      "path": "src/components"
+    },
+    "passed": true,
+    "result": {
+      "model": "lfm3:1.7b",
+      "created_at": "2026-12-03T07:16:57.0670995Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_13dyndi5",
+            "function": {
+              "index": 0,
+              "name": "list_files",
+              "arguments": {
+                "path": "src/components"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 556309290,
+      "load_duration": 667143,
+      "prompt_eval_count": 283,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 249850000,
+      "eval_count": 18,
+      "eval_duration": 303736000
+    }
+  }
+]

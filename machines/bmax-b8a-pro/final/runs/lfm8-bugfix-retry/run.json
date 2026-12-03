@@ -1,0 +1,10 @@
+{
+  "id": "lfm8-bugfix-retry",
+  "model": "lfm2.5:8b",
+  "family": "BugFix",
+  "context": 32768,
+  "cache": "q8_0",
+  "status": "guard_interrupted",
+  "digest": "9cf756159fc2f3b9128c6a3f544ec90c5e9b8afdbb4179a57b8aea9de589cfb2",
+  "reason": "More than 128 MiB swapped out during attempt"
+}

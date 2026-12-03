@@ -17,9 +17,9 @@ Campagne expérimentale du 29 novembre au 2 décembre 2026. Objectif : identifie
 
 [Comparatif illustré et sélection des modèles](docs/comparison.md) · [Contribuer avec une autre machine](CONTRIBUTING.md)
 
-<!-- macos-summary:start -->
-**Comparatif final :** Qwen 3.5 4B réussit Agentic V3 à 30/30 sur les deux machines (BMAX 63,45 s, Mac GGUF Q4 médiane 86,75 s). Gemma est retenu sur BMAX et limité aux tâches courtes surveillées sur Mac. Voir la [fiche comparative illustrée et la synthèse des neuf modèles](docs/comparison.md).
-<!-- macos-summary:end -->
+<!-- machine-summary:start -->
+**Qwen 3.5 4B GGUF** réussit Agentic V3 sur les trois répétitions du profil retenu pour chaque machine. BMAX utilise Q8 (médiane de 66,76 s) et le MacBook Air M2 utilise Q4 (médiane de 86,75 s). [Comparatif illustré](docs/comparison.md)
+<!-- machine-summary:end -->
 
 ## Modèles testés
 
@@ -35,7 +35,7 @@ Campagne expérimentale du 29 novembre au 2 décembre 2026. Objectif : identifie
 | <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-33B"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/646f0d118ff94af23bc44aab/GXHCollpMRgvYqUXQ2BQ7.png" width="32" height="32" alt="Nanbeige LLM Lab"> Nanbeige 4.3 33B Q4</a> | Nanbeige LLM Lab | [Fiche du modèle](https://huggingface.co/Nanbeige/Nanbeige4.3-33B) |
 | <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" width="32" height="32" alt="Thinking Machines Lab"> Inkling 2 Mini IQ4_NL</a> | Thinking Machines Lab | [Fiche du modèle](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
 
-Inkling 2 Mini a été testé uniquement sur Mac ; il n’a pas encore été testé sur BMAX. Les logos sont ceux des éditeurs, issus de leurs fiches officielles Hugging Face, et non des logos propres à chaque variante. Les liens désignent les modèles d’origine, pas nécessairement les artefacts quantifiés utilisés.
+L’artefact Inkling IQ4_NL vérifié a été importé sur BMAX. Le garde-fou de pagination a interrompu les deux chargements à 4K avant génération. Les logos sont ceux des éditeurs, issus de leurs fiches officielles Hugging Face, et non des logos propres à chaque variante. Les liens désignent les modèles d’origine, pas nécessairement les artefacts quantifiés utilisés.
 
 Référence cloud (distincte) : [GPT-5.6 Luna Low via Codex](https://openai.com/codex/).
 
@@ -45,15 +45,13 @@ Référence cloud (distincte) : [GPT-5.6 Luna Low via Codex](https://openai.com/
 
 | Machine | Modèle retenu | Agentic V3 | Durée |
 | --- | --- | --- | --- |
-| BMAX | Qwen 3.5 4B | 30/30 | 63,45 s |
-| BMAX | Gemma 4 26B | 30/30 | 99,29 s |
+| BMAX | Qwen 3.5 4B GGUF, cache Q8 | 30/30 × 3 | 66,76 s (médiane) |
+| BMAX | Gemma 4 26B (historique) | 30/30 | 99,29 s (un essai) |
 | Mac M2 | Qwen 3.5 4B GGUF, cache Q4 | 30/30 | 86,75 s (médiane, 3 essais) |
 
-![Comparaison des caches KV de Qwen sur Mac](charts/mac-qwen-kv-final.svg)
+[Points forts, faibles et sélection des modèles](docs/comparison.md) · [Résultats finaux Mac](machines/macbook-air-m2-24gb/advanced/final/README.md) · [Campagne finale BMAX](machines/bmax-b8a-pro/final/README.md) · [Données historiques BMAX](results/data)
 
-[Points forts, faibles et sélection des modèles](docs/comparison.md) · [Résultats finaux Mac](machines/macbook-air-m2-24gb/advanced/final/README.md) · [Données BMAX](results/data)
-
-Durées propres à cet exercice ; les formats de modèles et périmètres temporels diffèrent. Sur Mac, Gemma est qualifié uniquement pour BugFix et Tool Calling à 2K sous surveillance, pas pour Agentic V3. Inkling n'a pas encore été testé sur BMAX.
+Durées propres à cet exercice ; les formats de modèles et périmètres temporels diffèrent. Sur Mac, Gemma est qualifié uniquement pour BugFix et Tool Calling à 2K sous surveillance, pas pour Agentic V3.
 
 ## Reproduire V2 et V3 en local
 
