@@ -45,3 +45,5 @@ The Q4 choice applies to the measured Qwen GGUF V3 task. Three repetitions per p
 | 32768 | BugFix | not_run_after_guard | — | — | — |
 | 32768 | Tool Calling | not_run_after_guard | — | — | — |
 | 32768 | Agentic V3 | not_run_after_guard | — | — | — |
+
+[Individual Qwen runs and KV allocations](charts/qwen-v3-cache.svg)

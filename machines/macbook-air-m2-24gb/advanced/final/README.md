@@ -45,3 +45,5 @@ Le choix Q4 est spécifique au V3 mesuré avec Qwen GGUF. Les trois répétition
 | 32768 | BugFix | not_run_after_guard | — | — | — |
 | 32768 | Tool Calling | not_run_after_guard | — | — | — |
 | 32768 | Agentic V3 | not_run_after_guard | — | — | — |
+
+[Mesures individuelles et allocations KV de Qwen](charts/qwen-v3-cache.svg)

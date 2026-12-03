@@ -1,0 +1,16 @@
+time=2026-12-02T22:39:26.182+01:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description="AMD Radeon 780M Graphics (RADV PHOENIX)" libdirs=ollama,vulkan driver=0.0 pci_id=0000:04:00.0 type=iGPU total="24.5 GiB" available="23.9 GiB"
+time=2026-12-02T22:39:26.824+01:00 level=INFO source=sched.go:663 msg="gpu memory" id=0 library=Vulkan available="23.5 GiB" free="23.9 GiB" minimum="457.0 MiB" overhead="0 B"
+llama_model_loader: - kv   0:                       general.architecture str              = qwen35
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+load_tensors: offloaded 33/33 layers to GPU
+load_tensors:      Vulkan0 model buffer size =  2515.44 MiB
+llama_context: n_ctx                 = 32768
+llama_context: flash_attn            = enabled
+llama_kv_cache:    Vulkan0 KV buffer size =   544.00 MiB
+llama_kv_cache: size =  544.00 MiB ( 32768 cells,   8 layers,  1/1 seqs), K (q8_0):  272.00 MiB, V (q8_0):  272.00 MiB
+init_rotation:    Vulkan0 rotation buffer size =     2.12 MiB
+llama_memory_recurrent:    Vulkan0 RS buffer size =    50.25 MiB
+sched_reserve:    Vulkan0 compute buffer size =   222.04 MiB
+warmup: flash attention is enabled
+mtmd_context:    Vulkan0 compute buffer size =   223.30 MiB
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768

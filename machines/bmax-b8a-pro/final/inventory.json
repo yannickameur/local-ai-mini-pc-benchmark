@@ -1,0 +1,268 @@
+{
+  "machine": "BMAX B8A Pro",
+  "physical_memory_bytes": 34359738368,
+  "linux_memory_total_kib": 31597724,
+  "ubuntu": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-44-generic",
+  "python": "3.14.4",
+  "docker": "29.10.1",
+  "docker_image": [
+    "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  ],
+  "bios": "V1.4_272",
+  "ollama": "0.40.19",
+  "effective_shared_service_configuration": {
+    "OLLAMA_FLASH_ATTENTION": "true",
+    "OLLAMA_KV_CACHE_TYPE": "q8_0",
+    "OLLAMA_NUM_PARALLEL": "1",
+    "OLLAMA_MAX_LOADED_MODELS": "1",
+    "OLLAMA_CONTEXT_LENGTH": "32768",
+    "OLLAMA_IGPU_ENABLE": "1",
+    "OLLAMA_VULKAN": "1"
+  },
+  "initial_swap_total_kib": 4194300,
+  "ttm_pages": 6291456,
+  "page_bytes": 4096,
+  "gtt_bytes": 25769803776,
+  "initial": {
+    "available_kib": 24685460,
+    "used_kib": 6912264,
+    "swap_used_kib": 0,
+    "swap_out_pages": 0,
+    "psi": {
+      "some": 0.0,
+      "full": 0.0
+    },
+    "temperature_millic": {
+      "k10temp": 36875,
+      "amdgpu": 34000
+    },
+    "gpu_bytes": {
+      "mem_info_preempt_used": 0,
+      "mem_info_vram_used": 469741568,
+      "mem_info_vis_vram_used": 469741568,
+      "mem_info_gtt_used": 140677120
+    }
+  },
+  "installed_models": [
+    {
+      "name": "gemma4:26b-a4b",
+      "digest": "001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+      "bytes": 18731025629,
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.projector",
+          "digest": "sha256:7e78b02d928be76d0db72d23ba011aeae7fcdd9488358fd83741a8fd10b8556d",
+          "size": 1194828128,
+          "from": "26b/gguf/mmproj-bf16.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:a8bdd07a49b895083bb1420bb895ad9ab3e3b8f7d5cc42c7582ca0fa765eede2",
+          "size": 17074419072,
+          "from": "c4-targeted-20260929-26b/model-q4_K_M.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.draft",
+          "digest": "sha256:491f38afe0eb215a819c085110255fcebd6c68b4cc8e0f29168324ef3f913e32",
+          "size": 461766752,
+          "from": "26b.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.template",
+          "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "size": 13
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.license",
+          "digest": "sha256:a66d4e37329585c918619de71e426057186cb725fbe572e7f28e498077798d52",
+          "size": 11358
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.params",
+          "digest": "sha256:2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded",
+          "size": 64
+        },
+        {
+          "mediaType": "application/vnd.ollama.manifest.list.v2+json",
+          "digest": "sha256:ed3c4359df980cb0b74949ea6a8a5089a6ec87fbfe2bbe21d0529fc9f4c7013c",
+          "size": 470
+        },
+        {
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "digest": "sha256:001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+          "size": 1305
+        }
+      ]
+    },
+    {
+      "name": "lfm2.5:24b",
+      "digest": "00a755688d0f0e0848bc967f84f28151a4d09a9a5e69c3750ef97a4e21a58fc8",
+      "bytes": 14526269233,
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:d3334405b96228eb9908cdebb5c6194908f2da64282bda852afc3a3910c64e7d",
+          "size": 14526258464,
+          "from": "sha256-d3334405b96228eb9908cdebb5c6194908f2da64282bda852afc3a3910c64e7d"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.license",
+          "digest": "sha256:058cb51ed3d592a7bf27945e31eb8a2657ea72c46b7a97672a4814a90786071c",
+          "size": 10576
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.params",
+          "digest": "sha256:9e29ce6e502b0642561c0fe224927eea954aba29538162d062abd65bc9673fdc",
+          "size": 53
+        },
+        {
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "digest": "sha256:00a755688d0f0e0848bc967f84f28151a4d09a9a5e69c3750ef97a4e21a58fc8",
+          "size": 827
+        }
+      ]
+    },
+    {
+      "name": "lfm3:1.7b",
+      "digest": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+      "bytes": 1099638680,
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+          "size": 1099627808,
+          "from": "LFM3-1.7B-Q4_K_M.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.license",
+          "digest": "sha256:4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "size": 10574
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.params",
+          "digest": "sha256:98188204c6f298cf8cf8cfcd68e9721c71c1cb1aa249bd2764af2799cbebf83b",
+          "size": 81
+        },
+        {
+          "mediaType": "application/vnd.ollama.manifest.list.v2+json",
+          "digest": "sha256:df5fd9016d227054273425ed6f18f4c616a54b0c69429cc024f60612a3c29fd1",
+          "size": 470
+        },
+        {
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "digest": "sha256:b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+          "size": 776
+        }
+      ]
+    },
+    {
+      "name": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "bytes": 3324173934,
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.projector",
+          "digest": "sha256:e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60",
+          "size": 675569120,
+          "from": "mmproj.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+          "size": 2648593216,
+          "from": "model.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.template",
+          "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "size": 13
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.license",
+          "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "size": 11343
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.params",
+          "digest": "sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "size": 65
+        },
+        {
+          "mediaType": "application/vnd.ollama.manifest.list.v2+json",
+          "digest": "sha256:492e37dc69072c5a189a0cf21d32d844c983d599e4553a1e4d2ebd3f6b1299e2",
+          "size": 470
+        },
+        {
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "digest": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 1088
+        }
+      ]
+    }
+  ],
+  "campaign_imports": [
+    {
+      "name": "inkling2-mini-iq4-nl:latest",
+      "digest": "1e4b8752ee520a2a5d6c8b4a699dcb519171ab1fa10c1cea0911ff73ce2fdf76",
+      "bytes": 14922755876,
+      "format": "gguf",
+      "quantization": "IQ4_NL",
+      "layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:018a6ba25efa424f69b5b1b0d7bb3204430aff14ccacc8783986c42937e3d39a",
+          "size": 14922755744,
+          "from": "Inkling-2-Mini.IQ4_NL.gguf"
+        }
+      ]
+    },
+    {
+      "name": "lfm2.5:8b",
+      "digest": "9cf756159fc2f3b9128c6a3f544ec90c5e9b8afdbb4179a57b8aea9de589cfb2",
+      "bytes": 5156075525,
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:63c9be0cc3d5d7b0377161064a74c82b1a5a6ee9ba4a9a3cf034293d6dd09282",
+          "size": 5156064416
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.license",
+          "digest": "sha256:058cb51ed3d592a7bf27945e31eb8a2657ea72c46b7a97672a4814a90786071c",
+          "size": 10576
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.params",
+          "digest": "sha256:e57cad4daa6c59ab888f1247464192a9cbbbff6061234f4033a08e4190ec58f8",
+          "size": 53
+        }
+      ]
+    }
+  ],
+  "inkling_source": {
+    "url": "https://huggingface.co/prithivMLmods/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini.IQ4_NL.gguf",
+    "sha256": "018a6ba25efa424f69b5b1b0d7bb3204430aff14ccacc8783986c42937e3d39a",
+    "bytes": 14922755744
+  },
+  "vulkan_initial_runner": {
+    "backend": "Vulkan0",
+    "device": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+    "reported_gpu_memory_mib": 25088,
+    "free_gpu_memory_before_load_mib": 24505,
+    "qwen_offloaded_layers": "33/33",
+    "driver": "RADV",
+    "mesa": "26.0.8-1ubuntu0.3",
+    "vulkan_instance_api": "1.4.341"
+  }
+}

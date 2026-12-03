@@ -1,0 +1,2 @@
+time=2026-12-03T08:20:53.135+01:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description="AMD Radeon 780M Graphics (RADV PHOENIX)" libdirs=ollama,vulkan driver=0.0 pci_id=0000:04:00.0 type=iGPU total="24.5 GiB" available="23.9 GiB"
+time=2026-12-03T08:20:53.432+01:00 level=INFO source=sched.go:663 msg="gpu memory" id=0 library=Vulkan available="23.5 GiB" free="23.9 GiB" minimum="457.0 MiB" overhead="0 B"

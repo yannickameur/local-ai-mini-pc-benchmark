@@ -1,0 +1,49 @@
+{
+  "options": {
+    "num_ctx": 32768,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 42
+  },
+  "resident": [
+    {
+      "name": "lfm3:1.7b",
+      "model": "lfm3:1.7b",
+      "size": 1305477118,
+      "digest": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "lfm3",
+        "families": [
+          "lfm3"
+        ],
+        "parameter_size": "1.7B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-03T08:21:51.566494384+01:00",
+      "size_vram": 1305477118,
+      "context_length": 32768,
+      "runner": "llamacpp"
+    }
+  ],
+  "quality": {
+    "unfenced": false,
+    "lines": 41,
+    "syntax_valid": true,
+    "reference_tests": {
+      "returncode": 1,
+      "output": "test_completed_not_repeated (test_reference.TaskQueueTests.test_completed_not_repeated) ... ok\ntest_duplicate (test_reference.TaskQueueTests.test_duplicate) ... ok\ntest_empty (test_reference.TaskQueueTests.test_empty) ... ok\ntest_fifo (test_reference.TaskQueueTests.test_fifo) ... FAIL\ntest_priority (test_reference.TaskQueueTests.test_priority) ... ok\ntest_retry_can_succeed (test_reference.TaskQueueTests.test_retry_can_succeed) ... ok\ntest_retry_limit (test_reference.TaskQueueTests.test_retry_limit) ... ok\ntest_signatures (test_reference.TaskQueueTests.test_signatures) ... ok\n\n======================================================================\nFAIL: test_fifo (test_reference.TaskQueueTests.test_fifo)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/project/test_reference.py\", line 30, in test_fifo\n    self.assertEqual(self.events, [\"z\", \"a\"])\nAssertionError: Lists differ: ['a', 'z'] != ['z', 'a']\n\nFirst differing element 0:\n'a'\n'z'\n\n- ['a', 'z']\n+ ['z', 'a']\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nFAILED (failures=1)\n"
+    }
+  },
+  "metrics": {
+    "done_reason": "stop",
+    "total_duration": 7641059189,
+    "load_duration": 1149268945,
+    "prompt_eval_count": 295,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 444431000,
+    "eval_count": 341,
+    "eval_duration": 6043443000
+  }
+}

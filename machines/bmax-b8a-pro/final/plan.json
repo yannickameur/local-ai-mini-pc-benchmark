@@ -1,0 +1,397 @@
+[
+  {
+    "id": "qwen-f16-r1",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "f16"
+  },
+  {
+    "id": "qwen-q8_0-r1",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "qwen-q4_0-r1",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q4_0"
+  },
+  {
+    "id": "qwen-q8_0-r2",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "qwen-q4_0-r2-interrupted",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q4_0",
+    "record_only": true
+  },
+  {
+    "id": "qwen-q4_0-r2",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q4_0"
+  },
+  {
+    "id": "qwen-f16-r2",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "f16"
+  },
+  {
+    "id": "qwen-q4_0-r3",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q4_0"
+  },
+  {
+    "id": "qwen-f16-r3",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "f16"
+  },
+  {
+    "id": "qwen-q8_0-r3",
+    "model": "qwen3.5:4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "gemma-q8_0-4096",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 4096,
+    "cache": "q8_0"
+  },
+  {
+    "id": "inkling-q8_0-4096",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "memory",
+    "context": 4096,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm24-bugfix",
+    "model": "lfm2.5:24b",
+    "family": "BugFix",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm8-bugfix",
+    "model": "lfm2.5:8b",
+    "family": "BugFix",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm17-bugfix",
+    "model": "lfm3:1.7b",
+    "family": "BugFix",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm17-bugfix-retry",
+    "model": "lfm3:1.7b",
+    "family": "BugFix",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm17-tool-calling",
+    "model": "lfm3:1.7b",
+    "family": "Tool Calling",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm17-agentic-v1",
+    "model": "lfm3:1.7b",
+    "family": "Agentic V1",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm17-agentic-v2",
+    "model": "lfm3:1.7b",
+    "family": "Agentic V2",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm17-agentic-v3",
+    "model": "lfm3:1.7b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm8-bugfix-retry",
+    "model": "lfm2.5:8b",
+    "family": "BugFix",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm8-tool-calling",
+    "model": "lfm2.5:8b",
+    "family": "Tool Calling",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm8-agentic-v1",
+    "model": "lfm2.5:8b",
+    "family": "Agentic V1",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm8-agentic-v2",
+    "model": "lfm2.5:8b",
+    "family": "Agentic V2",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm8-agentic-v3",
+    "model": "lfm2.5:8b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm24-bugfix-retry",
+    "model": "lfm2.5:24b",
+    "family": "BugFix",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm24-agentic-v2",
+    "model": "lfm2.5:24b",
+    "family": "Agentic V2",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "lfm24-agentic-v3",
+    "model": "lfm2.5:24b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0"
+  },
+  {
+    "id": "inkling-q8_0-4096-retry",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "memory",
+    "context": 4096,
+    "cache": "q8_0"
+  },
+  {
+    "id": "inkling-lru",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "LRU",
+    "context": 4096,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-4096-retry"
+  },
+  {
+    "id": "inkling-bugfix",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "BugFix",
+    "context": 4096,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-4096-retry"
+  },
+  {
+    "id": "inkling-q8_0-8192",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "memory",
+    "context": 8192,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-4096-retry"
+  },
+  {
+    "id": "inkling-q8_0-16384",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "memory",
+    "context": 16384,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-8192"
+  },
+  {
+    "id": "inkling-q8_0-32768",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "memory",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-16384"
+  },
+  {
+    "id": "inkling-long-context",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "long-context",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-32768"
+  },
+  {
+    "id": "inkling-tool-calling",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "Tool Calling",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-32768"
+  },
+  {
+    "id": "inkling-agentic-v1",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "Agentic V1",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-32768"
+  },
+  {
+    "id": "inkling-agentic-v2",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "Agentic V2",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-32768"
+  },
+  {
+    "id": "inkling-agentic-v3",
+    "model": "inkling2-mini-iq4-nl:latest",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "inkling-q8_0-32768"
+  },
+  {
+    "id": "gemma-q4_0-4096",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 4096,
+    "cache": "q4_0"
+  },
+  {
+    "id": "gemma-q4_0-8192",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 8192,
+    "cache": "q4_0",
+    "requires": "gemma-q4_0-4096"
+  },
+  {
+    "id": "gemma-q4_0-16384",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 16384,
+    "cache": "q4_0",
+    "requires": "gemma-q4_0-8192"
+  },
+  {
+    "id": "gemma-q4_0-32768",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 32768,
+    "cache": "q4_0",
+    "requires": "gemma-q4_0-16384"
+  },
+  {
+    "id": "gemma-q4_0-v3-r1",
+    "model": "gemma4:26b-a4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q4_0",
+    "requires": "gemma-q4_0-32768"
+  },
+  {
+    "id": "gemma-q4_0-v3-r2",
+    "model": "gemma4:26b-a4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q4_0",
+    "requires": "gemma-q4_0-v3-r1"
+  },
+  {
+    "id": "gemma-q4_0-v3-r3",
+    "model": "gemma4:26b-a4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q4_0",
+    "requires": "gemma-q4_0-v3-r2"
+  },
+  {
+    "id": "gemma-bugfix-8",
+    "model": "gemma4:26b-a4b",
+    "family": "BugFix",
+    "context": 4096,
+    "cache": "q8_0",
+    "requires": "gemma-q8_0-4096"
+  },
+  {
+    "id": "gemma-q8_0-8192",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 8192,
+    "cache": "q8_0",
+    "requires": "gemma-q8_0-4096"
+  },
+  {
+    "id": "gemma-q8_0-16384",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 16384,
+    "cache": "q8_0",
+    "requires": "gemma-q8_0-8192"
+  },
+  {
+    "id": "gemma-q8_0-32768",
+    "model": "gemma4:26b-a4b",
+    "family": "memory",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "gemma-q8_0-16384"
+  },
+  {
+    "id": "gemma-q8_0-v3-r1",
+    "model": "gemma4:26b-a4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "gemma-q8_0-32768"
+  },
+  {
+    "id": "gemma-q8_0-v3-r2",
+    "model": "gemma4:26b-a4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "gemma-q8_0-v3-r1"
+  },
+  {
+    "id": "gemma-q8_0-v3-r3",
+    "model": "gemma4:26b-a4b",
+    "family": "Agentic V3",
+    "context": 32768,
+    "cache": "q8_0",
+    "requires": "gemma-q8_0-v3-r2"
+  }
+]

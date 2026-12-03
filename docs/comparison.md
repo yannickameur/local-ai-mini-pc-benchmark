@@ -19,8 +19,8 @@ Deux machines, neuf modèles locaux étudiés, un objectif : choisir les modèle
 
 ### BMAX — points forts et limites
 
-- **Atouts :** budget déclaré inférieur à 400 € (prix d'achat non documenté), 32 Gio de RAM, environ 24,5 Gio accessibles à Ollama/Vulkan après réglage TTM ; Qwen et Gemma qualifiés sur Agentic V3.
-- **Limites :** mémoire partagée sans GPU dédié ; Gemma atteint 26,35 Gio de RAM système au pic sur V3, avec pression mémoire ; les modèles denses lourds testés sont lents. La stabilité prolongée du réglage TTM n'est pas démontrée.
+- **Atouts :** budget déclaré inférieur à 400 € (prix d'achat non documenté), 32 Gio de RAM, environ 24,5 Gio accessibles à Ollama/Vulkan après réglage TTM ; Qwen qualifié aux trois répétitions du profil Agentic V3 retenu.
+- **Limites :** mémoire partagée sans GPU dédié ; Gemma a atteint 26,35 Gio de RAM système au pic sur le V3 historique et ses deux nouveaux profils à 4K ont déclenché le garde-fou de pagination ; les modèles denses lourds testés sont lents. La stabilité prolongée du réglage TTM n'est pas démontrée.
 
 ### MacBook Air M2 — points forts et limites
 
@@ -33,9 +33,9 @@ Deux machines, neuf modèles locaux étudiés, un objectif : choisir les modèle
 
 | Usage | BMAX | MacBook Air M2 |
 | --- | --- | --- |
-| Développement agentique | **Qwen 3.5 4B** : 30/30, 63,45 s ; faible empreinte système (pic 9,75 Gio). | **Qwen 3.5 4B GGUF** : 30/30 sur 3 répétitions Q4, médiane 86,75 s. |
-| Correction ciblée de code | **Gemma 4 26B** : BugFix 9/9 ; V3 30/30 en 99,29 s. Surveillance mémoire nécessaire. | **Gemma 4 26B** : BugFix 8/8 à 2K seulement, sous surveillance. V3 non qualifié. |
-| Sélection d'outils | Qwen, Gemma et LFM 24B : 5/5 chacun. Qwen privilégié pour sa faible empreinte. | Qwen GGUF, LFM 3 1.7B et LFM 2.5 8B : 5/5 chacun sur les cas mesurés. Gemma : 5/5 à 2K sous surveillance. |
+| Développement agentique | **Qwen 3.5 4B GGUF, Q8** : 30/30 aux trois essais, médiane de 66,76 s, tampon KV principal de 544 Mio. | **Qwen 3.5 4B GGUF** : 30/30 sur 3 répétitions Q4, médiane 86,75 s. |
+| Correction ciblée de code | **Gemma 4 26B** : BugFix historique 9/9 et V3 30/30 en 99,29 s. Les nouveaux chargements Q8 et Q4 ont été interrompus à 4K. | **Gemma 4 26B** : BugFix 8/8 à 2K seulement, sous surveillance. V3 non qualifié. |
+| Sélection d'outils | Qwen, Gemma et LFM 24B et LFM 3 1.7B : 5/5 chacun. LFM 3 est le plus compact des candidats testés. | Qwen GGUF, LFM 3 1.7B et LFM 2.5 8B : 5/5 chacun sur les cas mesurés. Gemma : 5/5 à 2K sous surveillance. |
 | Analyse de contexte long | Qwen, Gemma, LFM 24B et LFM 3 1.7B : 3/3 anomalies détectées. | Qwen GGUF : 3/3 ; Gemma : 3/3 près du seuil mémoire, sans qualification agentique à 32K. |
 
 Les rôles REVIEW, QA, ANALYST, ARCHITECT et UX/UI restent à qualifier par des tests dédiés ; les choix ci-dessus ne sont pas un classement universel ni une configuration AIDO déployée.
@@ -47,7 +47,7 @@ Les rôles REVIEW, QA, ANALYST, ARCHITECT et UX/UI restent à qualifier par des 
 | Runner / accélération | Vulkan | llama.cpp / Metal pour Qwen GGUF |
 | Contexte de référence V3 | 32 768 | 32 768 |
 | Flash Attention | Activé | Activé |
-| Cache KV | Q8 | Q4 pour Qwen GGUF V3 |
+| Cache KV | Q8 pour Qwen GGUF V3 | Q4 pour Qwen GGUF V3 |
 | Parallélisme / modèles résidents | 1 / 1 | 1 / 1 |
 | Docker | Linux natif | 2 vCPU, 2 Gio, swap 512 Mio |
 
@@ -58,26 +58,26 @@ Le cache Q4 sur Mac a donné 30/30 à chaque répétition V3, avec 288 Mio de ta
 | Modèle | Points forts observés | Points faibles observés | Verdict |
 | --- | --- | --- | --- |
 | Qwen 3.5 4B | Compact ; V3 30/30 sur les deux machines ; contexte long 3/3 ; outils 5/5. | BugFix partiel (BMAX 4/9, Mac 5/8 ; suites différentes). LRU Mac sans code final dans les essais comparatifs. | Retenu sur les deux machines ; GGUF sur Mac. |
-| Gemma 4 26B-A4B | BugFix 9/9 et V3 30/30 sur BMAX ; BugFix 8/8 et outils 5/5 à 2K sur Mac. | Forte pression mémoire ; V3 interrompu sur Mac. | Retenu sur BMAX ; tâches courtes surveillées sur Mac. |
-| LFM 2.5 24B | BMAX : contexte long 3/3, outils 5/5. | Raisonnement verbeux ; BugFix sans code final, V1 0/5 ; sortie longue Mac hors schéma et marge mémoire faible. | Candidat expérimental pour analyse et outils. |
-| LFM 2.5 8B | Rapide en génération sur BMAX ; outils 5/5 sur Mac. | Contexte long BMAX 0/3 ; V3 Mac 12/30. | Sélection d'outils à explorer ; non retenu pour DEV agentique. |
-| LFM 3 1.7B | Très compact ; contexte long BMAX 3/3 ; outils Mac 5/5 et V1 5/5. | Raisonnement parfois long ; V3 Mac 12/30. | Candidat léger pour tâches simples et outils. |
+| Gemma 4 26B-A4B | BugFix 9/9 et V3 30/30 sur BMAX ; BugFix 8/8 et outils 5/5 à 2K sur Mac. | Q8 et Q4 interrompus à 4K sur BMAX ; V3 interrompu sur Mac. | Résultat historique BMAX conservé ; tâches courtes surveillées sur Mac. |
+| LFM 2.5 24B | BMAX : contexte long 3/3, outils 5/5. | Raisonnement verbeux ; BugFix sans code final, V1 0/5 ; deux nouveaux chargements interrompus sur BMAX ; sortie longue Mac hors schéma et marge mémoire faible. | Candidat expérimental pour analyse et outils. |
+| LFM 2.5 8B | Rapide en génération sur BMAX ; outils 5/5 sur Mac. | Contexte long BMAX 0/3 et deux nouveaux chargements interrompus ; V3 Mac 12/30. | Sélection d'outils à explorer ; non retenu pour DEV agentique. |
+| LFM 3 1.7B | Très compact ; contexte long BMAX 3/3 ; outils et V1 à 5/5 sur les deux machines. | V3 12/30 sur les deux, avec limite de génération atteinte sur BMAX. | Retenu pour les scénarios légers de sélection d’outils testés. |
 | Devstral Small 2 24B | Code LRU produit sur BMAX. | Débit LRU BMAX 4,89 t/s ; garde-fou mémoire Mac. | Non retenu sur ces configurations. |
 | Muse Glimmer 30B | Code LRU produit sur BMAX. | Débit LRU BMAX 4,32 t/s ; Mac non qualifié, chargement non tenté. | Non retenu ; qualité générale non évaluée. |
 | Nanbeige 4.3 33B Q4 | Inférence possible sur BMAX après tuning. | Débit LRU BMAX 3,43 t/s ; poids volumineux ; Mac non tenté. | Non retenu ; qualité générale non évaluée. |
-| Inkling 2 Mini IQ4_NL | Charge sur Mac à 4K ; outils 4/5 avec Docker arrêté. | Code LRU/BugFix invalide ; garde-fou à 32K ; agentique non qualifié. | Testé uniquement sur Mac ; **pas encore testé sur BMAX**. |
+| Inkling 2 Mini IQ4_NL | Charge sur Mac à 4K ; outils 4/5 avec Docker arrêté. | Code LRU/BugFix invalide ; garde-fou à 32K ; agentique non qualifié. | Même artefact importé sur BMAX ; deux chargements à 4K interrompus par la pagination avant génération. |
 
 Les mesures négatives et les cas non exécutés restent distincts. Les résultats d'outils, d'analyse et de correction proviennent des campagnes disponibles ; tous n'ont pas été répétés sous le profil final.
 
 ## Lire les résultats
 
-**Agentic V3 :** six fichiers, huit anomalies, vingt tests visibles et dix tests cachés. Qwen obtient 30/30 sur les deux machines ; BMAX 63,45 s (un essai), Mac 86,75 s (médiane de trois essais Q4). Les poids historiques BMAX ne sont pas identifiés par empreinte, les runners et les périmètres temporels diffèrent : ce n'est pas un test matériel contrôlé.
+**Agentic V3** utilise six fichiers, huit anomalies, vingt tests visibles et dix tests cachés. Les deux machines ont utilisé le même artefact Qwen GGUF dans les séries finales. La médiane BMAX Q8 est de 66,76 s (65,74–73,57 s) et celle du Mac Q4 de 86,75 s (71,63–87,12 s). Chaque étendue couvre trois essais à 30/30. Le runner, le backend GPU et le cache diffèrent. L’empreinte manque pour l’essai historique BMAX de 63,45 s.
 
 La référence cloud historique GPT-5.6 Luna Low obtient 30/30 en 33,56 s, hors validation Docker indépendante finale. Elle n'est pas une troisième machine locale.
 
-Les suites BugFix BMAX (9 cas) et Mac (8 cas) diffèrent. Les indicateurs mémoire macOS et Linux ne sont pas directement équivalents. Les conclusions portent sur ces exercices, pas sur la qualité générale des modèles.
+La suite BugFix historique BMAX compte neuf cas. Les nouveaux essais BMAX utilisent la suite commune Mac de huit cas. Les indicateurs mémoire macOS et Linux ne sont pas directement équivalents. Les conclusions portent sur ces exercices, pas sur la qualité générale des modèles.
 
 ## Données et reproductibilité
 
-[Résultats BMAX](../results/data) · [Qualification finale Mac](../machines/macbook-air-m2-24gb/advanced/final/README.md) · [Protocole multi-machine](machine-protocol.md)
+[Campagne finale BMAX](../machines/bmax-b8a-pro/final/README.md) · [Résultats historiques BMAX](../results/data) · [Qualification finale Mac](../machines/macbook-air-m2-24gb/advanced/final/README.md) · [Protocole multi-machine](machine-protocol.md)
 

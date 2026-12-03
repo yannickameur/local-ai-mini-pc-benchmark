@@ -1,0 +1,11 @@
+{
+  "id": "qwen-q4_0-r2-interrupted",
+  "model": "qwen3.5:4b",
+  "family": "Agentic V3",
+  "context": 32768,
+  "cache": "q4_0",
+  "status": "session_interrupted",
+  "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "reason": "Previous session ended before this attempt completed",
+  "record_only": true
+}

@@ -1,0 +1,10 @@
+{
+  "id": "gemma-q4_0-4096",
+  "model": "gemma4:26b-a4b",
+  "family": "memory",
+  "context": 4096,
+  "cache": "q4_0",
+  "status": "guard_interrupted",
+  "digest": "001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+  "reason": "More than 128 MiB swapped out during attempt"
+}
