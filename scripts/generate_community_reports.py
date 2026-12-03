@@ -202,7 +202,7 @@ def filtered_runs(data, records, reproduced, lang):
         state_class = "good" if run["functional"] == "passed" and run["execution"] == "completed" else "bad" if run["functional"] == "failed" and run["execution"] == "completed" else "muted" if run["execution"] == "not_run" else "warn"
         if run["execution"] != "completed" and run["functional"] != "not_evaluated":
             status += " · " + functional
-        author = person(campaign)
+        author = person(campaign, lang)
         att = reproduced.get(run["id"])
         reproduction = ("Reproduit indépendamment" if fr else "Independently reproduced") if att else ("Non reproduit indépendamment" if fr else "Not independently reproduced")
         metric_labels = [
@@ -362,14 +362,16 @@ def profile(run):
     return " · ".join(str(value) for value in fields if value is not None)
 
 
-def person(campaign):
+def person(campaign, lang):
     handle=campaign["measured_by"]
     submitter=campaign["contributor"]
     if handle:
         label=campaign.get("public_name", "@"+handle)
         author=a("https://github.com/"+handle,label)+" "+escape("@"+handle) if label!="@"+handle else a("https://github.com/"+handle,label)
         return author if handle.lower()==submitter.lower() else author+" · "+a("https://github.com/"+submitter,"PR @"+submitter)
-    return a("https://github.com/"+submitter,"Project @"+submitter)+" · operator unrecorded"
+    role = ("Mainteneur du projet" if lang == "fr" else "Project maintainer") if campaign["provenance"]["origin"] == "maintainer" else ("Contribution de" if lang == "fr" else "Submitted by")
+    note = "Exécutant non renseigné" if lang == "fr" else "Test operator not specified"
+    return a("https://github.com/"+submitter,"@"+submitter)+f'<small class="attribution-note" title="{note}">{role}</small>'
 
 
 def run_rows(data, records, reproduced, lang):
@@ -394,7 +396,7 @@ def run_rows(data, records, reproduced, lang):
         yield (escape(run["id"]),escape(data["machines"][run["machine"]]["name"]),
                escape(data["models"][run["model"]]["name"]+" / "+run["artifact"]),
                escape(run["benchmark"]+" / "+campaign["protocol"]),escape(profile(run)),numeric(run["duration_seconds"]),
-               run["execution"],run["functional"],points,person(campaign),f'<span class="tag">{tag}</span> · schema_validated',status," ".join(links))
+               run["execution"],run["functional"],points,person(campaign, lang),f'<span class="tag">{tag}</span> · schema_validated',status," ".join(links))
 
 
 def summaries(data, records):
@@ -566,11 +568,23 @@ def generate(root, output):
             benchmarks.append((key,name,description,"",body))
         page(output,lang,f"benchmarks.{lang}.html",LABELS[lang][3],explorer(benchmarks,lang,"Capacités évaluées" if fr else "Evaluated capabilities"))
         contributors=[]
+        campaign_titles = {
+            "bmax-final": ("BMAX — campagne finale","BMAX — final campaign"),
+            "bmax-historical": ("BMAX — campagne initiale","BMAX — historical campaign"),
+            "mac-m2-final": ("MacBook Air M2 — campagne finale","MacBook Air M2 — final campaign"),
+        }
         for campaign in data["campaigns"].values():
-            contributors.append((person(campaign),a(local_link("data/campaigns/"+campaign["id"]+".json"),campaign["id"]),
-                                 campaign["provenance"]["origin"],a(campaign["pull_request"],"PR") if campaign.get("pull_request") else "—"))
+            cid = campaign["id"]
+            title = campaign_titles.get(cid,(cid,cid))[0 if fr else 1]
+            contributors.append((person(campaign, lang),a(local_link("data/campaigns/"+cid+".json"),title),
+                                 str(len(campaign["runs"])),escape(display(campaign["provenance"]["origin"],lang)),
+                                 a(campaign["pull_request"],"PR") if campaign.get("pull_request") else "—"))
+        heading = "Campagnes et contributions" if fr else "Campaigns and contributions"
+        explanation = ("Le mainteneur est le responsable de la publication des résultats de référence. Lorsque l'exécutant n'a pas été enregistré, son identité n'est pas déduite du compte GitHub. Les contributions externes identifient l'auteur déclaré des mesures."
+                       if fr else "The project maintainer publishes the reference results. If the test operator was not recorded, their identity is not inferred from the GitHub account. External contributions identify the declared author of the measurements.")
+        headers = ["Attribution","Campagne","Essais enregistrés","Provenance","Pull request"] if fr else ["Attribution","Campaign","Recorded runs","Origin","Pull request"]
         page(output,lang,f"contributors.{lang}.html",LABELS[lang][4],
-             table(["Attribution","Campaign","Origin","PR"],contributors,safe=True))
+             f'<section class="panel"><h2>{heading}</h2><p>{escape(explanation)}</p>'+table(headers,contributors,safe=True)+'</section>')
 
 
 def assessment(records, french):
