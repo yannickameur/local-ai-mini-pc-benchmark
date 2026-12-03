@@ -1,5 +1,6 @@
 """Translate recorded measurements to explicit v1 units and statuses."""
 from datetime import datetime, timezone
+import re
 
 
 def utc_timestamp():
@@ -12,6 +13,8 @@ def configuration(**values):
 
 
 def campaign(key, machine, contributor, author, day, commit, *, reference=False, **extra):
+    if not isinstance(author, str) or not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})", author):
+        raise ValueError("A valid measurement author GitHub handle is required")
     return dict(schema_version=1, id=key, machine=machine, contributor=contributor, measured_by=author,
                 executed_on=day, benchmark_commit=commit, protocol="v1", evidence=[], runs=[],
                 provenance=dict(origin="maintainer" if reference else "community",

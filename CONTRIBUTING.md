@@ -92,3 +92,5 @@ gh pr create --repo yannickameur/local-ai-mini-pc-benchmark --base main --head "
 Stage new model and artifact files too if you added them. Fill out the PR template. Link the PR in the campaign if available. The generated site, tables and charts are built after merge. Keep the contribution PR limited to the data files.
 
 Maintainers check schemas, IDs, evidence, units, scores, effective profiles, attribution and obvious private data. They review experimental comparability and may request a correction or an independent run. A merged PR or successful validation does not reproduce the measurements. The original source trails remain available in the machine directories. [Data format](docs/community-data.md) · [Common protocol](docs/machine-protocol.en.md) · [Fictional examples](examples/community/README.md)
+
+The `measured_by` field is mandatory for every campaign, including reference campaigns. Null, empty or invalid handles fail validation. Never automatically substitute the submitter's handle for the measurement author's.

@@ -580,8 +580,8 @@ def generate(root, output):
                                  str(len(campaign["runs"])),escape(display(campaign["provenance"]["origin"],lang)),
                                  a(campaign["pull_request"],"PR") if campaign.get("pull_request") else "—"))
         heading = "Campagnes et contributions" if fr else "Campaigns and contributions"
-        explanation = ("Le mainteneur est le responsable de la publication des résultats de référence. Lorsque l'exécutant n'a pas été enregistré, son identité n'est pas déduite du compte GitHub. Les contributions externes identifient l'auteur déclaré des mesures."
-                       if fr else "The project maintainer publishes the reference results. If the test operator was not recorded, their identity is not inferred from the GitHub account. External contributions identify the declared author of the measurements.")
+        explanation = ("Le mainteneur est le responsable de la publication des résultats de référence. Chaque campagne identifie obligatoirement l’auteur déclaré des mesures, qui peut être différent de la personne ayant soumis la contribution."
+                       if fr else "The project maintainer publishes the reference results. Every campaign must identify the declared measurement author, who may differ from the contributor submitting the results.")
         headers = ["Attribution","Campagne","Essais enregistrés","Provenance","Pull request"] if fr else ["Attribution","Campaign","Recorded runs","Origin","Pull request"]
         page(output,lang,f"contributors.{lang}.html",LABELS[lang][4],
              f'<section class="panel"><h2>{heading}</h2><p>{escape(explanation)}</p>'+table(headers,contributors,safe=True)+'</section>')

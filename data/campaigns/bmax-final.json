@@ -3,7 +3,7 @@
   "id": "bmax-final",
   "machine": "bmax",
   "contributor": "yannickameur",
-  "measured_by": null,
+  "measured_by": "yannickameur",
   "executed_on": "2026-12-02",
   "benchmark_commit": null,
   "protocol": "v1",
@@ -1785,5 +1785,5 @@
     "reproduction": "not_independently_reproduced"
   },
   "pull_request": "https://github.com/yannickameur/local-ai-mini-pc-benchmark/pull/5",
-  "notes": "Published under project stewardship. Exact benchmark commit and individual operator were not recorded. Dated runs span more than one day."
+  "notes": "Published under project stewardship. Exact benchmark commit was not recorded. Measurement author confirmed by the project maintainer. Dated runs span more than one day."
 }

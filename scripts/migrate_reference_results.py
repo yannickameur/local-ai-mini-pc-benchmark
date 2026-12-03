@@ -114,10 +114,10 @@ def main():
         artifacts[model+"-archive"] = artifact(model+"-archive",model,identifier,
             "gguf" if model=="nanbeige-43" else "other", quantization="Q4_K_M" if model=="nanbeige-43" else None)
 
-    bmax = campaign("bmax-final", "bmax", "yannickameur", None, None, None, reference=True,
+    bmax = campaign("bmax-final", "bmax", "yannickameur", "yannickameur", None, None, reference=True,
                     pull_request="https://github.com/yannickameur/local-ai-mini-pc-benchmark/pull/5",
                     evidence=[relative(BMAX/"summary.json"),relative(BMAX/"inventory.json")],
-                    notes="Published under project stewardship. Exact benchmark commit and individual operator were not recorded. Dated runs span more than one day.")
+                    notes="Published under project stewardship. Exact benchmark commit was not recorded. Measurement author confirmed by the project maintainer. Dated runs span more than one day.")
     for row in read(BMAX / "summary.json")["runs"]:
         if row["family"] not in benchmarks:
             continue
@@ -149,7 +149,7 @@ def main():
         bmax["executed_on"] = min(dates)
     write("campaigns", bmax)
 
-    mac = campaign("mac-m2-final", "mac-m2", "yannickameur", None, None, None, reference=True,
+    mac = campaign("mac-m2-final", "mac-m2", "yannickameur", "yannickameur", None, None, reference=True,
                    evidence=[relative(MAC/"summary.json")], notes="Published under project stewardship. See archived runs for runner evidence.")
     for trial in read(MAC/"summary.json")["trials"]:
         name = trial["model"]
@@ -176,7 +176,7 @@ def main():
     write("campaigns", mac)
 
     source = ROOT / "results/data/agentic-v3.csv"
-    old = campaign("bmax-historical","bmax","yannickameur",None,None,None,reference=True,evidence=[relative(source)],
+    old = campaign("bmax-historical","bmax","yannickameur", "yannickameur", None, None, reference=True,evidence=[relative(source)],
                    notes="Original timing series. Model digests and exact benchmark commit unavailable.")
     with source.open() as stream:
         for record, model in zip(csv.DictReader(stream), ("qwen-35-4b","gemma-4-26b")):

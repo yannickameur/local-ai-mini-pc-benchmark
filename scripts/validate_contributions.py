@@ -136,8 +136,10 @@ def catalog(root, *, example=False, trusted=ROOT):
             raise ValueError(f"{key}: example in public data")
         if campaign["machine"] not in machines or campaign["protocol"] != "v1":
             raise ValueError(f"{key}: unknown machine or protocol")
-        if not reference and not all(campaign[field] for field in ("executed_on", "benchmark_commit", "measured_by")):
-            raise ValueError(f"{key}: community campaign needs a date, benchmark commit and measurement author")
+        if not campaign.get("measured_by"):
+            raise ValueError(f"{key}: measurement author is required for every campaign")
+        if not reference and not all(campaign[field] for field in ("executed_on", "benchmark_commit")):
+            raise ValueError(f"{key}: community campaign needs a date and benchmark commit")
         if campaign.get("pull_request") and not re.fullmatch(re.escape(REPOSITORY) + r"/pull/[1-9]\d*", campaign["pull_request"]):
             raise ValueError(f"{key}: expected a pull request URL in this repository")
         identities = set()

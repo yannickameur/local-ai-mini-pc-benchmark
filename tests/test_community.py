@@ -55,6 +55,17 @@ class CommunityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"needs evidence"):
             catalog(self.root,example=True)
 
+    def test_measurement_author_required_for_all_campaigns(self):
+        for value in (None, "", "invalid handle"):
+            with self.assertRaisesRegex(ValueError, "measurement author"):
+                campaign("sample", "bmax", "tester", value, "2026-01-01", "1"*40)
+        values=catalog(self.root)
+        for key in ("bmax-final","bmax-historical","mac-m2-final"):
+            self.assertEqual(values["campaigns"][key]["measured_by"],"yannickameur")
+        self.change(lambda c:c.update(measured_by=None))
+        with self.assertRaises(ValueError):
+            catalog(self.root,example=True)
+
     def test_bad_privacy_and_self_certification(self):
         self.change(lambda c:c["provenance"].update(reproduction="independently_reproduced"))
         with self.assertRaisesRegex(ValueError,"self-assigned"):

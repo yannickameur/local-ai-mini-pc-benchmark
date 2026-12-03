@@ -92,3 +92,5 @@ gh pr create --repo yannickameur/local-ai-mini-pc-benchmark --base main --head "
 Ajouter au commit les fichiers de modèle et d’artefact créés. Remplir le modèle de PR. Indiquer son lien dans la campagne quand il est disponible. Les tableaux et graphiques sont générés après fusion. Limiter la PR de résultats aux fichiers de données.
 
 Les mainteneurs contrôlent les schémas, identifiants, preuves, unités, scores, profils effectifs, attributions et données privées évidentes. Ils examinent la comparabilité expérimentale et peuvent demander une correction ou un nouvel essai. La conformité du fichier et la fusion de la PR ne constituent pas une reproduction expérimentale. Les preuves d’origine restent accessibles dans les dossiers des machines. [Format des données](docs/community-data.md) · [Protocole commun](docs/machine-protocol.md) · [Exemples fictifs](examples/community/README.md)
+
+Le champ `measured_by` est obligatoire pour toute campagne, y compris les campagnes de référence. Une valeur nulle, vide ou un pseudo invalide bloque la validation. Ne pas substituer automatiquement le pseudo du déposant à celui de l'auteur des mesures.
