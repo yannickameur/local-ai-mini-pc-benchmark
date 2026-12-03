@@ -53,6 +53,10 @@ Dedicated REVIEW, QA, ANALYST, ARCHITECT and UX/UI profiles still need specific 
 
 Mac Q4 cache yielded 30/30 on each V3 repetition with a 288 MiB main KV buffer. This setting does not automatically transfer to MLX.
 
+![Qwen KV cache comparison across both machines](../charts/qwen-kv-comparison.en.svg)
+
+Same GGUF artifact, 18/18 successful runs (30/30 each). Q8 is selected on BMAX; Q4 on Mac. 
+
 ## Nine local models at a glance
 
 | Model | Observed strengths | Observed weaknesses | Verdict |

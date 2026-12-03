@@ -53,6 +53,10 @@ Les rôles REVIEW, QA, ANALYST, ARCHITECT et UX/UI restent à qualifier par des 
 
 Le cache Q4 sur Mac a donné 30/30 à chaque répétition V3, avec 288 Mio de tampon KV principal. Le réglage ne se transpose pas automatiquement au runner MLX.
 
+![Comparaison des caches KV Qwen sur les deux machines](../charts/qwen-kv-comparison.svg)
+
+Même artefact GGUF, 18 essais réussis sur 18 (30/30 chacun). Q8 retenu sur BMAX, Q4 sur Mac. 
+
 ## Synthèse des neuf modèles locaux
 
 | Modèle | Points forts observés | Points faibles observés | Verdict |

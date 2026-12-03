@@ -2,7 +2,7 @@
 
 Français | [English](README.en.md)
 
-Campagne expérimentale du 29 novembre au 2 décembre 2026. Objectif : identifier les modèles locaux utilisables pour le développement et d'autres métiers de l'IA sur un mini-PC de moins de 400 € (budget déclaré, prix d'achat non documenté ici).
+Benchmarks reproductibles de LLM locaux sur différentes architectures matérielles : qualité, performances, optimisation mémoire, appels d’outils et développement agentique.
 
 **Ce dépôt est une première archive de reproductibilité, non un classement universel des LLM.** Tous les modèles n'ont pas réalisé toutes les épreuves. Les résultats négatifs sont conservés.
 
@@ -52,6 +52,10 @@ Référence cloud (distincte) : [GPT-5.6 Luna Low via Codex](https://openai.com/
 [Points forts, faibles et sélection des modèles](docs/comparison.md) · [Résultats finaux Mac](machines/macbook-air-m2-24gb/advanced/final/README.md) · [Campagne finale BMAX](machines/bmax-b8a-pro/final/README.md) · [Données historiques BMAX](results/data)
 
 Durées propres à cet exercice ; les formats de modèles et périmètres temporels diffèrent. Sur Mac, Gemma est qualifié uniquement pour BugFix et Tool Calling à 2K sous surveillance, pas pour Agentic V3.
+
+![Comparaison des caches KV Qwen sur les deux machines](charts/qwen-kv-comparison.svg)
+
+Même artefact GGUF, 18 essais réussis sur 18 (30/30 chacun). Q8 retenu sur BMAX, Q4 sur Mac. LFM 3 1.7B est également qualifié pour les tâches légères testées (sélection d’outils et V1) sur les deux machines ; V3 reste à 12/30. Le résultat V3 de Gemma sur BMAX est historique et n’a pas été reproduit lors de la campagne finale.
 
 ## Reproduire V2 et V3 en local
 
