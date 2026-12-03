@@ -54,6 +54,8 @@ document.querySelectorAll(".filterable").forEach(root=>{
       if(visible)shown++;
     });
     count.textContent=shown+" "+count.dataset.countLabel;
+    const empty=root.querySelector(".filter-empty");
+    if(empty)empty.hidden=shown!==0;
   }
   filters.forEach(filter=>filter.addEventListener("change",update));
   update();

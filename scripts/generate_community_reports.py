@@ -107,6 +107,53 @@ def explorer(items, lang, label):
             + "".join(controls) + '</div><div class="explorer-panels">' + "".join(panels) + '</div></div>')
 
 
+DISPLAY = {
+    "completed": ("Terminé","Completed"), "interrupted": ("Interrompu","Interrupted"),
+    "memory_guard": ("Protection mémoire","Memory guard"), "thermal_guard": ("Protection thermique","Thermal guard"),
+    "generation_limit": ("Limite de génération","Generation limit"), "not_run": ("Non exécuté","Not run"),
+    "timeout": ("Temps limite dépassé","Timed out"), "unsupported": ("Non pris en charge","Unsupported"),
+    "execution_error": ("Erreur d'exécution","Execution error"),
+    "passed": ("Réussi","Passed"), "partially_passed": ("Partiel","Partial"), "failed": ("Échec","Failed"),
+    "not_evaluated": ("Non évalué","Not evaluated"), "maintainer": ("Référence du projet","Project reference"),
+    "community": ("Communauté","Community"), "cold_runner": ("Modèle déchargé","Cold runner"),
+    "task_wall_including_load": ("Résolution, chargement compris","Task time including load"),
+    "attempt_wall": ("Durée de la tentative","Attempt duration"), "unknown": ("Non renseigné","Not recorded"),
+}
+
+
+def display(value, lang):
+    return DISPLAY.get(value, (str(value),str(value)))[0 if lang == "fr" else 1]
+
+
+def fmt(value, lang, digits=2):
+    if value is None:
+        return "—"
+    result = f"{value:.{digits}f}"
+    return result.replace(".",",") if lang == "fr" else result
+
+
+def detail_fields(fields, lang):
+    unknown = "Non renseigné" if lang == "fr" else "Not recorded"
+    return '<dl class="facts">' + "".join(
+        f'<div><dt>{escape(label)}</dt><dd>{escape(str(value) if value is not None else unknown)}</dd></div>'
+        for label,value in fields) + '</dl>'
+
+
+def configuration_details(run, lang):
+    fr = lang == "fr"
+    c = run["configuration"]
+    fields = [
+        ("Moteur" if fr else "Engine",c["engine"]), ("Version",c["version"]),
+        ("Accélération GPU" if fr else "GPU backend",c["backend"]),
+        ("Fenêtre de contexte" if fr else "Context window",str(c["context_tokens"])+" tokens" if c["context_tokens"] is not None else None),
+        ("Cache KV — clés / valeurs" if fr else "KV cache — keys / values", " / ".join(str(x) for x in (c["kv_k"],c["kv_v"]) if x is not None) or None),
+        ("Flash Attention", ("Activée" if fr else "Enabled") if c["flash_attention"] is True else ("Désactivée" if fr else "Disabled") if c["flash_attention"] is False else None),
+        ("Chargement" if fr else "Loading",display(c["load"],lang)),
+        ("Périmètre du chronométrage" if fr else "Timing boundary",display(c["timing"],lang)),
+    ]
+    return detail_fields(fields,lang)
+
+
 def filtered_runs(data, records, reproduced, lang):
     fr = lang == "fr"
     records = list(records)
@@ -115,6 +162,7 @@ def filtered_runs(data, records, reproduced, lang):
         ("model", "Modèle" if fr else "Model", [(key,data["models"][key]["name"]) for key in sorted({r["model"] for _,r in records})]),
         ("origin", "Provenance" if fr else "Origin", [("maintainer","Référence du projet" if fr else "Project reference"),("community","Communauté" if fr else "Community")]),
         ("benchmark", "Épreuve" if fr else "Benchmark", [(key,benchmark_info(key,lang)[0]) for key in sorted({r["benchmark"] for _,r in records})]),
+        ("execution", "Exécution" if fr else "Execution", [(key,display(key,lang)) for key in sorted({r["execution"] for _,r in records})]),
     ]
     filters=[]
     for field,label,options in fields:
@@ -124,24 +172,87 @@ def filtered_runs(data, records, reproduced, lang):
         opts = f'<option value="">{all_label}</option>' + "".join(
             f'<option value="{escape(key, quote=True)}">{escape(name)}</option>' for key,name in options)
         filters.append(f'<label>{escape(label)}<select data-filter="{field}">{opts}</select></label>')
-    headers = ("Épreuve","Machine","Modèle / artefact","Score","Durée (s)","Exécution","Résultat","Auteur","Provenance","Reproduction","Détails et preuves") if fr else (
-        "Benchmark","Machine","Model / artifact","Score","Time (s)","Execution","Result","Author","Origin","Reproduction","Details and evidence")
+    headers = ("Épreuve / machine","Modèle","Score","Durée","Débit","Statut / provenance","Détails") if fr else (
+        "Benchmark / machine","Model","Score","Time","Throughput","Status / origin","Details")
     rows=[]
     for (campaign,run), row in zip(records,run_rows(data,records,reproduced,lang)):
         origin = campaign["provenance"]["origin"]
         attrs = "".join(f' data-{field}="{escape(str(value),quote=True)}"' for field,value in
-                        (("machine",run["machine"]),("model",run["model"]),("origin",origin),("benchmark",run["benchmark"])))
-        detail = disclosure("Détails" if fr else "Details",
-                            f'<p>{row[0]} · {row[3]}</p><p>{row[4]}</p><p>{row[12]}</p>')
-        label = escape(benchmark_info(run["benchmark"],lang)[0])
-        values=(label,row[1],row[2],row[8],row[5],row[6],row[7],row[9],row[10],row[11],detail)
-        rows.append(f'<tr{attrs}>'+"".join(f'<td>{value}</td>' for value in values)+"</tr>")
+                        (("machine",run["machine"]),("model",run["model"]),("origin",origin),("benchmark",run["benchmark"]),("execution",run["execution"])))
+        score = run["score"]
+        points = "—"
+        split = ""
+        if score is not None:
+            total = score["total"] + score.get("hidden_total",0)
+            passed = score["passed"] + score.get("hidden_passed",0)
+            points = f"{passed}/{total}"
+            if "hidden_total" in score:
+                split = (f'{score["passed"]}/{score["total"]} '+("visibles" if fr else "visible")+
+                         f' · {score["hidden_passed"]}/{score["hidden_total"]} '+("cachés" if fr else "hidden"))
+        metrics = run.get("metrics") or {}
+        seconds = run["duration_seconds"]
+        tps = metrics.get("generation_tokens_per_second")
+        duration = fmt(seconds,lang)+" s" if seconds is not None else "—"
+        speed = fmt(tps,lang,1)+" t/s" if tps is not None else "—"
+        time_label = display(run["configuration"]["timing"],lang) if seconds is not None else ""
+        status = display(run["execution"],lang)
+        functional = display(run["functional"],lang)
+        if run["execution"] == "completed":
+            status = functional if run["functional"] != "not_evaluated" else status
+        state_class = "good" if run["functional"] == "passed" and run["execution"] == "completed" else "bad" if run["functional"] == "failed" and run["execution"] == "completed" else "muted" if run["execution"] == "not_run" else "warn"
+        if run["execution"] != "completed" and run["functional"] != "not_evaluated":
+            status += " · " + functional
+        author = person(campaign)
+        att = reproduced.get(run["id"])
+        reproduction = ("Reproduit indépendamment" if fr else "Independently reproduced") if att else ("Non reproduit indépendamment" if fr else "Not independently reproduced")
+        metric_labels = [
+            ("load_seconds","Chargement (s)","Loading (s)"),
+            ("prefill_seconds","Lecture du contexte (s)","Prefill (s)"),
+            ("generation_seconds","Génération (s)","Generation (s)"),
+            ("input_tokens","Tokens entrants","Input tokens"),
+            ("cached_tokens","Tokens en cache","Cached tokens"),
+            ("generated_tokens","Tokens générés","Generated tokens"),
+            ("requests","Requêtes","Requests"),("tool_calls","Appels d'outils","Tool calls"),
+            ("validation_seconds","Validation (s)","Validation (s)")]
+        metric_fields = [(f if fr else e,fmt(metrics[k],lang,0 if k in {"input_tokens","cached_tokens","generated_tokens","requests","tool_calls"} else 2)) for k,f,e in metric_labels if metrics.get(k) is not None]
+        for k,f,e,divisor,unit in [
+            ("kv_bytes","Cache KV","KV cache",2**20,"Mio" if fr else "MiB"),
+            ("system_peak_bytes","Pic mémoire système","Peak system memory",2**30,"Gio" if fr else "GiB"),
+            ("available_min_bytes","Mémoire disponible minimale","Minimum available memory",2**30,"Gio" if fr else "GiB"),
+            ("swap_out_bytes","Écritures swap","Swap writes",2**20,"Mio" if fr else "MiB"),
+            ("gpu_shared_peak_bytes","Pic mémoire GPU partagée","Peak shared GPU memory",2**30,"Gio" if fr else "GiB")]:
+            if metrics.get(k) is not None:
+                metric_fields.append((f if fr else e,fmt(metrics[k]/divisor,lang)+" "+unit))
+        details = configuration_details(run,lang)
+        if metric_fields:
+            details += detail_fields(metric_fields,lang)
+        details += '<p class="subtle">'+escape(reproduction)+'</p>'
+        if att:
+            details += '<p>'+row[11]+'</p>'
+        details += '<p>'+author+'</p><p>'+row[12]+'</p>'
+        details += disclosure("Identifiants et données brutes" if fr else "Identifiers and raw data",
+                              f'<p>{row[0]} · {row[3]}</p><p>{escape(run["artifact"])}</p><p>{escape(str(run.get("stop_reason") or ""))}</p><pre>{escape(json.dumps(metrics,ensure_ascii=False,indent=2))}</pre>')
+        detail = disclosure("Voir" if fr else "View",details)
+        bench = escape(benchmark_info(run["benchmark"],lang)[0])
+        machine = escape(data["machines"][run["machine"]]["name"])
+        model = escape(data["models"][run["model"]]["name"])
+        values=(f'<strong>{bench}</strong><small>{machine}</small>',model,
+                f'<strong class="metric">{points}</strong><small>{escape(split)}</small>',
+                f'<strong class="metric">{duration}</strong><small>{escape(time_label)}</small>',
+                f'<strong class="metric">{speed}</strong>',
+                f'<span class="result-state {state_class}">{escape(status)}</span><small>{escape(display(origin,lang))}</small>',
+                detail)
+        rows.append(f'<tr{attrs}>'+"".join(f'<td data-label="{escape(h,quote=True)}">{v}</td>' for h,v in zip(headers,values))+"</tr>")
     count_label = "essai(s) affiché(s)" if fr else "run(s) displayed"
-    return ('<div class="filterable"><div class="filters">'+"".join(filters)+
+    empty = "Aucun essai ne correspond aux filtres." if fr else "No runs match these filters."
+    explanation = ("Score : tests réussis / tests exécutés. Durée : périmètre précisé sous la valeur. Débit : tokens générés par seconde, pas vitesse de résolution. — : donnée non disponible."
+                   if fr else "Score: tests passed / test total. Time: timing boundary shown below the value. Throughput: generated tokens per second, not task speed. —: unavailable.")
+    return ('<div class="filterable"><p class="subtle result-legend">'+escape(explanation)+'</p><div class="filters">'+"".join(filters)+
             f'<p class="filter-count" aria-live="polite" data-count-label="{count_label}">{len(records)} {count_label}</p></div>'
-            '<div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark data"><table><thead><tr>'+
-            "".join(f'<th>{escape(title)}</th>' for title in headers)+
-            '</tr></thead><tbody>'+"".join(rows)+'</tbody></table></div></div>')
+            '<div class="table-scroll readable-results" tabindex="0" role="region" aria-label="Benchmark results"><table><thead><tr>'+
+            "".join(f'<th scope="col">{escape(title)}</th>' for title in headers)+
+            '</tr></thead><tbody>'+"".join(rows)+'</tbody></table></div>'+
+            f'<p class="filter-empty" hidden>{empty}</p></div>')
 
 
 def local_link(path):
@@ -239,10 +350,16 @@ def svg(path, rows, title, subtitle):
 
 def profile(run):
     c=run["configuration"]
-    return " / ".join(str(value) for value in (c["engine"],c["version"] or "?",c["backend"] or "?",
-                                              c["context_tokens"] or "?",c["kv_k"] or "?",c["kv_v"] or "?",
-                                              "FA" if c["flash_attention"] else "FA off" if c["flash_attention"] is False else "FA ?",
-                                              c["timing"]))
+    fields=[c["engine"],c["version"],c["backend"]]
+    if c["context_tokens"] is not None:
+        fields.append(f'{c["context_tokens"]} tokens')
+    if c["kv_k"] is not None:
+        fields.append("KV "+str(c["kv_k"]))
+    if c["kv_v"] is not None and c["kv_v"] != c["kv_k"]:
+        fields.append("V "+str(c["kv_v"]))
+    if c["flash_attention"] is not None:
+        fields.append("Flash Attention" if c["flash_attention"] else "Flash Attention off")
+    return " · ".join(str(value) for value in fields if value is not None)
 
 
 def person(campaign):
@@ -353,8 +470,8 @@ def generate(root, output):
         heading = "Modèles étudiés" if fr else "Studied models"
         overview += f'<h2>{heading}</h2><div class="cards">{"".join(cards)}</div>'
         heading = "Toutes les mesures" if fr else "All measurements"
-        overview += f'<section class="panel"><h2>{heading}</h2>' + table(["Execution","Runs"],sorted(counts.items()))
-        overview += table(["Machine","Campaign","Benchmark","Artifact","Profile","n","Median (s)","Min (s)","Max (s)"], summaries(data,records))
+        overview += f'<section class="panel"><h2>{heading}</h2>' + table(["Statut" if fr else "Status","Essais" if fr else "Runs"],[(display(key,lang),value) for key,value in sorted(counts.items())])
+        overview += disclosure("Résultats détaillés" if fr else "Detailed results",filtered_runs(data,records,reproduced,lang))
         overview += f'<p>{a("runs.csv","CSV ↗")}</p></section>'
         guide = local_link("CONTRIBUTING.fr.md" if fr else "CONTRIBUTING.md")
         heading = "À vous de jouer !" if fr else "Your turn!"
@@ -408,7 +525,7 @@ def generate(root, output):
         page(output,lang,f"machines.{lang}.html",LABELS[lang][1],sections("machines","machine",machine))
         page(output,lang,f"models.{lang}.html",LABELS[lang][2],sections("models","model",model))
         benchmarks=[]
-        order = ["lru-v1","long-context-v1","bugfix-common-v1","tool-calling-v1","agentic-v1","agentic-v2","agentic-v3"]
+        order = ["agentic-v3","agentic-v2","agentic-v1","tool-calling-v1","bugfix-common-v1","long-context-v1","lru-v1"]
         keys = order + sorted(set(data["benchmarks"]) - set(order))
         for key in keys:
             if key not in data["benchmarks"]:
@@ -444,7 +561,7 @@ def generate(root, output):
             body = f'<h2>{escape(name)}</h2><p class="benchmark-description">{escape(description or b["suite"])}</p>'
             body += disclosure(protocol,f'<p><code>{escape(key)}</code> · {escape(b["suite"])}</p>')
             if charts:
-                body += disclosure(summary,"".join(charts))
+                body += f'<h3>{summary}</h3>' + "".join(charts)
             body += f'<h3>{result_heading}</h3>' + filtered_runs(data,matches,reproduced,lang)
             benchmarks.append((key,name,description,"",body))
         page(output,lang,f"benchmarks.{lang}.html",LABELS[lang][3],explorer(benchmarks,lang,"Capacités évaluées" if fr else "Evaluated capabilities"))

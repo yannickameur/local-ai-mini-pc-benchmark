@@ -82,7 +82,11 @@ class CommunityTests(unittest.TestCase):
         self.assertFalse(any(row["campaign"].startswith("example") for row in rows))
         self.assertIn("66.76 s · n=3",(out/"reference.en.svg").read_text())
         self.assertIn("86.75 s · n=3",(out/"reference.en.svg").read_text())
-        self.assertIn("not_independently_reproduced",(out/"models.en.html").read_text())
+        self.assertIn("Not independently reproduced",(out/"models.en.html").read_text())
+        self.assertIn("30/30",(out/"benchmarks.fr.html").read_text())
+        self.assertIn("Développement autonome · niveau 3",(out/"benchmarks.fr.html").read_text())
+        self.assertNotIn(" / ? / ",(out/"benchmarks.fr.html").read_text())
+        self.assertIn("data-filter", (out/"benchmarks.fr.html").read_text())
 
     def test_new_public_catalog_entities_appear_automatically(self):
         target=self.root/"data"
