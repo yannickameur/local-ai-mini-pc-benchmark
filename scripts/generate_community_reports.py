@@ -32,24 +32,45 @@ def a(url, label):
 
 def table(headers, rows, *, safe=False):
     cells = (lambda value: str(value)) if safe else (lambda value: escape(str(value)))
-    return ("<table><thead><tr>" + "".join(f"<th>{escape(title)}</th>" for title in headers) +
+    return ('<div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark data"><table><thead><tr>' + "".join(f"<th>{escape(title)}</th>" for title in headers) +
             "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{cells(value)}</td>" for value in row) +
-                                            "</tr>" for row in rows) + "</tbody></table>")
+                                            "</tr>" for row in rows) + "</tbody></table></div>")
 
 
 def page(output, lang, name, title, content):
+    fr = lang == "fr"
     names = ("index", "machines", "models", "benchmarks", "contributors")
-    nav = " · ".join(a(("index.html" if lang == "en" else "index.fr.html") if key == "index"
-                       else f"{key}.{lang}.html", label) for key,label in zip(names,LABELS[lang]))
-    other = "index.fr.html" if lang == "en" else "index.html"
+    home = "index.fr.html" if fr else "index.html"
+    current = name.split(".")[0]
+    other_lang = "en" if fr else "fr"
+    other = ("index.html" if fr else "index.fr.html") if current == "index" else f"{current}.{other_lang}.html"
+    nav = []
+    for key, label in zip(names, LABELS[lang]):
+        href = home if key == "index" else f"{key}.{lang}.html"
+        active = ' aria-current="page"' if key == current else ""
+        nav.append(f'<a href="{href}"{active}>{escape(label)}</a>')
+    nav.append(f'<a class="language" href="{other}" hreflang="{other_lang}">{other_lang.upper()}</a>')
+    guide = local_link("CONTRIBUTING.fr.md" if fr else "CONTRIBUTING.md")
+    contribute = "Participer au défi" if fr else "Join the challenge"
+    explore = "Explorer les résultats" if fr else "Explore results"
+    actions = (f'<div class="actions"><a class="btn" href="benchmarks.{lang}.html">{explore} ↗</a>'
+               f'<a class="btn secondary" href="{escape(guide, quote=True)}">{contribute} ↗</a></div>') if current == "index" else ""
+    lead = ("Un mini-PC sans GPU dédié, des modèles locaux, des résultats mesurés. Comparons ce que le matériel peut réellement apporter."
+            if fr else "One affordable mini-PC, no dedicated GPU, local models and measured results. Explore what different hardware actually delivers.")
+    intro = f'<p class="lead">{escape(lead)}</p>' if current == "index" else ""
+    skip = "Aller au contenu" if fr else "Skip to content"
+    nav_label = "Navigation principale" if fr else "Main navigation"
+    challenge = "Le défi · moins de 400 €" if fr else "The challenge · under €400"
+    transparency = "Transparence des mesures" if fr else "Measurement transparency"
     (output / name).write_text(
-        f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-        f'<title>{escape(title)}</title><style>body{{margin:2rem auto;padding:0 1rem;max-width:90rem;font:16px/1.5 system-ui;color:#17233c}}'
-        'nav,header,section{margin-bottom:1.6rem} table{width:100%;border-collapse:collapse;display:block;overflow:auto}'
-        'td,th{padding:.45rem;text-align:left;border-bottom:1px solid #dce5ef} img{max-width:100%;height:auto}'
-        '.note{background:#edf4ff;padding:1rem;border-radius:.4rem} .tag{font-weight:bold} a{color:#194da5}</style>'
-        f'<nav>{nav} · {a(other,"Français" if lang=="en" else "English")}</nav>'
-        f'<h1>{escape(title)}</h1><p class="note">{escape(DISCLAIMER[lang])}</p>{content}</html>\n',
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>{escape(title)} | Local AI Benchmark</title><link rel="icon" href="brand.svg" type="image/svg+xml"><link rel="stylesheet" href="theme.css"></head><body>'
+        f'<a class="skip" href="#main">{skip}</a>'
+        f'<header class="topbar"><div class="wrap navwrap"><a class="brand" href="{home}"><img src="brand.svg" alt="" width="46" height="46"><span>Local AI<br>Mini-PC Benchmark<small>Open source · FR / EN</small></span></a>'
+        f'<nav class="navlinks" aria-label="{nav_label}">{"".join(nav)}</nav></div></header>'
+        f'<div class="hero"><div class="wrap"><p class="eyebrow">{challenge}</p><h1>{escape(title)}</h1>{intro}{actions}</div></div>'
+        f'<main class="wrap" id="main"><aside class="note"><strong>{transparency} · </strong>{escape(DISCLAIMER[lang])}</aside>{content}</main>'
+        f'<footer class="foot"><div class="wrap"><strong>Local AI Mini-PC Benchmark</strong><span>Open source · MIT · {a(REPOSITORY,"GitHub")} · {a(guide,contribute)}</span></div></footer></body></html>\n',
         encoding="utf-8")
 
 
@@ -80,13 +101,14 @@ def svg(path, rows, title, subtitle):
     scale = 470/maximum
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
            f'<title>{escape(title)}</title><desc>{escape(subtitle)}</desc>',
-           f'<rect width="{width}" height="{height}" rx="14" fill="#f3f7fc"/>',
-           f'<g font-family="system-ui,sans-serif" fill="#17233c"><text x="20" y="32" font-size="21">{escape(title)}</text>',
+           f'<rect width="{width}" height="{height}" rx="14" fill="#fffdf7"/>',
+           f'<g font-family="system-ui,sans-serif" fill="#26213e"><text x="20" y="32" font-size="21">{escape(title)}</text>',
            f'<text x="20" y="55" font-size="13">{escape(subtitle)}</text>']
     for i,(label,n,value,low,high) in enumerate(rows):
         y=82+i*70
+        color = "#007b80" if i % 2 == 0 else "#7955c3"
         out.append(f'<text x="20" y="{y+17}" font-size="14">{escape(label)}</text>')
-        out.append(f'<rect x="295" y="{y}" width="{value*scale:.2f}" height="22" rx="4" fill="#265fc5"/>')
+        out.append(f'<rect x="295" y="{y}" width="{value*scale:.2f}" height="22" rx="4" fill="{color}"/>')
         out.append(f'<path d="M {295+low*scale:.2f} {y+28} H {295+high*scale:.2f}" stroke="#17233c"/>')
         out.append(f'<text x="780" y="{y+17}" font-size="14">{value:.2f} s · n={n}</text>')
     path.write_text("\n".join(out+["</g></svg>\n"]),encoding="utf-8")
@@ -146,6 +168,8 @@ def generate(root, output):
     records=[(campaign,run) for campaign in data["campaigns"].values() for run in campaign["runs"]]
     reproduced={row["run"]:row for row in data["trust"]["reproductions"]}
     output.mkdir(parents=True,exist_ok=True)
+    for asset in ('theme.css', 'brand.svg'):
+        (output/asset).write_bytes((Path(__file__).resolve().parents[1]/'site-assets'/asset).read_bytes())
     with (output/"runs.csv").open("w",newline="",encoding="utf-8") as stream:
         writer=csv.writer(stream)
         writer.writerow(["run","campaign","machine","model","artifact","benchmark","protocol","submitter","measured_by","origin",
@@ -177,14 +201,44 @@ def generate(root, output):
             "Défi BMAX à moins de 400 € — Agentic V3" if fr else "BMAX sub-€400 challenge — Agentic V3",
             "BMAX sans GPU dédié. Médianes des profils retenus et un point de comparaison." if fr else
             "BMAX without a dedicated GPU. Medians for selected profiles and one comparison point.")
-        chart_html=f'<img src="reference.{lang}.svg" alt="{escape(headline)}">'
+        chart_html=f'<img class="chart" src="reference.{lang}.svg" alt="{escape(headline)}">'
         counts=defaultdict(int)
         for _,run in records:
             counts[run["execution"]]+=1
-        overview=f"<p>{escape(intro)}</p>{chart_html}<p>{escape(limits)}</p>" + table(["Execution","Runs"],sorted(counts.items()))
-        overview+=table(["Machine","Campaign","Benchmark","Artifact","Profile","n","Median (s)","Min (s)","Max (s)"],
-                        summaries(data,records))
-        overview+=f'<p>{a("runs.csv","CSV")} · {a(local_link("CONTRIBUTING.fr.md" if fr else "CONTRIBUTING.md"),"Participer au benchmark" if fr else "Contribute your benchmarks")}</p>'
+        stats = [(len(records), "Essais enregistrés" if fr else "Recorded runs"),
+                 (len(data["machines"]), "Machines"),
+                 (len(data["models"]), "Modèles" if fr else "Models"),
+                 (sum(r["functional"] == "passed" for _,r in records), "Essais réussis" if fr else "Passed runs")]
+        overview = '<div class="stats">' + "".join(f'<div class="stat"><strong>{n}</strong><span>{escape(label)}</span></div>' for n,label in stats) + '</div>'
+        cards = []
+        for key,m in data["machines"].items():
+            image_url = REPOSITORY.replace("github.com","raw.githubusercontent.com")+"/main/"+quote(m["image"]) if m.get("image") else None
+            image = f'<img src="{escape(image_url, quote=True)}" alt="" loading="lazy">' if image_url else ""
+            chip_label = "Référence du défi" if fr else "Challenge reference"
+            chip = f'<span class="chip">{chip_label}</span>' if key == "bmax" else ""
+            classes = "machine-card reference" if key == "bmax" else "machine-card"
+            detail = f'{m["cpu"]} · {m["ram_bytes"]/2**30:g} ' + ("Gio" if fr else "GiB")
+            cards.append(f'<a class="{classes}" href="machines.{lang}.html#{escape(key, quote=True)}">{image}<span>{chip}<strong>{escape(m["name"])}</strong><small>{escape(detail)}</small></span></a>')
+        heading = "Machines comparées" if fr else "Compared machines"
+        overview += f'<h2>{heading}</h2><div class="cards">{"".join(cards)}</div>'
+        heading = "Le résultat phare" if fr else "Featured result"
+        overview += f'<section class="panel"><h2>{heading}</h2><p>{escape(intro)}</p>{chart_html}<p class="subtle">{escape(limits)}</p></section>'
+        cards = []
+        for key,m in data["models"].items():
+            logo = f'<img src="{escape(m["logo"], quote=True)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if m.get("logo") else '<img src="brand.svg" alt="">'
+            cards.append(f'<a class="model-card" href="models.{lang}.html#{escape(key, quote=True)}">{logo}<span><strong>{escape(m["name"])}</strong><small>{escape(m["publisher"])}</small></span></a>')
+        heading = "Modèles étudiés" if fr else "Studied models"
+        overview += f'<h2>{heading}</h2><div class="cards">{"".join(cards)}</div>'
+        heading = "Toutes les mesures" if fr else "All measurements"
+        overview += f'<section class="panel"><h2>{heading}</h2>' + table(["Execution","Runs"],sorted(counts.items()))
+        overview += table(["Machine","Campaign","Benchmark","Artifact","Profile","n","Median (s)","Min (s)","Max (s)"], summaries(data,records))
+        overview += f'<p>{a("runs.csv","CSV ↗")}</p></section>'
+        guide = local_link("CONTRIBUTING.fr.md" if fr else "CONTRIBUTING.md")
+        heading = "À vous de jouer !" if fr else "Your turn!"
+        call = "Une machine, un modèle, une épreuve suffisent. Partagez vos résultats et enrichissez le défi." if fr else "One machine, one model, one benchmark is enough. Share your results and expand the challenge."
+        guide_label = "Guide de contribution" if fr else "Contribution guide"
+        overview += (f'<section class="panel contribute"><h2>{heading}</h2><p>{call}</p>'
+                     f'<a class="btn" href="{escape(guide, quote=True)}">{guide_label} ↗</a></section>')
         page(output,lang,"index.fr.html" if fr else "index.html",headline,overview)
 
         def sections(collection, fields, render):
@@ -245,7 +299,7 @@ def generate(root, output):
                     "Median for n > 1. Single measurement for n = 1.")
                 key_rows = [(i,data["machines"][r["machine"]]["name"],r["contribution"],profile(r),n,
                              numeric(middle),numeric(low),numeric(high)) for i,(r,n,middle,low,high) in enumerate(rows,1)]
-                charts.append(f'<img src="{file}" alt="{escape(title)}">' +
+                charts.append(f'<img class="chart" src="{file}" alt="{escape(title)}">' +
                               table(["#","Machine","Campaign","Profile","n","Median (s)","Min (s)","Max (s)"],key_rows))
             benchmarks.append(f'<section id="{escape(key)}"><h2>{escape(key)}</h2><p>{escape(b["suite"])}</p>'
                               +"".join(charts)+assessment(matches,fr)
