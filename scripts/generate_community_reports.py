@@ -22,6 +22,128 @@ COLUMNS = ["Run", "Machine", "Model / artifact", "Benchmark", "Profile", "Time (
            "Score", "Attribution", "Provenance", "Reproduction", "Evidence"]
 
 
+BENCHMARK_INFO = {
+  "lru-v1": [
+    "Génération de code",
+    "Code generation",
+    "Écrire un cache LRU Python à partir d'une spécification et vérifier son fonctionnement.",
+    "Implement a Python LRU cache from a specification and check its behavior."
+  ],
+  "long-context-v1": [
+    "Analyse de contexte long",
+    "Long-context analysis",
+    "Repérer trois anomalies dans un corpus de 500 fonctions Python.",
+    "Find three anomalies in a corpus of 500 Python functions."
+  ],
+  "bugfix-common-v1": [
+    "Correction de bugs",
+    "Bug fixing",
+    "Corriger une file de tâches existante, évaluée par huit tests.",
+    "Repair an existing task queue, evaluated by eight tests."
+  ],
+  "bugfix-bmax-archive-v1": [
+    "Correction de bugs · archive",
+    "Bug fixing · archive",
+    "Suite historique BMAX de neuf tests, distincte de la suite commune.",
+    "Historical BMAX nine-test suite, distinct from the common suite."
+  ],
+  "tool-calling-v1": [
+    "Sélection d’outils",
+    "Tool selection",
+    "Choisir le bon outil et ses arguments dans cinq situations, sans exécuter les outils.",
+    "Select the correct tool and arguments in five cases, without executing the tools."
+  ],
+  "agentic-v1": [
+    "Développement autonome · niveau 1",
+    "Autonomous development · level 1",
+    "Corriger un petit projet de facturation avec cinq tests.",
+    "Repair a small invoice project with five tests."
+  ],
+  "agentic-v2": [
+    "Développement autonome · niveau 2",
+    "Autonomous development · level 2",
+    "Corriger un projet de six fichiers comportant huit anomalies, avec vingt tests visibles.",
+    "Repair a six-file project containing eight defects, with twenty visible tests."
+  ],
+  "agentic-v3": [
+    "Développement autonome · niveau 3",
+    "Autonomous development · level 3",
+    "Résoudre le projet de six fichiers, avec vingt tests visibles et dix tests cachés pour vérifier les corrections.",
+    "Solve the six-file project with twenty visible and ten hidden tests to check the fixes."
+  ],
+  "lru-bmax-throughput-v1": [
+    "Vitesse de génération · archive",
+    "Generation speed · archive",
+    "Mesure historique du débit de génération BMAX, sans score fonctionnel indépendant.",
+    "Historical BMAX generation throughput without independent functional scoring."
+  ],
+  "long-context-bmax-archive-v1": [
+    "Analyse de contexte long · archive",
+    "Long-context analysis · archive",
+    "Détection historique de trois anomalies, conservée séparément.",
+    "Historical detection of three anomalies, retained separately."
+  ]
+}
+
+def benchmark_info(key, lang):
+    row = BENCHMARK_INFO.get(key, [key,key,"",""])
+    return row[0 if lang == "fr" else 1], row[2 if lang == "fr" else 3]
+
+
+def disclosure(title, content):
+    return f'<details class="disclosure"><summary>{escape(title)}</summary>{content}</details>'
+
+
+def explorer(items, lang, label):
+    # Plain links and visible sections remain usable without JavaScript.
+    controls = []
+    panels = []
+    for key, title, description, image, body in items:
+        safe = escape(key, quote=True)
+        detail = f'<small>{escape(description)}</small>' if description else ""
+        controls.append(f'<a class="explorer-tab" href="#{safe}" data-target="{safe}">{image}<span><strong>{escape(title)}</strong>{detail}</span></a>')
+        panels.append(f'<section class="explorer-panel" id="{safe}" data-panel="{safe}">{body}</section>')
+    return (f'<div class="explorer"><div class="explorer-tabs" aria-label="{escape(label, quote=True)}">'
+            + "".join(controls) + '</div><div class="explorer-panels">' + "".join(panels) + '</div></div>')
+
+
+def filtered_runs(data, records, reproduced, lang):
+    fr = lang == "fr"
+    records = list(records)
+    fields = [
+        ("machine", "Machine", [(key,data["machines"][key]["name"]) for key in sorted({r["machine"] for _,r in records})]),
+        ("model", "Modèle" if fr else "Model", [(key,data["models"][key]["name"]) for key in sorted({r["model"] for _,r in records})]),
+        ("origin", "Provenance" if fr else "Origin", [("maintainer","Référence du projet" if fr else "Project reference"),("community","Communauté" if fr else "Community")]),
+        ("benchmark", "Épreuve" if fr else "Benchmark", [(key,benchmark_info(key,lang)[0]) for key in sorted({r["benchmark"] for _,r in records})]),
+    ]
+    filters=[]
+    for field,label,options in fields:
+        if len(options) < 2:
+            continue
+        all_label = "Tous" if fr else "All"
+        opts = f'<option value="">{all_label}</option>' + "".join(
+            f'<option value="{escape(key, quote=True)}">{escape(name)}</option>' for key,name in options)
+        filters.append(f'<label>{escape(label)}<select data-filter="{field}">{opts}</select></label>')
+    headers = ("Épreuve","Machine","Modèle / artefact","Score","Durée (s)","Exécution","Résultat","Auteur","Provenance","Reproduction","Détails et preuves") if fr else (
+        "Benchmark","Machine","Model / artifact","Score","Time (s)","Execution","Result","Author","Origin","Reproduction","Details and evidence")
+    rows=[]
+    for (campaign,run), row in zip(records,run_rows(data,records,reproduced,lang)):
+        origin = campaign["provenance"]["origin"]
+        attrs = "".join(f' data-{field}="{escape(str(value),quote=True)}"' for field,value in
+                        (("machine",run["machine"]),("model",run["model"]),("origin",origin),("benchmark",run["benchmark"])))
+        detail = disclosure("Détails" if fr else "Details",
+                            f'<p>{row[0]} · {row[3]}</p><p>{row[4]}</p><p>{row[12]}</p>')
+        label = escape(benchmark_info(run["benchmark"],lang)[0])
+        values=(label,row[1],row[2],row[8],row[5],row[6],row[7],row[9],row[10],row[11],detail)
+        rows.append(f'<tr{attrs}>'+"".join(f'<td>{value}</td>' for value in values)+"</tr>")
+    count_label = "essai(s) affiché(s)" if fr else "run(s) displayed"
+    return ('<div class="filterable"><div class="filters">'+"".join(filters)+
+            f'<p class="filter-count" aria-live="polite" data-count-label="{count_label}">{len(records)} {count_label}</p></div>'
+            '<div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark data"><table><thead><tr>'+
+            "".join(f'<th>{escape(title)}</th>' for title in headers)+
+            '</tr></thead><tbody>'+"".join(rows)+'</tbody></table></div></div>')
+
+
 def local_link(path):
     return REPOSITORY + "/blob/main/" + quote(path, safe="/")
 
@@ -49,6 +171,7 @@ def page(output, lang, name, title, content):
         href = home if key == "index" else f"{key}.{lang}.html"
         active = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{href}"{active}>{escape(label)}</a>')
+    nav.append(a(local_link("CONTRIBUTING.fr.md" if fr else "CONTRIBUTING.md"),"Participer" if fr else "Contribute"))
     nav.append(f'<a class="language" href="{other}" hreflang="{other_lang}">{other_lang.upper()}</a>')
     guide = local_link("CONTRIBUTING.fr.md" if fr else "CONTRIBUTING.md")
     contribute = "Participer au défi" if fr else "Join the challenge"
@@ -64,7 +187,7 @@ def page(output, lang, name, title, content):
     transparency = "Transparence des mesures" if fr else "Measurement transparency"
     (output / name).write_text(
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{escape(title)} | Local AI Benchmark</title><link rel="icon" href="brand.svg" type="image/svg+xml"><link rel="stylesheet" href="theme.css"></head><body>'
+        f'<title>{escape(title)} | Local AI Benchmark</title><link rel="icon" href="brand.svg" type="image/svg+xml"><link rel="stylesheet" href="theme.css"><script src="explorer.js" defer></script></head><body>'
         f'<a class="skip" href="#main">{skip}</a>'
         f'<header class="topbar"><div class="wrap navwrap"><a class="brand" href="{home}"><img src="brand.svg" alt="" width="46" height="46"><span>Local AI<br>Mini-PC Benchmark<small>Open source · FR / EN</small></span></a>'
         f'<nav class="navlinks" aria-label="{nav_label}">{"".join(nav)}</nav></div></header>'
@@ -168,7 +291,7 @@ def generate(root, output):
     records=[(campaign,run) for campaign in data["campaigns"].values() for run in campaign["runs"]]
     reproduced={row["run"]:row for row in data["trust"]["reproductions"]}
     output.mkdir(parents=True,exist_ok=True)
-    for asset in ('theme.css', 'brand.svg'):
+    for asset in ('theme.css', 'brand.svg', 'explorer.js'):
         (output/asset).write_bytes((Path(__file__).resolve().parents[1]/'site-assets'/asset).read_bytes())
     with (output/"runs.csv").open("w",newline="",encoding="utf-8") as stream:
         writer=csv.writer(stream)
@@ -242,12 +365,19 @@ def generate(root, output):
         page(output,lang,"index.fr.html" if fr else "index.html",headline,overview)
 
         def sections(collection, fields, render):
-            blocks=[]
+            items=[]
             for key, record in data[collection].items():
                 matches=[(c,r) for c,r in records if r[fields]==key]
-                blocks.append(f'<section id="{escape(key)}"><h2>{escape(record["name"])}</h2>{render(record)}'
-                              +assessment(matches,fr)+table(COLUMNS,run_rows(data,matches,reproduced,lang),safe=True)+"</section>")
-            return "".join(blocks)
+                image_url = record.get("logo") if collection == "models" else None
+                if collection == "machines" and record.get("image"):
+                    image_url = REPOSITORY.replace("github.com","raw.githubusercontent.com")+"/main/"+quote(record["image"])
+                image = f'<img src="{escape(image_url,quote=True)}" alt="" loading="lazy">' if image_url else ""
+                title = record["name"]
+                desc = record.get("publisher","") if collection == "models" else f'{record["ram_bytes"]/2**30:g} ' + ("Gio" if fr else "GiB")
+                body = f'<h2>{escape(title)}</h2>{render(record)}' + assessment(matches,fr)
+                body += f'<h3>{"Résultats par épreuve" if fr else "Results by benchmark"}</h3>' + filtered_runs(data,matches,reproduced,lang)
+                items.append((key,title,desc,image,body))
+            return explorer(items,lang,"Sélection" if fr else "Selection")
 
         def machine(m):
             # The two original schematics are reviewed reference assets.
@@ -272,12 +402,18 @@ def generate(root, output):
                           x["digest"] or "—",x["size_bytes"] or "—",x.get("template_sha256") or "—",
                           x["source"] or "—") for x in data["artifacts"].values() if x["model"]==m["id"]]
             return (logo+" "+a(m["url"],m["publisher"]) + "<p>"+escape(" · ".join(filter(None,details)))+"</p>" +
-                    table(["Artifact","Runtime ID","Format","Quantization","Digest type","Digest","Bytes","Template digest","Source"],artifacts))
+                    disclosure("Artefacts et informations techniques" if fr else "Artifacts and technical information",
+                    table(["Artifact","Runtime ID","Format","Quantization","Digest type","Digest","Bytes","Template digest","Source"],artifacts)))
 
         page(output,lang,f"machines.{lang}.html",LABELS[lang][1],sections("machines","machine",machine))
         page(output,lang,f"models.{lang}.html",LABELS[lang][2],sections("models","model",model))
         benchmarks=[]
-        for key,b in data["benchmarks"].items():
+        order = ["lru-v1","long-context-v1","bugfix-common-v1","tool-calling-v1","agentic-v1","agentic-v2","agentic-v3"]
+        keys = order + sorted(set(data["benchmarks"]) - set(order))
+        for key in keys:
+            if key not in data["benchmarks"]:
+                continue
+            b = data["benchmarks"][key]
             matches=[(c,r) for c,r in records if r["benchmark"]==key]
             groups = defaultdict(list)
             for run, n, middle, low, high in aggregates(matches):
@@ -292,7 +428,7 @@ def generate(root, output):
             charts = []
             for index, (cohort, rows) in enumerate(groups.items(),1):
                 file = f"{key}-{index}.{lang}.svg"
-                title = " · ".join(str(value) for value in (key,*cohort))
+                title = benchmark_info(key,lang)[0]
                 plotted = [(str(i),n,middle if middle is not None else low,low,high)
                            for i,(_,n,middle,low,high) in enumerate(rows,1)]
                 svg(output/file,plotted,title,"Médiane si n > 1, mesure unique si n = 1." if fr else
@@ -301,10 +437,17 @@ def generate(root, output):
                              numeric(middle),numeric(low),numeric(high)) for i,(r,n,middle,low,high) in enumerate(rows,1)]
                 charts.append(f'<img class="chart" src="{file}" alt="{escape(title)}">' +
                               table(["#","Machine","Campaign","Profile","n","Median (s)","Min (s)","Max (s)"],key_rows))
-            benchmarks.append(f'<section id="{escape(key)}"><h2>{escape(key)}</h2><p>{escape(b["suite"])}</p>'
-                              +"".join(charts)+assessment(matches,fr)
-                              +table(COLUMNS,run_rows(data,matches,reproduced,lang),safe=True)+"</section>")
-        page(output,lang,f"benchmarks.{lang}.html",LABELS[lang][3],"".join(benchmarks))
+            name, description = benchmark_info(key,lang)
+            protocol = "Protocole technique" if fr else "Technical protocol"
+            summary = "Comparaisons par configuration" if fr else "Comparisons by configuration"
+            result_heading = "Résultats et preuves" if fr else "Results and evidence"
+            body = f'<h2>{escape(name)}</h2><p class="benchmark-description">{escape(description or b["suite"])}</p>'
+            body += disclosure(protocol,f'<p><code>{escape(key)}</code> · {escape(b["suite"])}</p>')
+            if charts:
+                body += disclosure(summary,"".join(charts))
+            body += f'<h3>{result_heading}</h3>' + filtered_runs(data,matches,reproduced,lang)
+            benchmarks.append((key,name,description,"",body))
+        page(output,lang,f"benchmarks.{lang}.html",LABELS[lang][3],explorer(benchmarks,lang,"Capacités évaluées" if fr else "Evaluated capabilities"))
         contributors=[]
         for campaign in data["campaigns"].values():
             contributors.append((person(campaign),a(local_link("data/campaigns/"+campaign["id"]+".json"),campaign["id"]),
@@ -319,8 +462,8 @@ def assessment(records, french):
                     or run["execution"] not in {"completed","not_run"}})
     if not passed and not limited:
         return ""
-    return (f'<p>{"Réussites observées" if french else "Observed passes"}: {escape(", ".join(passed) or "—")}. '
-            f'{"Limites observées" if french else "Observed limitations"}: {escape(", ".join(limited) or "—")}.</p>')
+    return (f'<p>{"Réussites observées" if french else "Observed passes"}: {escape(", ".join(benchmark_info(key,"fr" if french else "en")[0] for key in passed) or "—")}. '
+            f'{"Limites observées" if french else "Observed limitations"}: {escape(", ".join(benchmark_info(key,"fr" if french else "en")[0] for key in limited) or "—")}.</p>')
 
 
 if __name__ == "__main__":
